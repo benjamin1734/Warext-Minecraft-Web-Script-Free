@@ -22,6 +22,7 @@
   ],
   "files": [
     ".env.example",
+    "app/Controllers/Admin/RoleController.php",
     "app/Http/Middleware/ModuleGateMiddleware.php",
     "app/Services/Admin/AdminOperationsService.php",
     "app/Services/Homepage/HomepageService.php",
@@ -45,6 +46,7 @@
   ],
   "checksums": {
     ".env.example": "4a8a1bfececcca5370ead7e0e07b1f5b716ebd592e7866eea2d1844281136a36",
+    "app/Controllers/Admin/RoleController.php": "97ac99ec601de4d11bf597e2d71612358e94dd63069b2a7a1d7a4ce537229c77",
     "app/Http/Middleware/ModuleGateMiddleware.php": "d621f7c2c378cc6444fcd09d6c1ac25b941782860e2ca52731b2e8d1629c9678",
     "app/Services/Admin/AdminOperationsService.php": "c48adeddd5839189fc09a6afc863e7084c348a1a5db7e2a36062f4a2e62b8f6c",
     "app/Services/Homepage/HomepageService.php": "2ca3123b0520f5fbcce0c82f871c86fde692f85602d8edd5141ad31bc96d49bf",

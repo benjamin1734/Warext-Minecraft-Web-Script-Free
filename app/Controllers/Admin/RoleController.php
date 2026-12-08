@@ -110,12 +110,23 @@ final class RoleController
         if ($values !== null) {
             $selectedPermissions = array_values(array_filter($values['permissions'] ?? [], 'is_string'));
         }
+        $availablePermissions = $this->permissions->allPermissions();
+        if (defined('WAREXT_FREE_EDITION')) {
+            $availablePermissions = array_values(array_filter(
+                $availablePermissions,
+                static fn(array $permission): bool => (string) ($permission['permission_key'] ?? '') !== 'applications.manage'
+            ));
+            $selectedPermissions = array_values(array_filter(
+                $selectedPermissions,
+                static fn(string $permission): bool => $permission !== 'applications.manage'
+            ));
+        }
 
         return Response::html($this->views->adminPage('admin.roles', [
             'pageTitle' => 'Roller ve İzinler',
             'csrf' => $this->csrf->token(),
             'roles' => $roles,
-            'permissions' => $this->permissions->allPermissions(),
+            'permissions' => $availablePermissions,
             'editing' => $editing,
             'selectedPermissions' => $selectedPermissions,
             'formValues' => $values ?? [],
