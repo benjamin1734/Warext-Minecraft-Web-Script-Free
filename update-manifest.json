@@ -2,8 +2,8 @@
   "product": "warext-minecraft-web-script-free",
   "manifest_version": 1,
   "package_type": "update",
-  "from": "1.0.2",
-  "to": "1.0.3",
+  "from": "1.0.3",
+  "to": "1.0.4",
   "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
   "migrations": [],
   "delete": [],
@@ -18,14 +18,14 @@
     "public/assets/illustrations/support-center-hero-v1.webp"
   ],
   "checksums": {
-    "README.md": "8f1c2a1da3c82287448e8806ce218e6a98961ea55a627a2f5dfa0ebbc9a37175",
-    "VERSION": "fc1c281f1d0879bb81d24496eb278296d469a4c7d78565b035a14b51eab620b3",
-    "release-manifest.json": "a7e10f87ea9bde951d0a1d7347cae3f7b2fc5ad7547dc026f2ece82a98ccf9c8",
-    "public/assets/app.css": "ac5addf348a3cb8cce6af2a50e1c292aefc185c1ad3ce3c70d8e5de555b89193",
-    "public/assets/member-design-system.css": "5b39f0ad559ad3163927691a890acf189bfa9f2956fc14ec9782d49827212bfd",
-    "public/assets/public-showcase-design.css": "3c7220a35854e2aa592af343b9f05acc3c4341c485ae99ae25af2ce493c2536a",
-    "public/assets/illustrations/rank-mvip-v1.webp": "3a4ea2be9a64a713ac696d67f189362e0f8069969bd171999558a0aeda87057f",
-    "public/assets/illustrations/support-center-hero-v1.webp": "f23133433e8785ccf37af2ddeffcf48d001a0ff2e7cbb213ea21c6d6cf8aa19a"
+    "README.md": "0ddbc805f54194ab4047fa748478e9bdd452ed972dfc894521d97f9a0cc27244",
+    "VERSION": "aea5adbef574785273c4f39c1b7687cf801993e0cb6bf6781a41689e4edbb20c",
+    "release-manifest.json": "60d168a3238c168181664408beeaca8bd7ae9833b37a534cb100536e794ec4fb",
+    "public/assets/app.css": "42ca10962a44d076785450d6ab73c0f18d1277daa4b0acb8e5d2c938234b4762",
+    "public/assets/member-design-system.css": "bfbd418be3c12f15a78c7115c4715e8461c6822ced44ecc59c9b1ccd70d01115",
+    "public/assets/public-showcase-design.css": "2cf295c622583e7dec95680b038bfa116c3c7411a37112f0ec2d42eaf9cbc34b",
+    "public/assets/illustrations/rank-mvip-v1.webp": "daa6c3d769a0213a840aad77b3b051e587703de8d8454ca70caf2812edd6c13d",
+    "public/assets/illustrations/support-center-hero-v1.webp": "5a73e6818d4bcee4c5bcd6cbfea7a231112c25d5e8c77c74cb11c06622e12b8d"
   },
-  "generated_at": "2026-12-08T16:47:48Z"
+  "generated_at": "2026-12-08T17:09:30Z"
 }
