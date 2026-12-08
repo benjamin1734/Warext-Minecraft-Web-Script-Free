@@ -14,7 +14,6 @@ $memberItems = [
     ['section' => 'TOPLULUK', 'label' => 'Haberler', 'href' => '/haberler', 'icon' => 'file-text', 'match' => ['/haberler', '/haber']],
     ['section' => 'TOPLULUK', 'label' => 'Duyurular', 'href' => '/duyurular', 'icon' => 'bell', 'match' => ['/duyurular', '/duyuru']],
     ['section' => 'TOPLULUK', 'label' => 'Sunucu', 'href' => '/sunucu', 'icon' => 'server', 'match' => ['/sunucu']],
-    ['section' => 'TOPLULUK', 'label' => 'Başvurular', 'href' => '/basvurularim', 'icon' => 'file-text', 'match' => ['/basvurularim', '/basvurular']],
     ['section' => 'MAĞAZA', 'label' => 'Mağaza', 'href' => '/magaza', 'icon' => 'cart', 'match' => ['/magaza']],
     ['section' => 'MAĞAZA', 'label' => 'Siparişlerim', 'href' => '/siparisler', 'icon' => 'cart', 'match' => ['/siparisler', '/orders', '/odemeler', '/payments']],
     ['section' => 'MAĞAZA', 'label' => 'Cüzdanım', 'href' => '/cuzdan', 'icon' => 'wallet', 'match' => ['/cuzdan', '/wallet']],

@@ -1,5 +1,5 @@
 <?php
-$avatarFallback = (string) (($theme['manifest']['site_images']['avatar'] ?? null) ?: '/assets/illustrations/minecraft-avatar-default.svg');
+$avatarFallback = '/assets/illustrations/minecraft-avatar-default.svg';
 
 $displayName = trim((string) ($user['display_name'] ?? '')) ?: (string) ($user['username'] ?? 'Oyuncu');
 $username = (string) ($user['username'] ?? '');
@@ -7,9 +7,7 @@ $minecraftUsername = trim((string) ($user['minecraft_username'] ?? ''));
 $avatarUrl = trim((string) ($user['avatar_url'] ?? ''));
 $avatarUrl = (str_starts_with($avatarUrl, '/') && !str_starts_with($avatarUrl, '//')) || preg_match('#^https://#i', $avatarUrl) === 1 ? $avatarUrl : '';
 $avatarUrl = $avatarUrl !== '' ? $avatarUrl : $avatarFallback;
-$skinUsername = preg_match('/^[A-Za-z0-9_]{3,16}$/', $minecraftUsername) === 1
-    ? $minecraftUsername
-    : (preg_match('/^[A-Za-z0-9_]{3,16}$/', $username) === 1 ? $username : '');
+$skinUsername = preg_match('/^[A-Za-z0-9_]{3,16}$/', $minecraftUsername) === 1 ? $minecraftUsername : '';
 if ($skinUsername !== '') {
     $avatarUrl = 'https://mc-heads.net/avatar/' . rawurlencode($skinUsername) . '/256';
 }
@@ -41,7 +39,7 @@ $githubNotice = trim((string) ($githubNotice ?? ''));
 
     <div class="profile-v4__dashboard">
     <section class="profile-v4__identity" id="profile-overview" aria-label="Profil özeti">
-      <img class="profile-v4__avatar" src="<?= htmlspecialchars($avatarUrl, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?> avatarı" width="88" height="88" loading="lazy" decoding="async">
+      <img class="profile-v4__avatar" src="<?= htmlspecialchars($avatarUrl, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?> avatarı" width="88" height="88" loading="lazy" decoding="async" data-avatar-fallback="<?= htmlspecialchars($avatarFallback, ENT_QUOTES, 'UTF-8') ?>"<?= $skinUsername !== '' ? ' data-skin-fallback="' . htmlspecialchars('https://minotar.net/helm/' . rawurlencode($skinUsername) . '/256.png', ENT_QUOTES, 'UTF-8') . '"' : '' ?> onerror="if(this.dataset.skinFallback){this.src=this.dataset.skinFallback;this.dataset.skinFallback='';}else{this.onerror=null;this.src=this.dataset.avatarFallback;}">
       <div class="profile-v4__identity-copy">
         <div class="profile-v4__name-row"><h2><?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></h2><?php if ($roles !== []): ?><span class="profile-v4__member-badge"><?= htmlspecialchars(trim($roles[0]), ENT_QUOTES, 'UTF-8') ?></span><?php else: ?><span class="profile-v4__member-badge">Üye</span><?php endif; ?></div>
         <p>@<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?></p>
@@ -70,7 +68,7 @@ $githubNotice = trim((string) ($githubNotice ?? ''));
 
       <article class="profile-v4__card profile-v4__minecraft" id="profile-panel-minecraft">
         <header><div><div class="eyebrow">MINECRAFT KİMLİĞİM</div><h2>Minecraft Hesabım</h2></div><?php if (trim((string) ($user['minecraft_username'] ?? '')) !== ''): ?><span class="profile-v4__minecraft-state" data-linked="true"><?= $this->render('components.ui.icon', ['name' => 'check']) ?> Kullanıcı adı kayıtlı</span><?php else: ?><span class="profile-v4__minecraft-state" data-linked="false"><?= $this->render('components.ui.icon', ['name' => 'info']) ?> Bağlantı gerekli</span><?php endif; ?></header>
-        <div class="profile-v4__mc-row"><img src="<?= htmlspecialchars($avatarUrl, ENT_QUOTES, 'UTF-8') ?>" alt="" width="48" height="48" loading="lazy" decoding="async"><div><small>Minecraft kullanıcı adı</small><strong><?= htmlspecialchars((string) (($user['minecraft_username'] ?? '') ?: 'Henüz eklenmedi'), ENT_QUOTES, 'UTF-8') ?></strong></div></div>
+        <div class="profile-v4__mc-row"><img src="<?= htmlspecialchars($avatarUrl, ENT_QUOTES, 'UTF-8') ?>" alt="" width="48" height="48" loading="lazy" decoding="async" data-avatar-fallback="<?= htmlspecialchars($avatarFallback, ENT_QUOTES, 'UTF-8') ?>"<?= $skinUsername !== '' ? ' data-skin-fallback="' . htmlspecialchars('https://minotar.net/helm/' . rawurlencode($skinUsername) . '/48.png', ENT_QUOTES, 'UTF-8') . '"' : '' ?> onerror="if(this.dataset.skinFallback){this.src=this.dataset.skinFallback;this.dataset.skinFallback='';}else{this.onerror=null;this.src=this.dataset.avatarFallback;}"><div><small>Minecraft kullanıcı adı</small><strong><?= htmlspecialchars((string) (($user['minecraft_username'] ?? '') ?: 'Henüz eklenmedi'), ENT_QUOTES, 'UTF-8') ?></strong></div></div>
         <?php if (trim((string) ($user['minecraft_username'] ?? '')) !== ''): ?><p>Bu kullanıcı adı mağaza siparişlerindeki oyun içi teslimatlarda kullanılır. Sipariş vermeden önce doğru hesabı kullandığını kontrol et.</p><?php else: ?><p>Mağaza siparişlerinin doğru oyuncuya teslim edilmesi için Minecraft kullanıcı adını ekle.</p><?php endif; ?>
         <a class="btn" href="#profile-minecraft">Minecraft adını düzenle <?= $this->render('components.ui.icon', ['name' => 'arrow-right']) ?></a>
       </article>

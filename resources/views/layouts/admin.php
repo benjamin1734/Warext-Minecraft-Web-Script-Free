@@ -20,7 +20,6 @@ $groups = [
     ],
     'Topluluk' => [
         ['label'=>'Forum ve öneriler · Pro','href'=>'/pro?feature=forum','icon'=>'message-square','permission'=>'admin.access'],
-        ['label'=>'Başvurular','href'=>'/admin/applications','icon'=>'inbox','permission'=>'applications.manage'],
         ['label'=>'Oy sistemi ve ödüller · Pro','href'=>'/pro?feature=reward-definitions','icon'=>'trophy','permission'=>'admin.access'],
         ['label'=>'Destek sistemi · Pro','href'=>'/pro?feature=support','icon'=>'message-square','permission'=>'admin.access'],
         ['label'=>'Oyunlar ve ödüller · Pro','href'=>'/pro?feature=rewards','icon'=>'gift','permission'=>'admin.access'],

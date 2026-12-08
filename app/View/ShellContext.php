@@ -22,7 +22,7 @@ final class ShellContext
         'minecraft.servers.manage','minecraft.commands.manage',
         'store.catalog.manage','orders.manage','wallet.manage',
         'payments.manage','delivery.manage','content.manage',
-        'applications.manage','integrations.manage',
+        'integrations.manage',
         'audit.view','system.manage','settings.manage','themes.manage',
         'updates.manage','backups.manage',
     ];

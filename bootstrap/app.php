@@ -2,7 +2,6 @@
 declare(strict_types=1);
 
 use Warext\MinecraftWeb\Auth\AuthService;
-use Warext\MinecraftWeb\Controllers\Admin\ApplicationController as AdminApplicationController;
 use Warext\MinecraftWeb\Controllers\Admin\ContentController as AdminContentController;
 use Warext\MinecraftWeb\Controllers\Admin\HomepageController as AdminHomepageController;
 use Warext\MinecraftWeb\Controllers\Admin\DashboardController;
@@ -23,7 +22,6 @@ use Warext\MinecraftWeb\Controllers\Admin\WalletController as AdminWalletControl
 use Warext\MinecraftWeb\Controllers\HealthController;
 use Warext\MinecraftWeb\Controllers\Api\ApiV1Controller;
 use Warext\MinecraftWeb\Controllers\Api\DiscordSyncApiController;
-use Warext\MinecraftWeb\Controllers\Web\ApplicationController as WebApplicationController;
 use Warext\MinecraftWeb\Controllers\Web\AuthController;
 use Warext\MinecraftWeb\Controllers\Web\CartOrderController;
 use Warext\MinecraftWeb\Controllers\Web\ContentController as WebContentController;
@@ -47,7 +45,6 @@ use Warext\MinecraftWeb\Http\Middleware\SecureHeadersMiddleware;
 use Warext\MinecraftWeb\Http\Request;
 use Warext\MinecraftWeb\Http\Response;
 use Warext\MinecraftWeb\Logging\Logger;
-use Warext\MinecraftWeb\Repositories\ApplicationRepository;
 use Warext\MinecraftWeb\Repositories\AdminOperationsRepository;
 use Warext\MinecraftWeb\Repositories\ApiTokenRepository;
 use Warext\MinecraftWeb\Repositories\CartRepository;
@@ -77,7 +74,6 @@ use Warext\MinecraftWeb\Repositories\WalletRepository;
 use Warext\MinecraftWeb\Routing\Router;
 use Warext\MinecraftWeb\Security\AppKeyCipher;
 use Warext\MinecraftWeb\Security\Csrf;
-use Warext\MinecraftWeb\Services\Applications\ApplicationService;
 use Warext\MinecraftWeb\Services\Admin\AdminOperationsService;
 use Warext\MinecraftWeb\Services\Api\ApiRateLimiter;
 use Warext\MinecraftWeb\Services\Api\ApiTokenService;
@@ -185,7 +181,6 @@ Request::configureTrustedProxyCidrs($settings->get('cloudflare', 'trusted_proxy_
 $users = new UserRepository($pdo);
 $pages = new PageRepository($pdo);
 $content = new ContentRepository($pdo);
-$applications = new ApplicationRepository($pdo);
 $adminOperationsRepository = new AdminOperationsRepository($pdo);
 $updateHistory = new UpdateRepository($pdo);
 $themeHistory = new ThemeHistoryRepository($pdo);
@@ -213,12 +208,6 @@ $apiTokenService = new ApiTokenService($apiTokens, $users, $bans, $audit);
 $apiRateLimiter = new ApiRateLimiter($pdo, 120, 60);
 $notificationTemplateRenderer = new NotificationTemplateRenderer();
 $notificationService = new NotificationService($notifications, $notificationTemplateRenderer);
-$applicationService = new ApplicationService(
-    $pdo,
-    $applications,
-    new ContentSanitizer(),
-    $bans
-);
 $rateLimiter = new LoginRateLimiter(
     $pdo,
     $settings->int('security', 'login_max_attempts', 5),
@@ -438,14 +427,6 @@ $views->setSharedProvider(static fn(): array => $shell->build());
 $authMiddleware = new AuthMiddleware($authService);
 $csrfMiddleware = new CsrfMiddleware($csrf);
 
-$applicationController = new WebApplicationController(
-    $authService,
-    $applications,
-    $applicationService,
-    $audit,
-    $views,
-    $csrf
-);
 $socialLoginService = new SocialLoginService($session, [
     'discord' => [
         'client_id' => $env->get('DISCORD_CLIENT_ID', '') ?? '',
@@ -700,14 +681,6 @@ $adminPaymentController = new AdminPaymentController(
     $views,
     $csrf
 );
-$adminApplicationController = new AdminApplicationController(
-    $authService,
-    $applications,
-    $applicationService,
-    $audit,
-    $views,
-    $csrf
-);
 $adminContentController = new AdminContentController(
     $authService,
     $content,
@@ -817,17 +790,6 @@ $contentRoutes(
     $router,
     $contentController,
     $adminContentController,
-    $authMiddleware,
-    $csrfMiddleware,
-    $authService,
-    $permissions
-);
-
-$applicationsRoutes = require $basePath . '/routes/applications.php';
-$applicationsRoutes(
-    $router,
-    $applicationController,
-    $adminApplicationController,
     $authMiddleware,
     $csrfMiddleware,
     $authService,

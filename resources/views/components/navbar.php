@@ -25,7 +25,7 @@ $modePolicy = in_array(($modeConfig['policy'] ?? null), ['user','light','dark','
     ? (string) $modeConfig['policy']
     : 'dark';
 $showModeToggle = $modePolicy === 'user' && (($modeConfig['user_choice'] ?? false) === true);
-$memberSurfacePrefixes = ['/profile', '/account', '/siparisler', '/orders', '/cuzdan', '/wallet', '/envanter', '/inventory', '/favoriler', '/bildirimler', '/mesajlar', '/basvurularim', '/haberler', '/duyurular', '/haber', '/sunucu'];
+$memberSurfacePrefixes = ['/profile', '/account', '/siparisler', '/orders', '/cuzdan', '/wallet', '/envanter', '/inventory', '/favoriler', '/bildirimler', '/mesajlar', '/haberler', '/duyurular', '/haber', '/sunucu'];
 $isMemberSurface = $shellUser !== null && is_string($currentPath ?? null) && array_reduce(
     $memberSurfacePrefixes,
     static fn(bool $matched, string $prefix): bool => $matched || $currentPath === $prefix || str_starts_with($currentPath, $prefix . '/'),
@@ -52,14 +52,13 @@ if (!array_filter($primaryNav, static fn(array $item): bool => (string) ($item['
 $moreNav = [];$accountNav = $shellUser === null ? [] : [
     ['href' => '/profile', 'label' => 'Profilim'],
     ['href' => '/bildirimler', 'label' => 'Bildirimlerim'],
-    ['href' => '/basvurularim', 'label' => 'Başvurularım'],
     ['href' => '/siparisler', 'label' => 'Siparişlerim'],
     ['href' => '/envanter', 'label' => 'Envanterim'],
     ['href' => '/favoriler', 'label' => 'Favorilerim'],
     ['href' => '/cuzdan', 'label' => 'Cüzdanım'],
 ];
 $accountModuleByPath = [
-    '/bildirimler' => 'notifications', '/basvurularim' => 'applications',
+    '/bildirimler' => 'notifications',
     '/siparisler' => 'store', '/envanter' => 'inventory', '/favoriler' => 'store',
     '/cuzdan' => 'wallet',
 ];

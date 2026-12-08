@@ -14,7 +14,7 @@ $keyLabels=[
 ];
 $enabledModules=0;
 foreach($modules as $module){if((int)$module['enabled']===1)$enabledModules++;}
-$moduleLabels=['auth'=>'Hesaplar ve yetkiler','minecraft'=>'Minecraft sunucu sistemi','store'=>'Mağaza ve siparişler','wallet'=>'Cüzdan','content'=>'Haberler ve sayfalar','applications'=>'Başvurular','notifications'=>'Bildirimler','api'=>'Dış API','payments'=>'Ödeme yöntemleri','inventory'=>'Oyuncu envanteri','integrations'=>'Harici entegrasyonlar','messages'=>'Özel mesajlar'];
+$moduleLabels=['auth'=>'Hesaplar ve yetkiler','minecraft'=>'Minecraft sunucu sistemi','store'=>'Mağaza ve siparişler','wallet'=>'Cüzdan','content'=>'Haberler ve sayfalar','notifications'=>'Bildirimler','api'=>'Dış API','payments'=>'Ödeme yöntemleri','inventory'=>'Oyuncu envanteri','integrations'=>'Harici entegrasyonlar','messages'=>'Özel mesajlar'];
 $proModules=[
   'forum'=>['Forum ve öneriler','forum'],
   'support'=>['Destek talepleri ve yardım merkezi','support'],

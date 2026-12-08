@@ -64,7 +64,7 @@ $jsVersion = $coreAssetVersion('assets/app.js');
 $memberShellPrefixes = [
     '/profile', '/account', '/oyuncu', '/siparisler', '/orders', '/odemeler', '/payments', '/cuzdan', '/wallet',
     '/envanter', '/inventory', '/favoriler', '/bildirimler', '/notifications', '/mesajlar', '/haberler', '/haber', '/duyurular', '/duyuru',
-    '/basvurular', '/basvurularim', '/sunucu',
+    '/sunucu',
 ];
 $isMemberPaymentFlow = is_string($currentPath ?? null)
     && (preg_match('#^/siparisler/\d+/odeme(?:/[^/]+)?$#', $currentPath) === 1 || str_starts_with($currentPath, '/odemeler/'));
@@ -131,7 +131,6 @@ $primaryNavItems = [
     ['href' => '/haberler', 'label' => 'Haberler', 'active_prefixes' => ['/haberler', '/haber']],
     ['href' => '/duyurular', 'label' => 'Duyurular', 'active_prefixes' => ['/duyurular', '/duyuru']],
     ['href' => '/magaza', 'label' => 'Mağaza', 'active_prefixes' => ['/magaza', '/sepet', '/cart', '/checkout', '/siparisler', '/orders', '/cuzdan', '/wallet', '/envanter', '/inventory', '/favoriler', '/odemeler', '/payments']],
-    ['href' => '/pro', 'label' => 'Warext Pro', 'active_prefixes' => ['/pro']],
     ['href' => '/uyeler', 'label' => 'Üyeler'],
 ];
 $navModuleByPath = [

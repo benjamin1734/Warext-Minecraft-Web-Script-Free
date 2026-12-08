@@ -8,7 +8,7 @@ $statusName = (string) ($serverStatus['name'] ?? 'Minecraft');
   <div class="container nexus-footer__shell">
     <section class="nexus-footer__brand" aria-label="Warext Nexus">
       <div class="nexus-footer__brandline">
-        <span class="nexus-footer__mark" aria-hidden="true">W</span>
+        <span class="nexus-footer__mark" aria-hidden="true"><img src="/assets/brand/warext-server-logo-v1.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
         <div>
           <strong><?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></strong>
           <span>Powered by Warext Nexus</span>
@@ -33,9 +33,7 @@ $statusName = (string) ($serverStatus['name'] ?? 'Minecraft');
     <nav class="nexus-footer__column" aria-label="Topluluk ve destek">
       <strong>Topluluk</strong>
       <a href="/duyurular">Duyurular</a>
-      <a href="/basvurular">Başvurular</a>
       <?php if (($shellUser ?? null) !== null): ?><a href="/profile">Hesabım</a><?php else: ?><a href="/login">Giriş Yap</a><?php endif; ?>
-      <a href="/pro">Warext Pro</a>
     </nav>
 
     <?php if ($footerPages !== []): ?>
@@ -46,6 +44,8 @@ $statusName = (string) ($serverStatus['name'] ?? 'Minecraft');
         <?php endforeach; ?>
       </nav>
     <?php endif; ?>
+
+    <nav class="nexus-footer__column nexus-footer__pro" aria-label="Warext Pro"><strong>Warext Pro</strong><a href="/pro">Pro özelliklerini incele</a></nav>
   </div>
   <div class="container nexus-footer__bottom">
     <span>© <?= date('Y') ?> <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></span>

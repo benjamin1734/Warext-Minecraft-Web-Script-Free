@@ -78,11 +78,6 @@ final class HomepageSectionRegistry
                 'limit' => self::number('Adet', 6, 1, 16),
                 'role_keys' => self::text('Rol anahtarları', 'administrator'),
             ]),
-            'applications' => self::section('Başvurular CTA', 'split', ['split', 'card'], [
-                'title' => self::text('Başlık', 'Ekibe Katıl'),
-                'subtitle' => self::textarea('Açıklama', 'Açık başvuru formlarını incele ve topluluğa katkı sağla.'),
-                'limit' => self::number('Form adedi', 4, 1, 8),
-            ]),
             'statistics' => self::section('İstatistikler', 'grid', ['grid', 'compact'], [
                 'title' => self::text('Başlık', 'Topluluk İstatistikleri'),
             ]),
@@ -127,7 +122,6 @@ final class HomepageSectionRegistry
             'store_categories',
             'campaigns',
             'staff',
-            'applications',
             'statistics',
             'social',
             'footer_cta',

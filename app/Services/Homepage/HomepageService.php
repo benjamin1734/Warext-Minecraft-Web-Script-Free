@@ -385,7 +385,6 @@ final class HomepageService
             'store_categories' => ['categories' => $this->categories((int) ($config['limit'] ?? 8))],
             'campaigns' => ['campaigns' => $this->campaigns((int) ($config['limit'] ?? 3))],
             'staff' => ['members' => $this->staff((int) ($config['limit'] ?? 6), (string) ($config['role_keys'] ?? 'administrator'))],
-            'applications' => ['forms' => $this->applicationForms((int) ($config['limit'] ?? 4))],
             'statistics' => ['stats' => $this->statistics(), 'discord' => [
                 'url' => trim((string) ($this->settings->get('social', 'discord_url', '') ?? '')),
                 'guild_id' => trim((string) ($this->settings->get('social', 'discord_guild_id', '') ?? '')),
@@ -538,19 +537,6 @@ final class HomepageService
         );
         $statement->execute($requested);
         return array_values(array_filter($statement->fetchAll(), 'is_array'));
-    }
-
-    /** @return list<array<string,mixed>> */
-    private function applicationForms(int $limit): array
-    {
-        $limit = max(1, min(8, $limit));
-        return $this->rows(
-            "SELECT name, slug, description
-             FROM application_forms
-             WHERE status = 'open'
-             ORDER BY name ASC, id ASC
-             LIMIT " . $limit
-        );
     }
 
     /** @return array<string,int> */

@@ -206,6 +206,9 @@ final class AdminOperationsService
         if (!preg_match('/^[a-z0-9_]{2,120}$/', $moduleKey)) {
             throw new \InvalidArgumentException('Module key is invalid.');
         }
+        if (defined('WAREXT_FREE_EDITION') && $moduleKey === 'applications') {
+            throw new \InvalidArgumentException('The applications module is not included in the free edition.');
+        }
         if (!$this->repository->setModuleEnabled($moduleKey, $enabled)) {
             throw new \InvalidArgumentException('Module was not found or already had that state.');
         }
@@ -603,7 +606,7 @@ final class AdminOperationsService
             'minecraft.servers.manage','minecraft.commands.manage',
             'store.catalog.manage','orders.manage','wallet.manage',
             'payments.manage','delivery.manage','content.manage',
-            'applications.manage','integrations.manage',
+            'integrations.manage',
             'audit.view','system.manage','settings.manage','themes.manage','updates.manage','backups.manage',
         ];
 
@@ -624,7 +627,14 @@ final class AdminOperationsService
     /** @return list<array<string,mixed>> */
     public function modules(): array
     {
-        return $this->repository->modules();
+        $modules = $this->repository->modules();
+        if (defined('WAREXT_FREE_EDITION')) {
+            $modules = array_values(array_filter(
+                $modules,
+                static fn(array $module): bool => (string) ($module['module_key'] ?? '') !== 'applications'
+            ));
+        }
+        return $modules;
     }
 
     /** @return list<array<string,mixed>> */
@@ -645,7 +655,6 @@ final class AdminOperationsService
             ['Minecraft sunucuları', 'app/Controllers/Admin/MinecraftServerController.php', 'resources/views/admin/minecraft/servers.php'],
             ['Minecraft oyun grupları', 'app/Controllers/Admin/MinecraftServerController.php', 'resources/views/admin/minecraft/groups.php'],
             ['İçerik', 'app/Controllers/Admin/ContentController.php', 'resources/views/admin/content/index.php'],
-            ['Başvurular', 'app/Controllers/Admin/ApplicationController.php', 'resources/views/admin/applications/index.php'],
             ['Entegrasyonlar', 'app/Controllers/Admin/IntegrationController.php', 'resources/views/admin/integrations/index.php'],
         ];
 

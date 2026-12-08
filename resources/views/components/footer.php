@@ -6,9 +6,9 @@ $showCredit = ($footerManifest['credit_visibility'] ?? true) === true;
 $showNavigation = ($footerManifest['show_navigation'] ?? true) === true;
 $showSocial = ($footerManifest['social_links'] ?? true) === true;
 $socialLinks = $showSocial && is_array($socialLinks ?? null) ? $socialLinks : [];
-$footerAvailableColumns = 1 + ($showNavigation ? 2 : 0) + ($socialLinks !== [] ? 1 : 0)
+$footerAvailableColumns = 1 + 1 + ($showNavigation ? 2 : 0) + ($socialLinks !== [] ? 1 : 0)
     + ($showLegalLinks && !empty($footerPages) ? 1 : 0);
-$footerColumns = max(1, min(5, (int) ($footerManifest['columns'] ?? 4), $footerAvailableColumns));
+$footerColumns = max(1, min(6, (int) ($footerManifest['columns'] ?? 5), $footerAvailableColumns));
 $serverAddress = is_array($serverStatus ?? null) && is_string($serverStatus['address'] ?? null)
     ? trim((string) $serverStatus['address']) : '';
 $serverState = is_array($serverStatus ?? null) ? (string) ($serverStatus['state'] ?? 'unknown') : 'unknown';
@@ -30,7 +30,7 @@ $footerMonogram = $footerSiteName !== ''
             <?php if ($footerLogoLight !== ''): ?><img class="site-footer-v3__brand-image site-footer-v3__brand-image--light" src="<?= htmlspecialchars($footerLogoLight, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async"><?php endif; ?>
             <?php if ($footerLogoDark !== ''): ?><img class="site-footer-v3__brand-image site-footer-v3__brand-image--dark" src="<?= htmlspecialchars($footerLogoDark, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async"><?php endif; ?>
           </span>
-        <?php else: ?><span class="brand-mark" aria-hidden="true"><?= htmlspecialchars($footerMonogram, ENT_QUOTES, 'UTF-8') ?></span><?php endif; ?>
+        <?php else: ?><span class="site-footer-v3__brand-logos" aria-hidden="true"><img class="site-footer-v3__brand-image" src="/assets/brand/warext-server-logo-v1.png" alt="" width="56" height="48" loading="lazy" decoding="async"></span><?php endif; ?>
         <span><strong><?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></strong><small>Minecraft topluluğunun merkezi</small></span>
       </a>
       <?php if ($showServerFooter && is_array($serverStatus ?? null)): ?>
@@ -58,7 +58,6 @@ $footerMonogram = $footerSiteName !== ''
       <nav class="site-footer-v3__column" aria-label="Topluluk">
         <h2>Topluluk</h2>
         <a href="/uyeler">Üyeler</a>
-        <a href="/basvurular">Başvurular</a>
         <?php if ($shellUser === null): ?><a href="/register">Aramıza Katıl</a><?php endif; ?>
       </nav>
     <?php endif; ?>
@@ -73,6 +72,11 @@ $footerMonogram = $footerSiteName !== ''
         <?php endforeach; ?>
       </nav>
     <?php endif; ?>
+
+    <nav class="site-footer-v3__column site-footer-v3__pro" aria-label="Warext Pro">
+      <h2>Warext Pro</h2>
+      <a href="/pro">Pro özelliklerini incele</a>
+    </nav>
 
     <?php if ($showLegalLinks && !empty($footerPages)): ?>
       <nav class="site-footer-v3__column site-footer-v3__legal" aria-label="Bilgi ve yasal sayfalar">

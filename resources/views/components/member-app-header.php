@@ -3,7 +3,6 @@ $username = (string) ($shellUser['username'] ?? 'Hesap');
 $accountNav = [
     ['href' => '/profile', 'label' => 'Profilim'],
     ['href' => '/bildirimler', 'label' => 'Bildirimlerim'],
-    ['href' => '/basvurularim', 'label' => 'Başvurularım'],
     ['href' => '/siparisler', 'label' => 'Siparişlerim'],
     ['href' => '/envanter', 'label' => 'Envanterim'],
     ['href' => '/cuzdan', 'label' => 'Cüzdanım'],

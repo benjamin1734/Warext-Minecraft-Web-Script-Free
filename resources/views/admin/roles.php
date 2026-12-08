@@ -6,7 +6,7 @@ $roleKey=(string)($values['role_key']??$editing['role_key']??'');
 $roleName=(string)($values['name']??$editing['name']??'');
 $roleId=(string)($values['role_id']??$editing['id']??'');
 $locked=$editing!==null&&(string)($editing['role_key']??'')==='administrator';
-$groupNames=['admin'=>'Yönetim','audit'=>'Denetim','applications'=>'Başvurular','content'=>'İçerik','delivery'=>'Teslimatlar','integrations'=>'Entegrasyonlar','minecraft'=>'Minecraft','orders'=>'Siparişler','payments'=>'Ödemeler','settings'=>'Ayarlar','store'=>'Mağaza','system'=>'Sistem','users'=>'Kullanıcılar','wallet'=>'Cüzdan','themes'=>'Temalar','backups'=>'Yedekleme','updates'=>'Güncellemeler'];
+$groupNames=['admin'=>'Yönetim','audit'=>'Denetim','content'=>'İçerik','delivery'=>'Teslimatlar','integrations'=>'Entegrasyonlar','minecraft'=>'Minecraft','orders'=>'Siparişler','payments'=>'Ödemeler','settings'=>'Ayarlar','store'=>'Mağaza','system'=>'Sistem','users'=>'Kullanıcılar','wallet'=>'Cüzdan','themes'=>'Temalar','backups'=>'Yedekleme','updates'=>'Güncellemeler'];
 $grouped=[];
 foreach($permissions as $permission){$key=(string)($permission['permission_key']??'');$prefix=strstr($key,'.',true)?:'other';$grouped[$prefix][]=$permission;}
 ksort($grouped);
