@@ -451,6 +451,7 @@ final class UpdateManager
             'update-manifest.json',
             'composer.json',
             'composer.lock',
+            'README.md',
         ];
         $prefixes = [
             'app/',
@@ -705,5 +706,3 @@ final class UpdateManager
         @rmdir($path);
     }
 }
-
-

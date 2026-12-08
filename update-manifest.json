@@ -1,12 +1,29 @@
 {
-  "migrations": [],
   "product": "warext-minecraft-web-script-free",
-  "to": "1.0.1",
-  "files": [],
-  "checksums": {},
+  "manifest_version": 1,
   "package_type": "update",
-  "delete": [],
+  "from": "1.0.1",
+  "to": "1.0.2",
   "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
-  "from": "1.0.0",
-  "manifest_version": 1
+  "migrations": [],
+  "delete": [],
+  "files": [
+    "README.md",
+    "VERSION",
+    "release-manifest.json",
+    "app/Services/Update/UpdateManager.php",
+    "public/assets/app.css",
+    "resources/views/home.php",
+    "themes/nameless-revamp/theme.json"
+  ],
+  "checksums": {
+    "README.md": "f78bc5fa67e37c6b309b9baaca65d29538baba1169811fb8e9c541cbcbbec5d4",
+    "VERSION": "0dc8489f55b24f8c7f12619f9e5e25a3eab2ce5cce7e057413d9c27c26b7d675",
+    "release-manifest.json": "0aa5818c2f89944783f635a819bdf29679404a6c83c1974ea540635a1fc47b1f",
+    "app/Services/Update/UpdateManager.php": "2e6136ae75cbd0b24d3f8b139031ef35033a600988533d13c7905299b91e9090",
+    "public/assets/app.css": "95ce7b2ef2f4c7445f3bccd73559f37c356b22fb22b986870b3112df7d28dd51",
+    "resources/views/home.php": "8848f39c7b09dc6204070d567b6e52089cbab26991af770977b45b4ab0006158",
+    "themes/nameless-revamp/theme.json": "3d3f7fe63a3ab6632fa56192379ba793b076e4bb50ba336b58f3cd160da9f368"
+  },
+  "generated_at": "2026-12-08T16:35:46Z"
 }

@@ -34,4 +34,4 @@ Bu depodaki Warext kodu MIT lisansıyla dağıtılır. Site altbilgisindeki zoru
 
 ## Sürüm
 
-Ücretsiz sürüm: `1.0.1` — temel açık kaynak sürüm.
+Ücretsiz sürüm: `1.0.2` — ana Warext görünüm dosyaları korunur; ücretsiz dağıtım özellikleri bu sürümde sunulur.

@@ -22,9 +22,7 @@
     "component_overrides",
     "layout_overrides"
   ],
-  "view_overrides": {
-    "home": "views/home.php"
-  },
+  "view_overrides": {},
   "ui": {
     "header_variant": "solid",
     "header_density": "comfortable",

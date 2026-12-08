@@ -10,7 +10,7 @@ if ($useDefaultCompositionZones) {
     foreach ($homepageSections as $candidateIndex => $candidateSection) {
         if (!is_array($candidateSection)) continue;
         $candidateKey = (string) ($candidateSection['key'] ?? '');
-        if (in_array($candidateKey, ['campaigns', 'featured_news'], true)) {
+        if (in_array($candidateKey, ['campaigns', 'featured_news', 'forum_recent'], true)) {
             $showcaseIndexes[] = $candidateIndex;
         }
     }
@@ -44,9 +44,6 @@ if ($useDefaultCompositionZones) {
     if (!is_array($section)) continue;
     $key = is_string($section['key'] ?? null) ? (string) $section['key'] : '';
     if (preg_match('/^[a-z][a-z0-9_]{1,60}$/', $key) !== 1) continue;
-
-    // Nameless uses the same global carousel on the homepage and every public page.
-    if (($theme['key'] ?? '') === 'nameless-revamp' && $key === 'hero') continue;
 
     // Keep the designed hero as the first member-facing section; the current
     // announcement remains visible directly after it.
@@ -112,13 +109,13 @@ if ($useDefaultCompositionZones) {
         endif;
     endif;
 
-    if ($useDefaultCompositionZones && in_array($key, ['campaigns', 'featured_news'], true)):
+    if ($useDefaultCompositionZones && in_array($key, ['campaigns', 'featured_news', 'forum_recent'], true)):
         if ($index !== ($showcaseIndexes[0] ?? -1)) continue;
 ?>
   <section class="home-stage home-stage--showcase" aria-label="Öne çıkan topluluk içerikleri">
     <div class="container home-showcase-grid">
       <?php
-      foreach (['campaigns', 'featured_news'] as $showcaseKey):
+      foreach (['campaigns', 'featured_news', 'forum_recent'] as $showcaseKey):
           $showcaseRenderSection = null;
           foreach ($homepageSections as $showcaseSection) {
               if (is_array($showcaseSection) && (string) ($showcaseSection['key'] ?? '') === $showcaseKey) {
@@ -188,10 +185,18 @@ if ($useDefaultCompositionZones) {
                   is_array($showcaseRenderSection['config'] ?? null) ? $showcaseRenderSection['config'] : [],
                   ['title' => 'Aktif Kampanyalar']
               );
+          } else {
+              $showcaseRenderSection['config'] = array_merge(
+                  is_array($showcaseRenderSection['config'] ?? null) ? $showcaseRenderSection['config'] : [],
+                  ['title' => 'Son Forum Konuları']
+              );
           }
 
           $showcaseCardClass = 'home-showcase-card home-showcase-card--' . htmlspecialchars(str_replace('_', '-', $showcaseKey), ENT_QUOTES, 'UTF-8');
-          echo '<div class="' . $showcaseCardClass . '">';
+          $showcaseCardAttributes = $showcaseKey === 'forum_recent'
+              ? ' data-topic-count="' . count((array) ($showcaseData['topics'] ?? [])) . '"'
+              : '';
+          echo '<div class="' . $showcaseCardClass . '"' . $showcaseCardAttributes . '>';
           echo $this->render('homepage.sections.' . str_replace('_', '-', $showcaseKey), array_merge(get_defined_vars(), ['section' => $showcaseRenderSection]));
           echo '</div>';
       endforeach;
@@ -231,6 +236,48 @@ if ($useDefaultCompositionZones) {
         continue;
     endif;
 
+
+    if ($useDefaultCompositionZones && $key === 'forum_recent'):
+        $nextSection = $homepageSections[$index + 1] ?? null;
+        $nextKey = is_array($nextSection) && is_string($nextSection['key'] ?? null) ? (string) $nextSection['key'] : '';
+        if ($nextKey === 'vote_cta'):
+?>
+  <section class="home-stage home-stage--community-zone">
+    <div class="container home-community-zone">
+      <div class="home-community-zone__forum">
+        <?= $this->render('homepage.sections.forum-recent', array_merge(get_defined_vars(), ['section' => $section])) ?>
+      </div>
+      <aside class="home-community-zone__vote">
+        <?= $this->render('homepage.sections.vote-cta', array_merge(get_defined_vars(), ['section' => $nextSection])) ?>
+      </aside>
+    </div>
+  </section>
+<?php
+            $index++;
+            continue;
+        endif;
+    endif;
+
+    if ($useDefaultCompositionZones && $key === 'faq'):
+        $nextSection = $homepageSections[$index + 1] ?? null;
+        $nextKey = is_array($nextSection) && is_string($nextSection['key'] ?? null) ? (string) $nextSection['key'] : '';
+        if ($nextKey === 'support'):
+?>
+  <section class="home-stage home-stage--help-zone">
+    <div class="container home-help-zone">
+      <div class="home-help-zone__faq">
+        <?= $this->render('homepage.sections.faq', array_merge(get_defined_vars(), ['section' => $section])) ?>
+      </div>
+      <div class="home-help-zone__support">
+        <?= $this->render('homepage.sections.support', array_merge(get_defined_vars(), ['section' => $nextSection])) ?>
+      </div>
+    </div>
+  </section>
+<?php
+            $index++;
+            continue;
+        endif;
+    endif;
 
     if ($useDefaultCompositionZones && $key === 'statistics'):
         $nextSection = $homepageSections[$index + 1] ?? null;
