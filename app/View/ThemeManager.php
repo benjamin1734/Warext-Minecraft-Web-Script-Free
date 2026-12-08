@@ -53,9 +53,10 @@ final class ThemeManager
     {
         $resolved = $this->resolver?->resolve();
         $requested = $resolved?->manifest->key
-            ?? ($this->settings->get('appearance', 'theme', 'default') ?? 'default');
+            ?? ($this->settings->get('appearance', 'theme', 'nameless-revamp') ?? 'nameless-revamp');
 
         $theme = $this->findTheme($requested)
+            ?? $this->findTheme('nameless-revamp')
             ?? $this->findTheme('default')
             ?? $this->findTheme('dark');
 
@@ -215,7 +216,7 @@ final class ThemeManager
 
         $result = [];
         $resolved = $this->resolver?->resolve();
-        $recommendedKey = $this->settings->get('appearance', 'recommended_theme', 'default') ?? 'default';
+        $recommendedKey = $this->settings->get('appearance', 'recommended_theme', 'nameless-revamp') ?? 'nameless-revamp';
         if (in_array($recommendedKey, self::DEPRECATED_FIRST_PARTY_THEMES, true)) {
             $recommendedKey = 'default';
         }
@@ -254,7 +255,7 @@ final class ThemeManager
                 'available_update' => $this->decodeUpdateMetadata($row['available_update_json'] ?? null),
                 'trusted_php' => $manifest !== null && $this->hasPhpViews($manifest->directory),
                 'tokens' => $tokens,
-                'current' => ($this->settings->get('appearance', 'theme', 'default') ?? 'default') === $key,
+                'current' => ($this->settings->get('appearance', 'theme', 'nameless-revamp') ?? 'nameless-revamp') === $key,
                 'preview' => $resolved !== null
                     && $resolved->preview
                     && $resolved->manifest->key === $key,
@@ -335,7 +336,7 @@ final class ThemeManager
 
     public function activeKey(): string
     {
-        return $this->settings->get('appearance', 'theme', 'default') ?? 'default';
+        return $this->settings->get('appearance', 'theme', 'nameless-revamp') ?? 'nameless-revamp';
     }
 
     public function setCurrent(string $themeKey): void

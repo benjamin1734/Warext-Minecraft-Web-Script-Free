@@ -6,7 +6,7 @@
   "author": "Warext Studios",
   "description": "Warext tema sistemi için hazırlanmış açık ve koyu mod destekli modern topluluk teması.",
   "license": "MIT",
-  "min_core_version": "1.1.0",
+  "min_core_version": "1.0.0",
   "max_core_version": "1.2.0",
   "assets": {
     "css": [

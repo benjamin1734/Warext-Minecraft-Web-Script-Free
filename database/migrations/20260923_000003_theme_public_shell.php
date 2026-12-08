@@ -91,7 +91,7 @@ return new class implements MigrationInterface {
              VALUES (?, ?, ?)'
         );
         foreach ([
-            ['appearance', 'theme', 'dark'],
+            ['appearance', 'theme', 'nameless-revamp'],
             ['appearance', 'brand_short', 'WAREXT'],
             ['appearance', 'hero_title', 'Minecraft topluluğun için tek merkez.'],
             ['appearance', 'hero_text', 'Hesabını yönet, mağazayı kullan ve sunucu dünyasına tek panelden eriş.'],
