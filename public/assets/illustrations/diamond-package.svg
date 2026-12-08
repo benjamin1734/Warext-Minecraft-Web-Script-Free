@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Minecraft elmas paketi voxel illüstrasyonu" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="720" fill="#176276"/>
+  <ellipse cx="640" cy="290" rx="300" ry="235" fill="#a9f8ff" opacity=".12"/>
+  <path d="M0 445 170 372l144 57 154-127 164 104 152-98 146 86 144-57 126 77v306H0Z" fill="#1a4c59" opacity=".82"/>
+  <path d="m0 520 155-66 149 53 176-94 162 71 164-83 150 85 133-62 111 48v248H0Z" fill="#173b49"/>
+  <g fill="#c7fbff" opacity=".75">
+    <path d="M136 112h18v18h-18zM1000 132h14v14h-14zM930 284h12v12h-12zM238 283h10v10h-10zM1040 386h18v18h-18zM318 174h12v12h-12z"/>
+    <path d="M155 121h-20v-4h20v-20h4v20h20v4h-20v20h-4zM987 139h-15v-4h15v-15h4v15h15v4h-15v15h-4z"/>
+  </g>
+  <ellipse cx="610" cy="552" rx="258" ry="40" fill="#071c28" opacity=".55"/>
+  <path d="m354 504 78-46h347l84 46-82 48H435Z" fill="#78919a"/>
+  <path d="m354 504 81 48v86l-81-47z" fill="#2b4654"/>
+  <path d="m435 552 346-1v87H435Z" fill="#233c4a"/>
+  <path d="m781 551 82-47v88l-82 46z" fill="#233c4a"/>
+  <path d="m438 550 171-35 174 36-173 47z" fill="#a4bbc0"/>
+  <g transform="translate(0 -9)">
+    <path d="m609 144 188 122-45 156-143 138-143-138-45-156z" fill="#6deaf0" stroke="#d9ffff" stroke-width="11" stroke-linejoin="bevel"/>
+    <path d="m609 144 0 416-143-138-45-156z" fill="#35bbd0" opacity=".92"/>
+    <path d="m609 144 188 122-45 156-143 138z" fill="#12668c"/>
+    <path d="m421 266 188 53 188-53M609 319v241M466 422l143-103 143 103" fill="none" stroke="#eaffff" stroke-opacity=".76" stroke-width="9"/>
+    <path d="m609 144 0 175M421 266l45 156M797 266l-45 156" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="7"/>
+    <path d="m488 275 120-90v115zM730 275 612 185v115z" fill="#fff" opacity=".32"/>
+  </g>
+  <path d="m0 657 148-20 147 20 163-17 174 23 167-21 171 15 141-16 89 12v67H0Z" fill="#102c3a" opacity=".88"/>
+  <rect width="1200" height="720" fill="none" stroke="#d9ffff" stroke-opacity=".13" stroke-width="4"/>
+</svg>

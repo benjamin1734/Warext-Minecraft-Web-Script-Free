@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "key": "nexus",
+  "name": "Warext Nexus",
+  "version": "1.0.0",
+  "author": "Warext Studios",
+  "description": "Warext için üst düzey koyu Minecraft sunucu teması; geniş karşılama alanı, sunucu göstergeleri ve modern topluluk deneyimi.",
+  "license": "MIT",
+  "min_core_version": "1.0.10",
+  "max_core_version": "1.2.0",
+  "assets": {
+    "css": [
+      "assets/theme.css"
+    ],
+    "js": []
+  },
+  "preview": "preview.svg",
+  "settings_schema": "settings.schema.json",
+  "capabilities": [
+    "legacy_tokens",
+    "view_overrides",
+    "component_overrides",
+    "layout_overrides"
+  ],
+  "view_overrides": {
+    "components.footer": "views/components/footer.php"
+  },
+  "ui": {
+    "header_variant": "transparent",
+    "header_density": "comfortable",
+    "logo_variant": "auto",
+    "mega_menu": true
+  },
+  "homepage": {
+    "preset": [
+      "announcement",
+      "hero",
+      "server_ip",
+      "discord",
+      "featured_products",
+      "featured_news",
+      "staff",
+      "statistics",
+      "footer_cta"
+    ],
+    "variants": {
+      "hero": "server-hud",
+      "server_ip": "card",
+      "discord": "split",
+      "featured_products": "carousel-ready",
+      "featured_news": "spotlight",
+      "staff": "compact",
+      "statistics": "compact",
+      "footer_cta": "banner"
+    },
+    "defaults": {
+      "hero": {
+        "eyebrow": "MINECRAFT SUNUCUSU",
+        "overlay": "strong",
+        "focal_point": "right",
+        "alignment": "left",
+        "server_widget": true,
+        "min_height": 660,
+        "cta1_label": "Sunucuya Katıl",
+        "cta1_url": "/magaza",
+        "cta2_label": "Üyeleri Keşfet",
+        "cta2_url": "/uyeler"
+      },
+      "server_ip": {
+        "title": "Nexus'a Bağlan",
+        "label": "IP'yi Kopyala"
+      },
+      "discord": {
+        "title": "Topluluğun Merkezine Katıl",
+        "subtitle": "Etkinlikler, ekip duyuruları ve oyuncular tek Discord merkezinde."
+      },
+      "featured_products": {
+        "title": "Sunucuda Öne Çıkanlar",
+        "limit": 4
+      },
+      "featured_news": {
+        "title": "Nexus Güncellemeleri",
+        "limit": 3
+      },
+      "staff": {
+        "title": "Nexus Ekibi",
+        "limit": 6
+      },
+      "statistics": {
+        "title": "Network Nabzı"
+      },
+      "footer_cta": {
+        "title": "Nexus'a giriş yapmaya hazır mısın?",
+        "subtitle": "Hesabını oluştur, topluluğa katıl ve maceraya başla.",
+        "label": "Hemen Başla",
+        "url": "/register"
+      }
+    }
+  },
+  "store": {
+    "category_nav": "sidebar",
+    "artwork_ratio": "16:9",
+    "desktop_columns": 4,
+    "card_variant": "elevated",
+    "featured_category": true
+  },
+  "content": {
+    "listing_variant": "cards",
+    "card_variant": "elevated",
+    "featured_article": true,
+    "announcement_variant": "banner"
+  },
+  "auth": {
+    "layout": "split",
+    "visual": "network",
+    "show_brand_panel": true
+  },
+  "profile": {
+    "hero_variant": "character",
+    "stats_variant": "inline",
+    "avatar_shape": "rounded",
+    "minecraft_visual": true
+  },
+  "notifications": {
+    "layout": "split",
+    "group_by_date": true
+  },
+  "applications": {
+    "layout": "grid",
+    "thread_variant": "timeline"
+  },
+  "legal": {
+    "layout": "card",
+    "max_width": "readable"
+  }
+}

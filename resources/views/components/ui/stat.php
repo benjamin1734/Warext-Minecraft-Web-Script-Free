@@ -1,0 +1,1 @@
+<?php $value=is_scalar($value??null)?(string)$value:'';$label=is_string($label??null)?trim($label):''; ?><div class="ui-stat"><strong class="ui-stat__value ui-long-text"><?= htmlspecialchars($value,ENT_QUOTES,'UTF-8') ?></strong><span class="ui-stat__label"><?= htmlspecialchars($label,ENT_QUOTES,'UTF-8') ?></span></div>

@@ -1,0 +1,284 @@
+<?php
+$runtimeManifest = is_array($theme['manifest'] ?? null) ? $theme['manifest'] : [];
+$runtimeMotion = is_array($runtimeManifest['motion'] ?? null) ? (string) ($runtimeManifest['motion']['level'] ?? 'normal') : 'normal';
+if (!in_array($runtimeMotion, ['off','subtle','normal','strong'], true)) {
+    $runtimeMotion = 'normal';
+}
+$runtimeTexture = is_array($runtimeManifest['texture'] ?? null) ? (string) ($runtimeManifest['texture']['intensity'] ?? 'medium') : 'medium';
+if (!in_array($runtimeTexture, ['low','medium','high'], true)) {
+    $runtimeTexture = 'medium';
+}
+$runtimeModeConfig = is_array($runtimeManifest['mode'] ?? null) ? $runtimeManifest['mode'] : [];
+$runtimeModePolicy = (string) ($runtimeModeConfig['policy'] ?? 'light');
+if (!in_array($runtimeModePolicy, ['user','light','dark','system'], true)) {
+    $runtimeModePolicy = 'light';
+}
+$runtimeModeDefault = (string) ($runtimeModeConfig['default'] ?? 'light');
+if (!in_array($runtimeModeDefault, ['light','dark','system'], true)) {
+    $runtimeModeDefault = 'light';
+}
+$runtimeModeUserChoice = ($runtimeModeConfig['user_choice'] ?? false) === true && $runtimeModePolicy === 'user';
+$runtimeMode = $runtimeModePolicy === 'user' ? $runtimeModeDefault : $runtimeModePolicy;
+$runtimeCards = is_array($runtimeManifest['cards'] ?? null) ? $runtimeManifest['cards'] : [];
+$runtimeTypography = is_array($runtimeManifest['typography'] ?? null) ? $runtimeManifest['typography'] : [];
+$runtimePalette = is_array($runtimeManifest['palette'] ?? null) ? $runtimeManifest['palette'] : [];
+$cardRadiusValue = $runtimeCards['radius'] ?? null;
+$cardRadius = is_string($cardRadiusValue) && in_array($cardRadiusValue, ['7px','12px','14px','18px','20px','24px'], true) ? $cardRadiusValue : '7px';
+$cardBorderValue = $runtimeCards['border'] ?? null;
+$cardBorder = is_string($cardBorderValue) && in_array($cardBorderValue, ['none','subtle','strong'], true) ? $cardBorderValue : 'subtle';
+$cardShadowValue = $runtimeCards['shadow'] ?? null;
+$cardShadow = is_string($cardShadowValue) && in_array($cardShadowValue, ['none','soft','strong'], true) ? $cardShadowValue : 'soft';
+$cardHoverValue = $runtimeCards['hover'] ?? null;
+$cardHover = is_string($cardHoverValue) && in_array($cardHoverValue, ['none','lift','glow'], true) ? $cardHoverValue : 'lift';
+$cardMediaRatioValue = $runtimeCards['media_ratio'] ?? null;
+$cardMediaRatio = is_string($cardMediaRatioValue) && in_array($cardMediaRatioValue, ['16:9','4:3','1:1','3:4'], true) ? $cardMediaRatioValue : '4:3';
+$cardBlur = max(0, min(24, (int) ($runtimeCards['blur'] ?? 0)));
+$baseSize = max(14, min(20, (int) ($runtimeTypography['base_size'] ?? 16)));
+$headingWeight = max(500, min(900, (int) ($runtimeTypography['heading_weight'] ?? 800)));
+$bodyWeight = max(400, min(700, (int) ($runtimeTypography['body_weight'] ?? 500)));
+$headingScale = max(100, min(140, (int) ($runtimeTypography['heading_scale'] ?? 112)));
+$runtimeCssVariables = (string) ($theme['css_variables'] ?? '');
+foreach ([
+    '--w-card-radius' => $cardRadius,
+    '--w-card-blur' => $cardBlur . 'px',
+    '--w-theme-base-size' => $baseSize . 'px',
+    '--w-theme-heading-weight' => (string) $headingWeight,
+    '--w-theme-body-weight' => (string) $bodyWeight,
+    '--w-theme-heading-scale' => (string) ($headingScale / 100),
+    '--w-accent-secondary' => (string) ($runtimePalette['accent_secondary'] ?? ''),
+    '--w-raised' => (string) ($runtimePalette['raised'] ?? ''),
+    '--w-warning' => (string) ($runtimePalette['warning'] ?? ''),
+] as $name => $value) {
+    if ($value !== '') {
+        $runtimeCssVariables .= ($runtimeCssVariables !== '' ? ';' : '') . $name . ':' . $value;
+    }
+}
+$coreAssetVersion = static function (string $asset): string {
+    $relative = ltrim($asset, '/');
+    $file = dirname(__DIR__, 3) . '/public/' . $relative;
+    $mtime = @filemtime($file);
+    return $mtime !== false ? (string) $mtime : '1';
+};
+$cssVersion = $coreAssetVersion('assets/app.css');
+$jsVersion = $coreAssetVersion('assets/app.js');
+$memberShellPrefixes = [
+    '/profile', '/account', '/oyuncu', '/siparisler', '/orders', '/odemeler', '/payments', '/cuzdan', '/wallet',
+    '/envanter', '/inventory', '/favoriler', '/bildirimler', '/notifications', '/mesajlar', '/haberler', '/haber', '/duyurular', '/duyuru',
+    '/basvurular', '/basvurularim', '/sunucu',
+];
+$isMemberPaymentFlow = is_string($currentPath ?? null)
+    && (preg_match('#^/siparisler/\d+/odeme(?:/[^/]+)?$#', $currentPath) === 1 || str_starts_with($currentPath, '/odemeler/'));
+$showMemberSidebar = !$isMemberPaymentFlow
+    && ($theme['key'] ?? '') === 'default'
+    && empty($theme['is_preview'])
+    && is_array($shellUser ?? null)
+    && is_string($currentPath ?? null)
+    && $currentPath !== '/'
+    && array_reduce(
+        $memberShellPrefixes,
+        static fn(bool $matched, string $prefix): bool => $matched || $currentPath === $prefix || str_starts_with($currentPath, $prefix . '/'),
+        false
+    );
+$showMemberAppShell = false;
+$memberAppShellMode = 'profile';
+if (is_string($currentPath ?? null) && (
+    in_array($currentPath, ['/siparisler', '/orders', '/magaza', '/sepet', '/cart', '/cuzdan', '/wallet', '/envanter', '/inventory', '/favoriler'], true)
+    || str_starts_with($currentPath, '/siparisler/')
+    || str_starts_with($currentPath, '/orders/')
+    || str_starts_with($currentPath, '/magaza/')
+    || str_starts_with($currentPath, '/odemeler/')
+    || str_starts_with($currentPath, '/payments/')
+)) {
+    $memberAppShellMode = 'commerce';
+} elseif (is_string($currentPath ?? null) && (
+    in_array($currentPath, ['/bildirimler', '/notifications', '/mesajlar', '/haberler', '/duyurular', '/duyuru', '/sunucu'], true)
+    || str_starts_with($currentPath, '/bildirimler/')
+    || str_starts_with($currentPath, '/notifications/')
+    || str_starts_with($currentPath, '/mesajlar/')
+    || str_starts_with($currentPath, '/haberler/')
+    || str_starts_with($currentPath, '/duyurular/')
+    || str_starts_with($currentPath, '/duyuru/')
+    || str_starts_with($currentPath, '/haber/')
+)) {
+    $memberAppShellMode = 'community';
+} elseif (is_string($currentPath ?? null) && (
+    $currentPath === '/profile' || $currentPath === '/account'
+    || $currentPath === '/oyuncu' || str_starts_with($currentPath, '/oyuncu/')
+    || str_starts_with($currentPath, '/profile/')
+    || str_starts_with($currentPath, '/account/')
+)) {
+    $memberAppShellMode = 'profile';
+}
+$isMemberCommerceDashboard = is_string($currentPath ?? null) && (
+    in_array($currentPath, ['/siparisler', '/cuzdan', '/wallet', '/envanter', '/inventory', '/favoriler'], true)
+    || preg_match('#^/siparisler/\d+$#', $currentPath) === 1
+);
+$showMemberAppShell = $showMemberSidebar && $memberAppShellMode !== 'profile';
+$showCart = $showMemberAppShell
+    ? ($memberAppShellMode === 'commerce' && (($headerConfig['show_cart'] ?? true) === true))
+    : (($headerConfig['show_cart'] ?? true) === true);
+$useMemberAppHeader = $showMemberAppShell
+    || (
+        ($theme['key'] ?? '') === 'default'
+        && empty($theme['is_preview'])
+        && is_array($shellUser ?? null)
+    );
+$primaryNav = [];
+$enabledModules = is_array($enabledModules ?? null) ? $enabledModules : [];
+$primaryNavItems = [
+    ['href' => '/', 'label' => 'Ana Sayfa'],
+    ['href' => '/sunucu', 'label' => 'Sunucular'],
+    ['href' => '/haberler', 'label' => 'Haberler', 'active_prefixes' => ['/haberler', '/haber']],
+    ['href' => '/duyurular', 'label' => 'Duyurular', 'active_prefixes' => ['/duyurular', '/duyuru']],
+    ['href' => '/magaza', 'label' => 'Mağaza', 'active_prefixes' => ['/magaza', '/sepet', '/cart', '/checkout', '/siparisler', '/orders', '/cuzdan', '/wallet', '/envanter', '/inventory', '/favoriler', '/odemeler', '/payments']],
+    ['href' => '/pro', 'label' => 'Warext Pro', 'active_prefixes' => ['/pro']],
+    ['href' => '/uyeler', 'label' => 'Üyeler'],
+];
+$navModuleByPath = [
+    '/sunucu' => 'minecraft', '/haberler' => 'content', '/duyurular' => 'content',
+    '/magaza' => 'store', '/uyeler' => 'auth',
+];
+$primaryNav = array_values(array_filter($primaryNavItems, static function (array $item) use ($enabledModules, $navModuleByPath): bool {
+    $module = $navModuleByPath[(string) ($item['href'] ?? '')] ?? null;
+    return $module === null || !array_key_exists($module, $enabledModules) || $enabledModules[$module] === true;
+}));
+$memberAppShellClass = $showMemberAppShell
+    ? 'member-app-shell member-app-shell--' . $memberAppShellMode . ($isMemberCommerceDashboard ? ' member-app-shell--commerce-dashboard' : '')
+    : '';
+$bodyClassNames = $memberAppShellClass !== '' ? preg_split('/\s+/', trim($memberAppShellClass)) : [];
+if (($currentPath ?? '/') === '/') $bodyClassNames[] = 'public-homepage';
+$bodyClassNames = array_values(array_unique(array_filter($bodyClassNames, 'is_string')));
+$bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchars(implode(' ', $bodyClassNames), ENT_QUOTES, 'UTF-8') . '"';
+?>
+<!doctype html>
+<html lang="tr" data-theme="<?= htmlspecialchars((string) ($theme['key'] ?? 'default'), ENT_QUOTES, 'UTF-8') ?>" data-theme-preview="<?= !empty($theme['is_preview']) ? '1' : '0' ?>" data-theme-motion="<?= htmlspecialchars($runtimeMotion, ENT_QUOTES, 'UTF-8') ?>" data-theme-texture="<?= htmlspecialchars($runtimeTexture, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode="<?= htmlspecialchars($runtimeMode, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-policy="<?= htmlspecialchars($runtimeModePolicy, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-default="<?= htmlspecialchars($runtimeModeDefault, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-user-choice="<?= $runtimeModeUserChoice ? '1' : '0' ?>" data-card-border="<?= htmlspecialchars($cardBorder, ENT_QUOTES, 'UTF-8') ?>" data-card-shadow="<?= htmlspecialchars($cardShadow, ENT_QUOTES, 'UTF-8') ?>" data-card-hover="<?= htmlspecialchars($cardHover, ENT_QUOTES, 'UTF-8') ?>" data-card-media-ratio="<?= htmlspecialchars($cardMediaRatio, ENT_QUOTES, 'UTF-8') ?>" style="<?= htmlspecialchars($runtimeCssVariables, ENT_QUOTES, 'UTF-8') ?>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <?php if (($theme['key'] ?? '') === 'nameless-revamp' && empty($showMemberSidebar)): ?><link rel="preload" as="image" href="/assets/illustrations/hero-modern.jpg" fetchpriority="high"><?php endif; ?>
+  <link rel="icon" type="image/png" href="/assets/brand/warext-server-logo-v1.png">
+  <link rel="apple-touch-icon" href="/assets/brand/warext-server-logo-v1.png">
+  <title><?= htmlspecialchars((string) ($pageTitle ?? $siteName), ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></title>
+  <?php $resolvedMetaDescription = !empty($metaDescription) ? (string) $metaDescription : ($siteName . ' — Minecraft sunucu topluluğu, mağaza ve haberler.'); ?>
+  <meta name="description" content="<?= htmlspecialchars($resolvedMetaDescription, ENT_QUOTES, 'UTF-8') ?>">
+  <?php if (!empty($canonicalUrl)): ?><link rel="canonical" href="<?= htmlspecialchars((string) $canonicalUrl, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
+  <?php foreach (($headImagePreloads ?? []) as $preloadImage): if (is_string($preloadImage) && str_starts_with($preloadImage, '/assets/illustrations/')): ?><link rel="preload" as="image" href="<?= htmlspecialchars($preloadImage, ENT_QUOTES, 'UTF-8') ?>" fetchpriority="high">
+  <?php endif; endforeach; ?>
+  <meta property="og:title" content="<?= htmlspecialchars((string) ($pageTitle ?? $siteName), ENT_QUOTES, 'UTF-8') ?>">
+  <?php if (!empty($metaDescription)): ?><meta property="og:description" content="<?= htmlspecialchars((string) $metaDescription, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
+  <?php if (!empty($canonicalUrl)): ?><meta property="og:url" content="<?= htmlspecialchars((string) $canonicalUrl, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
+  <meta property="og:type" content="<?= htmlspecialchars((string) ($ogType ?? 'website'), ENT_QUOTES, 'UTF-8') ?>">
+  <?php if (!empty($robotsMeta)): ?><meta name="robots" content="<?= htmlspecialchars((string) $robotsMeta, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
+  <?php if (!empty($structuredData) && is_array($structuredData)): ?><script type="application/ld+json"><?= json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script><?php endif; ?>
+  <link rel="stylesheet" href="/assets/app.css?v=<?= rawurlencode($cssVersion) ?>">
+  <?php if ($currentPath === '/oneriler'): ?><link rel="stylesheet" href="/assets/suggestions.css?v=<?= rawurlencode($coreAssetVersion('assets/suggestions.css')) ?>"><?php endif; ?>
+  <?php foreach (($theme['styles'] ?? []) as $themeStyle): $sep = str_contains((string) $themeStyle, '?') ? '&' : '?'; ?><link rel="stylesheet" href="<?= htmlspecialchars((string) $themeStyle . $sep . 'v=' . rawurlencode((string) ($theme['version'] ?? '')), ENT_QUOTES, 'UTF-8') ?>"><?php endforeach; ?>
+  <?php if (($theme['key'] ?? '') === 'default'): ?><link rel="stylesheet" href="/assets/shell-identity.css?v=<?= rawurlencode($coreAssetVersion('assets/shell-identity.css')) ?>"><?php endif; ?>
+  <?php if (!empty($storeUi) && ($theme['key'] ?? '') === 'default'): ?><link rel="stylesheet" href="/assets/store-identity.css?v=<?= rawurlencode($coreAssetVersion('assets/store-identity.css')) ?>"><?php endif; ?>
+  <?php if (($theme['key'] ?? '') === 'default'): ?><link rel="stylesheet" href="/assets/modern-public.css?v=<?= rawurlencode($coreAssetVersion('assets/modern-public.css')) ?>"><?php endif; ?>
+  <?php if (($theme['key'] ?? '') === 'default'): ?>
+    <?php if ($showMemberAppShell): ?>
+      <link rel="stylesheet" href="/assets/member-design-system.css?v=<?= rawurlencode($coreAssetVersion('assets/member-design-system.css')) ?>">
+    <?php else: ?>
+      <link rel="stylesheet" href="/assets/member-design-system.css?v=<?= rawurlencode($coreAssetVersion('assets/member-design-system.css')) ?>" media="print" onload="this.media='all'">
+      <noscript><link rel="stylesheet" href="/assets/member-design-system.css?v=<?= rawurlencode($coreAssetVersion('assets/member-design-system.css')) ?>"></noscript>
+    <?php endif; ?>
+  <?php endif; ?>
+  <?php if (($theme['key'] ?? '') === 'default'): ?><link rel="stylesheet" href="/assets/public-showcase-design.css?v=<?= rawurlencode($coreAssetVersion('assets/public-showcase-design.css')) ?>"><?php endif; ?>
+</head>
+<body<?= $bodyClassAttribute ?>>
+<a class="skip-link" href="#main-content">İçeriğe geç</a>
+<?php if ($useMemberAppHeader): ?>
+<?= $this->render('components.member-app-header', get_defined_vars()) ?>
+<?php else: ?>
+<?= $this->render('components.navbar', get_defined_vars()) ?>
+<?php endif; ?>
+<?php
+$showGlobalPageHero = ($theme['key'] ?? '') === 'nameless-revamp'
+    && empty($showMemberSidebar);
+$globalHeroSettings = is_array($theme['studio_settings'] ?? null) ? $theme['studio_settings'] : [];
+$globalHeroDefaults = [
+    1 => ['Yeni dünyalara bağlan', 'Warext topluluğunda sunucuları keşfet, haberleri takip et ve macerana katıl.', '/assets/illustrations/hero-modern.jpg', 'Sunucuları keşfet', '/sunucu'],
+    2 => ['Topluluğu keşfet', 'Warext üyelerini ve topluluk duyurularını tek yerden takip et.', '/assets/illustrations/announcement-community.jpg', 'Üyeleri keşfet', '/uyeler'],
+    3 => ['Maceranı seç', 'Rütbeleri, kasaları ve topluluk için hazırlanan içerikleri incele.', '/assets/illustrations/news-season.jpg', 'Mağazayı keşfet', '/magaza'],
+];
+$globalHeroSlides = [];
+foreach ($globalHeroDefaults as $slideNumber => [$defaultTitle, $defaultSubtitle, $defaultArtwork, $defaultCtaLabel, $defaultCtaUrl]) {
+    $prefix = 'global_hero.slide_' . $slideNumber . '_';
+    $title = trim((string) ($globalHeroSettings[$prefix . 'title'] ?? $defaultTitle));
+    if ($title === '') continue;
+    $globalHeroSlides[] = [
+        'title' => $title,
+        'subtitle' => trim((string) ($globalHeroSettings[$prefix . 'subtitle'] ?? $defaultSubtitle)),
+        'artwork' => trim((string) ($globalHeroSettings[$prefix . 'artwork'] ?? $defaultArtwork)),
+        'cta_label' => trim((string) ($globalHeroSettings[$prefix . 'cta_label'] ?? $defaultCtaLabel)),
+        'cta_url' => trim((string) ($globalHeroSettings[$prefix . 'cta_url'] ?? $defaultCtaUrl)),
+    ];
+}
+$globalHeroInterval = max(4, min(15, (int) ($globalHeroSettings['global_hero.interval'] ?? 7)));
+$globalHeroServerState = is_array($serverStatus ?? null) ? (string) ($serverStatus['state'] ?? 'unknown') : 'unknown';
+if (!in_array($globalHeroServerState, ['online', 'offline', 'unknown'], true)) $globalHeroServerState = 'unknown';
+$globalHeroServerAddress = is_array($serverStatus ?? null) && is_string($serverStatus['address'] ?? null)
+    ? trim((string) $serverStatus['address']) : '';
+?>
+<?php if ($showGlobalPageHero && $globalHeroSlides !== []): ?>
+<section class="global-page-hero" aria-label="<?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?>" data-global-hero data-interval="<?= $globalHeroInterval ?>">
+    <div class="global-page-hero__slides">
+      <?php foreach ($globalHeroSlides as $slideIndex => $slide): ?>
+        <article class="global-page-hero__slide<?= $slideIndex === 0 ? ' is-active' : '' ?>" data-global-hero-slide aria-hidden="<?= $slideIndex === 0 ? 'false' : 'true' ?>">
+          <?php if ($slide['artwork'] !== ''): ?><img class="global-page-hero__image" src="<?= htmlspecialchars($slide['artwork'], ENT_QUOTES, 'UTF-8') ?>" alt="" width="1600" height="900" loading="<?= $slideIndex === 0 ? 'eager' : 'lazy' ?>" <?= $slideIndex === 0 ? 'fetchpriority="high"' : '' ?> decoding="async"><?php endif; ?>
+          <div class="global-page-hero__shade"></div>
+          <div class="container global-page-hero__layout">
+            <div class="global-page-hero__copy">
+              <span class="global-page-hero__eyebrow"><?= htmlspecialchars((string) ($siteName ?? 'Warext Minecraft'), ENT_QUOTES, 'UTF-8') ?></span>
+              <h1><?= htmlspecialchars($slide['title'], ENT_QUOTES, 'UTF-8') ?></h1>
+              <p><?= htmlspecialchars($slide['subtitle'], ENT_QUOTES, 'UTF-8') ?></p>
+              <?php if ($slide['cta_label'] !== '' && $slide['cta_url'] !== ''): ?><a class="ui-button ui-button--primary" href="<?= htmlspecialchars($slide['cta_url'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($slide['cta_label'], ENT_QUOTES, 'UTF-8') ?> <?= $this->render('components.ui.icon', ['name' => 'arrow-right']) ?></a><?php endif; ?>
+            </div>
+            <aside class="global-page-hero__server" aria-label="Sunucu durumu">
+              <img src="/assets/brand/warext-server-logo-v1.png" alt="Warext sunucu logosu" width="72" height="72" decoding="async">
+              <div class="global-page-hero__server-info">
+                <span class="global-page-hero__server-label"><i class="global-page-hero__status-dot" data-state="<?= htmlspecialchars($globalHeroServerState, ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i>Sunucu durumu</span>
+                <strong><?= htmlspecialchars((string) ($serverStatus['label'] ?? 'Henüz public sunucu tanımlanmadı'), ENT_QUOTES, 'UTF-8') ?></strong>
+                <?php if ($globalHeroServerAddress !== ''): ?><button type="button" data-copy-ip="<?= htmlspecialchars($globalHeroServerAddress, ENT_QUOTES, 'UTF-8') ?>" data-copy-label="Sunucu adresini kopyala"><span data-copy-text><?= htmlspecialchars($globalHeroServerAddress, ENT_QUOTES, 'UTF-8') ?></span> <?= $this->render('components.ui.icon', ['name' => 'copy']) ?></button><?php endif; ?>
+              </div>
+            </aside>
+          </div>
+        </article>
+      <?php endforeach; ?>
+    </div>
+    <?php if (count($globalHeroSlides) > 1): ?>
+      <div class="global-page-hero__controls" aria-label="Karşılama slaytları">
+        <button type="button" data-global-hero-prev aria-label="Önceki slayt">‹</button>
+        <div><?php foreach ($globalHeroSlides as $slideIndex => $_slide): ?><button type="button" data-global-hero-dot="<?= $slideIndex ?>" aria-label="<?= $slideIndex + 1 ?>. slaytı göster" aria-current="<?= $slideIndex === 0 ? 'true' : 'false' ?>"></button><?php endforeach; ?></div>
+        <button type="button" data-global-hero-next aria-label="Sonraki slayt">›</button>
+      </div>
+    <?php endif; ?>
+  </section>
+<?php endif; ?>
+<main id="main-content" tabindex="-1"<?= $showMemberSidebar ? ' class="member-layout ' . ($showMemberAppShell ? 'member-layout--app' : 'member-layout--' . $memberAppShellMode) . '"' : '' ?>>
+  <?php if ($showMemberSidebar): ?>
+    <?= $this->render('components.member-sidebar', get_defined_vars()) ?>
+    <div class="member-layout__content">
+      <?php if ($showMemberAppShell): ?><div class="member-app-page"><?= $content ?></div><?php else: ?><?= $content ?><?php endif; ?>
+    </div>
+  <?php else: ?>
+    <?= $content ?>
+  <?php endif; ?>
+</main>
+<?php if (!$showMemberSidebar): ?>
+  <?= $this->render('components.prefooter-cta', get_defined_vars()) ?>
+  <?= $this->render('components.footer', get_defined_vars()) ?>
+<?php endif; ?>
+<div class="ui-toast-region" data-toast-region aria-live="polite" aria-atomic="false"></div>
+<?= $this->render('components.cookie-consent', get_defined_vars()) ?>
+<?php foreach (($theme['scripts'] ?? []) as $themeScript): ?><script src="<?= htmlspecialchars((string) $themeScript, ENT_QUOTES, 'UTF-8') ?>" defer></script><?php endforeach; ?>
+<script src="/assets/app.js?v=<?= rawurlencode($jsVersion) ?>" defer></script>
+<script src="/assets/cookie-consent.js?v=<?= rawurlencode($coreAssetVersion('assets/cookie-consent.js')) ?>" defer></script>
+</body>
+</html>
+
+
+
+

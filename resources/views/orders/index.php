@@ -1,0 +1,21 @@
+<?php
+use Warext\MinecraftWeb\View\Media\Artwork;
+$statusLabels=['pending_payment'=>'Ödeme Bekliyor','payment_failed'=>'Ödeme Başarısız','paid'=>'Ödendi','processing'=>'Teslim Ediliyor','completed'=>'Tamamlandı','cancelled'=>'İptal Edildi','canceled'=>'İptal Edildi','refunded'=>'İade Edildi'];
+$filterLabels=['pending_payment'=>'Ödeme Bekliyor','payment_failed'=>'Ödeme Başarısız','paid'=>'Ödendi','processing'=>'Teslim Ediliyor','completed'=>'Tamamlandı','cancelled'=>'İptal Edildi','refunded'=>'İade Edildi'];
+$counts=['all'=>count($orders)];
+foreach($orders as $row){$key=(string)($row['status']??'');$topup=(string)($row['first_product_name']??'')==='Cüzdan bakiyesi yükleme';$key=$topup&&$key==='paid'?'completed':($key==='canceled'?'cancelled':$key);$counts[$key]=($counts[$key]??0)+1;}
+?>
+<section class="content-shell commerce-page orders-v3"><div class="container">
+<header class="commerce-head"><div><div class="eyebrow">HESABIM</div><h1>Siparişlerim</h1><p>Tüm satın almalarını ve sipariş geçmişini buradan görüntüleyebilirsin.</p></div></header>
+<?php if ($orders === []): ?><?= $this->render('components.ui.feedback', ['kind'=>'empty','title'=>'Henüz siparişin yok','message'=>'İlk siparişin burada ödeme ve teslimat durumuyla birlikte görünecek.','action_label'=>'Ürünleri Keşfet','action_url'=>'/magaza']) ?>
+<?php else: ?>
+<nav class="member-filter-tabs" aria-label="Sipariş durumuna göre filtrele" data-member-filter="orders">
+  <button type="button" class="is-active" aria-pressed="true" data-filter-value="all">Tümü <span><?= (int)$counts['all'] ?></span></button>
+  <?php foreach($filterLabels as $key=>$label): if(!in_array($key,['completed','processing','cancelled'],true)&&empty($counts[$key]))continue; ?><button type="button" aria-pressed="false" data-filter-value="<?= htmlspecialchars($key,ENT_QUOTES,'UTF-8') ?>"><?= htmlspecialchars($label,ENT_QUOTES,'UTF-8') ?> <span><?= (int)($counts[$key]??0) ?></span></button><?php endforeach; ?>
+</nav>
+<div class="member-data-table-wrap"><table class="member-data-table"><thead><tr><th>Sipariş</th><th>Tarih</th><th>Ürünler</th><th>Toplam</th><th>Durum</th><th><span class="visually-hidden">İşlem</span></th></tr></thead><tbody>
+<?php foreach($orders as $orderIndex=>$order): $status=(string)$order['status'];$topup=(string)($order['first_product_name']??'')==='Cüzdan bakiyesi yükleme';$filterStatus=$topup&&$status==='paid'?'completed':($status==='canceled'?'cancelled':$status);$statusLabel=$topup&&$status==='paid'?'Bakiyeye eklendi':(string)($statusLabels[$status]??'Durum güncelleniyor');$productArt=Artwork::productThumbnail(['name'=>(string)($order['first_product_name']??''),'category_name'=>(string)($order['first_product_category']??'')],(string)($theme['key']??'')); ?><tr data-filter-item="orders" data-filter-status="<?= htmlspecialchars($filterStatus,ENT_QUOTES,'UTF-8') ?>"><td data-label="Sipariş"><strong><?= htmlspecialchars((string)$order['order_number'],ENT_QUOTES,'UTF-8') ?></strong></td><td data-label="Tarih"><?= htmlspecialchars($this->formatDateTime($order['created_at']),ENT_QUOTES,'UTF-8') ?></td><td data-label="Ürünler"><span class="order-product-preview"><?php if($productArt!==''): ?><img src="<?= htmlspecialchars($productArt,ENT_QUOTES,'UTF-8') ?>" alt="" loading="<?= $orderIndex < 4 ? 'eager' : 'lazy' ?>" fetchpriority="<?= $orderIndex < 4 ? 'high' : 'auto' ?>" decoding="<?= $orderIndex < 4 ? 'sync' : 'async' ?>" width="36" height="36"><?php endif; ?><span><?= htmlspecialchars((string)($order['product_summary']?:'Sipariş ayrıntılarını görüntüle'),ENT_QUOTES,'UTF-8') ?></span></span></td><td data-label="Toplam"><strong><?= number_format(((int)$order['total_minor'])/100,2,',','.') ?> <?= htmlspecialchars((string)$order['currency'],ENT_QUOTES,'UTF-8') ?></strong></td><td data-label="Durum"><span class="commerce-status" data-status="<?= htmlspecialchars($status,ENT_QUOTES,'UTF-8') ?>"><?= htmlspecialchars($statusLabel, ENT_QUOTES, 'UTF-8') ?></span></td><td data-label="İşlem"><a class="btn btn-sm" href="/siparisler/<?= (int)$order['id'] ?>">Aç</a></td></tr><?php endforeach; ?>
+</tbody></table></div>
+<p class="member-filter-empty" data-filter-empty="orders" role="status" hidden>Bu durumda görüntülenecek sipariş bulunmuyor.</p>
+<?php endif; ?>
+</div></section>

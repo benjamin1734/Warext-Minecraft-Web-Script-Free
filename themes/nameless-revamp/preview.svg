@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Moderna theme preview</title>
+  <desc id="desc">Light community layout with a blue masthead, server status and forum content.</desc>
+  <rect width="1200" height="720" fill="#f3f6fa"/>
+  <rect width="1200" height="58" fill="#fff"/>
+  <path d="M0 57.5h1200" stroke="#d4d4d5"/>
+  <rect x="52" y="18" width="114" height="22" rx="3" fill="#1b1c1d"/>
+  <g fill="#4b5b73"><rect x="330" y="25" width="54" height="8" rx="4"/><rect x="404" y="25" width="50" height="8" rx="4"/><rect x="474" y="25" width="64" height="8" rx="4"/><rect x="558" y="25" width="44" height="8" rx="4"/></g>
+  <rect y="58" width="1200" height="254" fill="#28577d"/>
+  <rect y="58" width="1200" height="254" fill="url(#sky)" opacity=".75"/>
+  <text x="94" y="174" fill="#fff" font-family="Arial,sans-serif" font-size="46" font-weight="700">Minecraft community</text>
+  <text x="96" y="207" fill="#eaf4fb" font-family="Arial,sans-serif" font-size="17">News, players and conversations in one place</text>
+  <rect x="812" y="130" width="294" height="104" rx="8" fill="#fff"/>
+  <circle cx="840" cy="162" r="6" fill="#21ba45"/>
+  <text x="858" y="167" fill="#1b1c1d" font-family="Arial,sans-serif" font-size="17" font-weight="700">Server online</text>
+  <rect x="838" y="187" width="122" height="12" rx="6" fill="#e8eef4"/>
+  <rect x="838" y="187" width="83" height="12" rx="6" fill="#2185d0"/>
+  <rect x="52" y="342" width="226" height="242" rx="7" fill="#fff" stroke="#d4d4d5"/>
+  <rect x="302" y="342" width="550" height="242" rx="7" fill="#fff" stroke="#d4d4d5"/>
+  <rect x="876" y="342" width="272" height="242" rx="7" fill="#fff" stroke="#d4d4d5"/>
+  <g fill="#dfe5eb"><rect x="72" y="370" width="158" height="13" rx="6"/><rect x="72" y="403" width="180" height="40" rx="5"/><rect x="72" y="455" width="180" height="40" rx="5"/><rect x="72" y="507" width="180" height="40" rx="5"/><rect x="324" y="370" width="188" height="16" rx="7"/><rect x="324" y="411" width="506" height="54" rx="5"/><rect x="324" y="479" width="506" height="54" rx="5"/><rect x="898" y="370" width="182" height="15" rx="7"/><rect x="898" y="408" width="228" height="42" rx="5"/><rect x="898" y="464" width="228" height="42" rx="5"/></g>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4d8bb3"/><stop offset="1" stop-color="#183a5b"/></linearGradient></defs>
+</svg>

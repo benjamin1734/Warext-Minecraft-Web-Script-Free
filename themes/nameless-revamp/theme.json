@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "key": "nameless-revamp",
+  "name": "Moderna",
+  "version": "1.0.39",
+  "author": "Warext Studios",
+  "description": "Warext tema sistemi için hazırlanmış açık ve koyu mod destekli modern topluluk teması.",
+  "license": "MIT",
+  "min_core_version": "1.1.0",
+  "max_core_version": "1.2.0",
+  "assets": {
+    "css": [
+      "assets/theme.css"
+    ],
+    "js": []
+  },
+  "preview": "preview.svg",
+  "settings_schema": "settings.schema.json",
+  "capabilities": [
+    "legacy_tokens",
+    "view_overrides",
+    "component_overrides",
+    "layout_overrides"
+  ],
+  "view_overrides": {
+    "home": "views/home.php"
+  },
+  "ui": {
+    "header_variant": "solid",
+    "header_density": "comfortable",
+    "logo_variant": "auto",
+    "mega_menu": false
+  },
+  "homepage": {
+    "preset": [
+      "announcement",
+      "hero",
+      "server_status",
+      "server_ip",
+      "featured_news",
+      "featured_products",
+      "store_categories",
+      "statistics",
+      "footer_cta"
+    ],
+    "variants": {
+      "hero": "split",
+      "featured_news": "cards",
+      "featured_products": "grid",
+      "store_categories": "grid",
+      "server_status": "card",
+      "statistics": "grid"
+    },
+    "defaults": {
+      "hero": {
+        "eyebrow": "MINECRAFT SUNUCUSU",
+        "background_image": "/assets/illustrations/hero-modern.jpg",
+        "overlay": "soft",
+        "alignment": "left",
+        "server_widget": true,
+        "min_height": 390,
+        "cta1_label": "Sunucuya Katıl",
+        "cta1_url": "/sunucu",
+        "cta2_label": "Mağazayı Keşfet",
+        "cta2_url": "/magaza"
+      },
+      "featured_news": {
+        "title": "Son Haberler",
+        "limit": 3
+      },
+      "featured_products": {
+        "title": "Öne Çıkan Ürünler",
+        "limit": 4
+      },
+      "footer_cta": {
+        "title": "Topluluğa katıl",
+        "subtitle": "Haberleri, üyeleri ve sunucu hesabını tek yerden takip et.",
+        "label": "Hesap Oluştur",
+        "url": "/register"
+      }
+    }
+  },
+  "store": {
+    "category_nav": "sidebar",
+    "artwork_ratio": "16:9",
+    "desktop_columns": 3,
+    "card_variant": "outline",
+    "featured_category": true
+  },
+  "content": {
+    "listing_variant": "cards",
+    "card_variant": "outline",
+    "featured_article": true,
+    "announcement_variant": "banner"
+  },
+  "auth": {
+    "visual": "minimal",
+    "show_brand_panel": false,
+    "layout": "centered"
+  },
+  "profile": {
+    "hero_variant": "banner",
+    "stats_variant": "grid",
+    "avatar_shape": "rounded",
+    "minecraft_visual": true
+  },
+  "notifications": {
+    "layout": "split",
+    "group_by_date": true
+  },
+  "applications": {
+    "layout": "grid",
+    "thread_variant": "timeline"
+  },
+  "legal": {
+    "layout": "document",
+    "max_width": "readable"
+  }
+}

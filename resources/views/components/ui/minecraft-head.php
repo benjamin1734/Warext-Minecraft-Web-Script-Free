@@ -1,0 +1,3 @@
+<?php
+$name=is_string($name??null)?trim($name):'';$srcValue=is_string($src??null)?trim($src):'';$safeSrc=($srcValue!==''&&((str_starts_with($srcValue,'/')&&!str_starts_with($srcValue,'//'))||preg_match('#^https?://#i',$srcValue)===1))?$srcValue:null;$fallback=$name!==''?mb_strtoupper(mb_substr($name,0,2)):'MC';
+?><span class="ui-minecraft-head" aria-label="<?= htmlspecialchars($name!==''?$name:'Minecraft oyuncusu',ENT_QUOTES,'UTF-8') ?>"><?php if($safeSrc!==null): ?><img src="<?= htmlspecialchars($safeSrc,ENT_QUOTES,'UTF-8') ?>" alt="" loading="lazy" width="48" height="48"><?php else: ?><?= htmlspecialchars($fallback,ENT_QUOTES,'UTF-8') ?><?php endif; ?></span>

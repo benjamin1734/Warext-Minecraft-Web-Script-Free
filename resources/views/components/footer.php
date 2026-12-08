@@ -1,0 +1,91 @@
+<?php
+$footerManifest = is_array($theme['manifest']['footer'] ?? null) ? $theme['manifest']['footer'] : [];
+$showLegalLinks = ($footerManifest['legal_links'] ?? true) === true;
+$showServerFooter = ($footerManifest['server_status'] ?? true) === true;
+$showCredit = ($footerManifest['credit_visibility'] ?? true) === true;
+$showNavigation = ($footerManifest['show_navigation'] ?? true) === true;
+$showSocial = ($footerManifest['social_links'] ?? true) === true;
+$socialLinks = $showSocial && is_array($socialLinks ?? null) ? $socialLinks : [];
+$footerAvailableColumns = 1 + ($showNavigation ? 2 : 0) + ($socialLinks !== [] ? 1 : 0)
+    + ($showLegalLinks && !empty($footerPages) ? 1 : 0);
+$footerColumns = max(1, min(5, (int) ($footerManifest['columns'] ?? 4), $footerAvailableColumns));
+$serverAddress = is_array($serverStatus ?? null) && is_string($serverStatus['address'] ?? null)
+    ? trim((string) $serverStatus['address']) : '';
+$serverState = is_array($serverStatus ?? null) ? (string) ($serverStatus['state'] ?? 'unknown') : 'unknown';
+if (!in_array($serverState, ['online','offline','unknown'], true)) $serverState = 'unknown';
+$footerLogoLight = ($theme['key'] ?? '') === 'default' && is_string($brandLogoLight ?? null) ? trim($brandLogoLight) : '';
+$footerLogoDark = ($theme['key'] ?? '') === 'default' && is_string($brandLogoDark ?? null) ? trim($brandLogoDark) : '';
+$footerSiteName = trim((string) ($siteName ?? ''));
+$footerMonogram = $footerSiteName !== ''
+    ? mb_strtoupper(mb_substr($footerSiteName, 0, 1, 'UTF-8'), 'UTF-8')
+    : 'W';
+
+?>
+<footer class="site-footer site-footer-v3">
+  <div class="ui-container site-footer-v3__grid site-footer-v3__grid--<?= $footerColumns ?>">
+    <section class="site-footer-v3__brand">
+      <a class="site-footer-v3__logo" href="/" aria-label="<?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?> ana sayfa">
+        <?php if ($footerLogoLight !== '' || $footerLogoDark !== ''): ?>
+          <span class="site-footer-v3__brand-logos" aria-hidden="true">
+            <?php if ($footerLogoLight !== ''): ?><img class="site-footer-v3__brand-image site-footer-v3__brand-image--light" src="<?= htmlspecialchars($footerLogoLight, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async"><?php endif; ?>
+            <?php if ($footerLogoDark !== ''): ?><img class="site-footer-v3__brand-image site-footer-v3__brand-image--dark" src="<?= htmlspecialchars($footerLogoDark, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async"><?php endif; ?>
+          </span>
+        <?php else: ?><span class="brand-mark" aria-hidden="true"><?= htmlspecialchars($footerMonogram, ENT_QUOTES, 'UTF-8') ?></span><?php endif; ?>
+        <span><strong><?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></strong><small>Minecraft topluluğunun merkezi</small></span>
+      </a>
+      <?php if ($showServerFooter && is_array($serverStatus ?? null)): ?>
+        <div class="site-footer-v3__server">
+          <span class="header-server-pill__dot" data-state="<?= htmlspecialchars($serverState, ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></span>
+          <div>
+            <small><?= htmlspecialchars((string) ($serverStatus['name'] ?? 'Minecraft'), ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) ($serverStatus['label'] ?? 'Durum bilinmiyor'), ENT_QUOTES, 'UTF-8') ?></small>
+            <?php if ($serverAddress !== ''): ?><button type="button" data-copy-ip="<?= htmlspecialchars($serverAddress, ENT_QUOTES, 'UTF-8') ?>" data-copy-label="IP Kopyala" aria-label="Sunucu IP adresini kopyala: <?= htmlspecialchars($serverAddress, ENT_QUOTES, 'UTF-8') ?>"><strong data-copy-text><?= htmlspecialchars($serverAddress, ENT_QUOTES, 'UTF-8') ?></strong><?= $this->render('components.ui.icon', ['name' => 'copy']) ?></button><?php endif; ?>
+          </div>
+        </div>
+      <?php endif; ?>
+      <?php if ($showSocial && is_string($discordUrl ?? null) && $discordUrl !== ''): ?>
+        <a class="site-footer-v3__community" href="<?= htmlspecialchars($discordUrl, ENT_QUOTES, 'UTF-8') ?>" rel="noopener noreferrer"><?= $this->render('components.ui.icon', ['name' => 'users']) ?><span>Topluluğa Katıl</span><?= $this->render('components.ui.icon', ['name' => 'external-link']) ?></a>
+      <?php endif; ?>
+    </section>
+
+    <?php if ($showNavigation): ?>
+      <nav class="site-footer-v3__column" aria-label="Keşfet">
+        <h2>Keşfet</h2>
+        <a href="/magaza">Mağaza</a>
+        <a href="/sunucu">Sunucular</a>
+        <a href="/haberler">Haberler</a>
+        <a href="/duyurular">Duyurular</a>
+      </nav>
+      <nav class="site-footer-v3__column" aria-label="Topluluk">
+        <h2>Topluluk</h2>
+        <a href="/uyeler">Üyeler</a>
+        <a href="/basvurular">Başvurular</a>
+        <?php if ($shellUser === null): ?><a href="/register">Aramıza Katıl</a><?php endif; ?>
+      </nav>
+    <?php endif; ?>
+
+    <?php if ($socialLinks !== []): ?>
+      <nav class="site-footer-v3__column site-footer-v3__social" aria-label="Sosyal medya">
+        <h2>Bizi Takip Et</h2>
+        <?php foreach ($socialLinks as $socialLink): ?>
+          <?php if (is_array($socialLink) && isset($socialLink['label'], $socialLink['url'])): ?>
+            <a href="<?= htmlspecialchars((string) $socialLink['url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars((string) $socialLink['label'], ENT_QUOTES, 'UTF-8') ?></a>
+          <?php endif; ?>
+        <?php endforeach; ?>
+      </nav>
+    <?php endif; ?>
+
+    <?php if ($showLegalLinks && !empty($footerPages)): ?>
+      <nav class="site-footer-v3__column site-footer-v3__legal" aria-label="Bilgi ve yasal sayfalar">
+        <h2>Bilgi</h2>
+        <?php foreach ($footerPages as $footerPage): ?>
+          <a href="/sayfa/<?= rawurlencode((string) ($footerPage['slug'] ?? '')) ?>"><?= htmlspecialchars((string) ($footerPage['title'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a>
+        <?php endforeach; ?>
+      </nav>
+    <?php endif; ?>
+  </div>
+  <div class="ui-container site-footer-v3__bottom">
+    <span>© <?= date('Y') ?> <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></span>
+    <strong class="site-footer-credit">This site was designed and developed by <a href="https://www.portfolio.warext.com/" target="_blank" rel="noopener noreferrer">benjamin17</a>.</strong>
+    <?php if ($showCredit): ?><span>Warext Minecraft Web Script · Warext Studios</span><?php endif; ?>
+  </div>
+</footer>

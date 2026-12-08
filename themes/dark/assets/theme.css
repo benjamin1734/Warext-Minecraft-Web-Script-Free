@@ -1,0 +1,2 @@
+:root[data-theme="dark"]{color-scheme:dark;--w-ui-card-radius:18px;--w-ui-button-radius:12px;--w-ui-surface-alpha:94%}
+:root[data-theme="dark"] .ui-surface[data-ui-variant="raised"]{box-shadow:0 20px 56px color-mix(in srgb,var(--w-shadow) 34%,transparent)}

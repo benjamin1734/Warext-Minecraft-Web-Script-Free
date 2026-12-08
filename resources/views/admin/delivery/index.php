@@ -1,0 +1,31 @@
+<?php
+$statusLabels=['queued'=>'Kuyrukta','processing'=>'İşleniyor','completed'=>'Tamamlandı','failed'=>'Başarısız','cancelled'=>'İptal','pending'=>'Bekliyor','available'=>'Kullanılabilir','expired'=>'Süresi Doldu'];
+?>
+<section class="admin-section admin-ops-v3 admin-delivery-v3">
+<header class="admin-crud-page__head"><div><div class="eyebrow">TESLİMAT</div><h1>Ürün Teslimatları</h1><p>Minecraft kuyruğu, kullanıcı envanteri ve inventory claim geçmişini tek operasyon ekranında izle.</p></div><div class="admin-ops-statline"><span><?= count($jobs) ?> iş</span><span><?= count($inventoryItems) ?> envanter</span><span><?= count($claims) ?> claim</span></div></header>
+<?php if($message!==null): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'success','title'=>'İşlem tamamlandı','message'=>(string)$message]) ?><?php endif; ?><?php if($error!==null): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'danger','title'=>'Teslimat işlemi başarısız','message'=>(string)$error]) ?><?php endif; ?>
+
+<section class="admin-crud-panel">
+<header><div><div class="eyebrow">MINECRAFT</div><h2>Teslimat Kuyruğu</h2></div><span><?= count($jobs) ?></span></header>
+<div class="admin-delivery-v3__list">
+<?php foreach($jobs as $job): $status=(string)$job['status']; ?>
+<article>
+  <div><strong>#<?= (int)$job['id'] ?> · <?= htmlspecialchars((string)$job['server_name'],ENT_QUOTES,'UTF-8') ?></strong><small><?= htmlspecialchars((string)$job['command_text'],ENT_QUOTES,'UTF-8') ?> · deneme <?= (int)$job['attempts'] ?>/<?= (int)$job['max_attempts'] ?></small><?php if(!empty($job['last_error'])): ?><p><?= htmlspecialchars((string)$job['last_error'],ENT_QUOTES,'UTF-8') ?></p><?php endif; ?></div>
+  <?= $this->render('components.admin.status-badge',['value'=>$status,'label'=>$statusLabels[$status]??$status]) ?>
+  <div class="admin-delivery-v3__actions"><?php if($status==='failed'): ?><form method="post" action="/admin/delivery/jobs/<?= (int)$job['id'] ?>/retry"><input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>"><?= $this->render('components.admin.confirm-submit',['label'=>'Yeniden Dene','message'=>'Minecraft sunucusunda önceki komutun çalışıp çalışmadığını kontrol et. Tekrar denemek aynı komutu yeniden gönderebilir. Yine de yeniden denensin mi?']) ?></form><?php endif; ?><?php if(in_array($status,['queued','failed'],true)): ?><form method="post" action="/admin/delivery/jobs/<?= (int)$job['id'] ?>/cancel"><input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>"><?= $this->render('components.admin.confirm-submit',['label'=>'İptal','variant'=>'danger','message'=>'Bu teslimat işi iptal edilecek. Devam edilsin mi?']) ?></form><?php endif; ?></div>
+</article>
+<?php endforeach; ?>
+<?php if(empty($jobs)): ?><?= $this->render('components.ui.feedback',['kind'=>'empty','title'=>'Teslimat işi yok','message'=>'Minecraft teslimat kuyruğu boş.']) ?><?php endif; ?>
+</div></section>
+
+<div class="admin-ops-grid">
+<section class="admin-crud-panel"><header><div><div class="eyebrow">ENVANTER</div><h2>Kullanıcı Envanteri</h2></div><span><?= count($inventoryItems) ?></span></header><div class="admin-ops-record-list">
+<?php foreach($inventoryItems as $item): $status=(string)($item['effective_status']??$item['status']); ?><article><div><strong>#<?= (int)$item['id'] ?> · <?= htmlspecialchars((string)$item['username'],ENT_QUOTES,'UTF-8') ?></strong><small><?= htmlspecialchars((string)$item['product_name_snapshot'],ENT_QUOTES,'UTF-8') ?> · <?= (int)$item['quantity_available'] ?>/<?= (int)$item['quantity_total'] ?> kullanılabilir</small><?php if($item['order_number']!==null): ?><small>Sipariş <?= htmlspecialchars((string)$item['order_number'],ENT_QUOTES,'UTF-8') ?></small><?php endif; ?></div><?= $this->render('components.admin.status-badge',['value'=>$status,'label'=>$statusLabels[$status]??$status]) ?></article><?php endforeach; ?>
+<?php if(empty($inventoryItems)): ?><?= $this->render('components.ui.feedback',['kind'=>'empty','title'=>'Envanter kaydı yok','message'=>'Inventory delivery kayıtları burada görünür.']) ?><?php endif; ?>
+</div></section>
+<section class="admin-crud-panel admin-ops-grid__wide"><header><div><div class="eyebrow">CLAIM GEÇMİŞİ</div><h2>Inventory Claim’leri</h2></div><span><?= count($claims) ?></span></header><div class="admin-delivery-v3__list">
+<?php foreach($claims as $claim): $status=(string)($claim['effective_status']??$claim['status']); ?><article><div><strong>#<?= (int)$claim['id'] ?> · <?= htmlspecialchars((string)$claim['username'],ENT_QUOTES,'UTF-8') ?></strong><small><?= htmlspecialchars((string)$claim['product_name_snapshot'],ENT_QUOTES,'UTF-8') ?> · <?= (int)$claim['quantity'] ?> adet · <?= (int)$claim['completed_jobs'] ?>/<?= (int)$claim['total_jobs'] ?> tamamlandı</small></div><?= $this->render('components.admin.status-badge',['value'=>$status,'label'=>$statusLabels[$status]??$status]) ?><div class="admin-delivery-v3__actions"><?php if((int)$claim['failed_jobs']>0&&$status!=='cancelled'): ?><form method="post" action="/admin/delivery/claims/<?= (int)$claim['id'] ?>/retry"><input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>"><?= $this->render('components.admin.confirm-submit',['label'=>'Başarısız işleri yeniden dene','message'=>'Önceki Minecraft komutlarının sunucuda çalışıp çalışmadığını kontrol et. Yeniden denemek bazı komutları tekrar gönderebilir. Devam edilsin mi?']) ?></form><?php endif; ?><?php if($status!=='cancelled'&&(int)$claim['completed_jobs']===0): ?><form method="post" action="/admin/delivery/claims/<?= (int)$claim['id'] ?>/cancel"><input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>"><?= $this->render('components.admin.confirm-submit',['label'=>'Teslimatı iptal et','variant'=>'danger','message'=>'Bu teslimat ve tamamlanmamış işleri iptal edilecek. Devam edilsin mi?']) ?></form><?php endif; ?></div></article><?php endforeach; ?>
+<?php if(empty($claims)): ?><?= $this->render('components.ui.feedback',['kind'=>'empty','title'=>'Claim kaydı yok','message'=>'Kullanıcı envanter transfer geçmişi burada görünür.']) ?><?php endif; ?>
+</div></section>
+</div>
+</section>

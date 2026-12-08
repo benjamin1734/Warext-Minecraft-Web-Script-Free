@@ -1,0 +1,42 @@
+{
+  "name": "warext/minecraft-web-script-free",
+  "description": "Warext Minecraft Web Script Free Edition",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.4.26 <8.5.0 || >=8.5.11",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
+    "ext-curl": "*",
+    "ext-fileinfo": "*",
+    "ext-filter": "*",
+    "ext-session": "*",
+    "ext-tokenizer": "*",
+    "ext-xml": "*",
+    "ext-dom": "*",
+    "ext-intl": "*",
+    "ext-sodium": "*",
+    "ext-zip": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Warext\\MinecraftWeb\\": "app/"
+    },
+    "classmap": [
+      "app/Database/SchemaInspector.php",
+      "app/Repositories/GoogleAccountRepository.php",
+      "app/Services/Integrations/SocialLoginService.php",
+      "app/Services/Minecraft/MinecraftServerGroupService.php"
+    ]
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true,
+    "classmap-authoritative": false,
+    "platform": {
+      "php": "8.4.26"
+    }
+  }
+}

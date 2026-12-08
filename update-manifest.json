@@ -1,0 +1,12 @@
+{
+  "migrations": [],
+  "product": "warext-minecraft-web-script-free",
+  "to": "1.0.1",
+  "files": [],
+  "checksums": {},
+  "package_type": "update",
+  "delete": [],
+  "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
+  "from": "1.0.0",
+  "manifest_version": 1
+}

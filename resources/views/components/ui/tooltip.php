@@ -1,0 +1,1 @@
+<?php $text=is_string($text??null)?trim($text):'';$label=is_string($label??null)?trim($label):''; ?><span class="ui-tooltip" tabindex="0"><span><?= htmlspecialchars($label,ENT_QUOTES,'UTF-8') ?></span><span class="ui-tooltip__bubble" role="tooltip"><?= htmlspecialchars($text,ENT_QUOTES,'UTF-8') ?></span></span>

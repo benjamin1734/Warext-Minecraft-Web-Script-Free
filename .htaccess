@@ -1,0 +1,8 @@
+Options -Indexes
+RewriteEngine On
+
+RewriteRule ^(?:app|bootstrap|config|database|docs|resources|routes|storage|tests|tools|vendor)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:\.env|composer\.(?:json|lock)|phpunit\.xml|phpstan\.neon|VERSION|SECURITY\.md|CHANGELOG\.md|release-manifest\.json|update-manifest\.json|update-manifest-sha256\.txt|runtime-compatibility\.php)$ - [F,L,NC]
+
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

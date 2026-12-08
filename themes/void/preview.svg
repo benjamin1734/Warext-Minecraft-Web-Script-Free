@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Warext Void theme preview</title>
+<desc id="desc">Deep dark sci-fi Minecraft interface with purple and cyan neon HUD panels, futuristic store cards and readable community surfaces.</desc>
+<rect width="1600" height="900" fill="#05040c"/>
+<circle cx="1250" cy="220" r="250" fill="#4c1d95" opacity=".28"/>
+<circle cx="1380" cy="310" r="180" fill="#0891b2" opacity=".20"/>
+<circle cx="300" cy="680" r="220" fill="#6d28d9" opacity=".16"/>
+<rect x="0" y="0" width="1600" height="74" fill="#090711"/>
+<rect x="70" y="18" width="40" height="40" rx="10" fill="#a855f7"/>
+<rect x="82" y="30" width="16" height="16" rx="3" fill="#090311"/>
+<rect x="128" y="27" width="156" height="12" rx="6" fill="#f7f4ff"/>
+<rect x="128" y="47" width="92" height="8" rx="4" fill="#a69cbf"/>
+<rect x="470" y="28" width="76" height="10" rx="5" fill="#a69cbf"/>
+<rect x="570" y="28" width="76" height="10" rx="5" fill="#a69cbf"/>
+<rect x="670" y="28" width="76" height="10" rx="5" fill="#67e8f9"/>
+<rect x="770" y="28" width="76" height="10" rx="5" fill="#a69cbf"/>
+<rect x="1268" y="17" width="120" height="40" rx="12" fill="#0d0b19" stroke="#33264a"/>
+<rect x="1406" y="17" width="124" height="40" rx="12" fill="#a855f7"/>
+<rect x="0" y="74" width="1600" height="440" fill="#07050e"/>
+<path d="M1090 120h340l90 90v210h-430z" fill="#0d0b19" stroke="#a855f7" opacity=".9"/>
+<path d="M1160 175h225l62 62v125h-287z" fill="#151126" stroke="#22d3ee" opacity=".85"/>
+<rect x="90" y="150" width="182" height="12" rx="6" fill="#a855f7"/>
+<rect x="90" y="194" width="650" height="50" rx="8" fill="#f7f4ff"/>
+<rect x="90" y="260" width="520" height="50" rx="8" fill="#f7f4ff"/>
+<rect x="90" y="336" width="560" height="12" rx="6" fill="#a69cbf"/>
+<rect x="90" y="364" width="480" height="12" rx="6" fill="#a69cbf"/>
+<rect x="90" y="416" width="164" height="48" rx="13" fill="#a855f7"/>
+<rect x="270" y="416" width="184" height="48" rx="13" fill="#0d0b19" stroke="#22d3ee"/>
+<rect x="1118" y="310" width="300" height="138" rx="20" fill="#0c0918" stroke="#22d3ee"/>
+<rect x="1144" y="335" width="104" height="9" rx="4" fill="#67e8f9"/>
+<rect x="1144" y="360" width="148" height="16" rx="8" fill="#f7f4ff"/>
+<rect x="1144" y="394" width="82" height="28" rx="14" fill="#10251f"/>
+<circle cx="1162" cy="408" r="5" fill="#22d3a7"/>
+<rect x="1240" y="395" width="146" height="26" rx="13" fill="#0a101d"/>
+<rect x="0" y="514" width="1600" height="386" fill="#05040c"/>
+<rect x="90" y="564" width="234" height="16" rx="8" fill="#f7f4ff"/>
+<rect x="90" y="596" width="368" height="9" rx="4" fill="#a69cbf"/>
+<rect x="90" y="646" width="332" height="188" rx="18" fill="#0d0b19" stroke="#6d28d9"/>
+<rect x="108" y="664" width="296" height="104" rx="12" fill="#151126" stroke="#22d3ee" opacity=".85"/>
+<rect x="108" y="787" width="160" height="13" rx="6" fill="#f7f4ff"/>
+<rect x="108" y="813" width="84" height="9" rx="4" fill="#a855f7"/>
+<rect x="454" y="646" width="332" height="188" rx="18" fill="#0d0b19" stroke="#6d28d9"/>
+<rect x="472" y="664" width="296" height="104" rx="12" fill="#10142a" stroke="#22d3ee" opacity=".85"/>
+<rect x="472" y="787" width="148" height="13" rx="6" fill="#f7f4ff"/>
+<rect x="472" y="813" width="90" height="9" rx="4" fill="#67e8f9"/>
+<rect x="818" y="646" width="332" height="188" rx="18" fill="#0d0b19" stroke="#6d28d9"/>
+<rect x="836" y="664" width="296" height="104" rx="12" fill="#151126" stroke="#22d3ee" opacity=".85"/>
+<rect x="836" y="787" width="170" height="13" rx="6" fill="#f7f4ff"/>
+<rect x="836" y="813" width="96" height="9" rx="4" fill="#a855f7"/>
+<rect x="1182" y="646" width="328" height="188" rx="18" fill="#0d0b19" stroke="#6d28d9"/>
+<rect x="1200" y="664" width="292" height="104" rx="12" fill="#10142a" stroke="#22d3ee" opacity=".85"/>
+<rect x="1200" y="787" width="178" height="13" rx="6" fill="#f7f4ff"/>
+<rect x="1200" y="813" width="104" height="9" rx="4" fill="#67e8f9"/>
+</svg>

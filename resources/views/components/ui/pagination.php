@@ -1,0 +1,3 @@
+<?php
+$current=max(1,(int)($current??1));$total=max(1,(int)($total??1));$base=is_string($baseUrl??null)&&str_starts_with($baseUrl,'/')&&!str_starts_with($baseUrl,'//')?$baseUrl:'/';$start=max(1,$current-2);$end=min($total,$current+2);
+?><nav class="ui-pagination" aria-label="Sayfalama"><?php for($page=$start;$page<=$end;$page++):$separator=str_contains($base,'?')?'&':'?'; ?><?php if($page===$current): ?><span aria-current="page"><?= $page ?></span><?php else: ?><a href="<?= htmlspecialchars($base.$separator.'page='.$page,ENT_QUOTES,'UTF-8') ?>" aria-label="Sayfa <?= $page ?>"><?= $page ?></a><?php endif; ?><?php endfor; ?></nav>

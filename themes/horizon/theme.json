@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "key": "horizon",
+  "name": "Warext Horizon",
+  "version": "1.0.0",
+  "author": "Warext Studios",
+  "description": "Sade, modern, açık ve koyu görünüme uyum sağlayan profesyonel Minecraft sunucu teması.",
+  "license": "MIT",
+  "min_core_version": "1.0.13",
+  "max_core_version": "1.2.0",
+  "assets": {
+    "css": [
+      "assets/theme.css"
+    ],
+    "js": []
+  },
+  "preview": "preview.svg",
+  "settings_schema": "settings.schema.json",
+  "capabilities": [
+    "legacy_tokens",
+    "view_overrides",
+    "component_overrides",
+    "layout_overrides"
+  ],
+  "view_overrides": {},
+  "ui": {
+    "header_variant": "sticky",
+    "header_density": "comfortable",
+    "logo_variant": "auto",
+    "mega_menu": true
+  },
+  "homepage": {
+    "preset": [
+      "announcement",
+      "hero",
+      "server_status",
+      "server_ip",
+      "featured_news",
+      "featured_products",
+      "discord",
+      "statistics",
+      "footer_cta"
+    ],
+    "variants": {
+      "hero": "split",
+      "server_status": "card",
+      "server_ip": "card",
+      "featured_news": "spotlight",
+      "featured_products": "grid",
+      "discord": "split",
+      "statistics": "compact",
+      "footer_cta": "banner"
+    },
+    "defaults": {
+      "hero": {
+        "eyebrow": "MINECRAFT SUNUCUSU",
+        "overlay": "soft",
+        "focal_point": "right",
+        "alignment": "left",
+        "server_widget": true,
+        "min_height": 620,
+        "cta1_label": "Sunucuya Katıl",
+        "cta1_url": "/magaza",
+        "cta2_label": "Üyeleri Keşfet",
+        "cta2_url": "/uyeler"
+      },
+      "server_status": {
+        "title": "Network Durumu"
+      },
+      "server_ip": {
+        "title": "Sunucu Adresi",
+        "label": "IP'yi Kopyala"
+      },
+      "featured_news": {
+        "title": "Öne Çıkan Haberler",
+        "limit": 3
+      },
+      "featured_products": {
+        "title": "Mağazada Öne Çıkanlar",
+        "limit": 4
+      },
+      "discord": {
+        "title": "Toplulukla Bağlan",
+        "subtitle": "Duyurular, etkinlikler ve oyuncular tek merkezde."
+      },
+      "statistics": {
+        "title": "Network İstatistikleri"
+      },
+      "footer_cta": {
+        "title": "Network'e katılmaya hazır mısın?",
+        "subtitle": "Hesabını oluştur ve toplulukla buluş.",
+        "label": "Hemen Başla",
+        "url": "/register"
+      }
+    }
+  },
+  "store": {
+    "category_nav": "chips",
+    "artwork_ratio": "16:9",
+    "desktop_columns": 4,
+    "card_variant": "flat",
+    "featured_category": true
+  },
+  "content": {
+    "listing_variant": "cards",
+    "card_variant": "minimal",
+    "featured_article": true,
+    "announcement_variant": "banner"
+  },
+  "auth": {
+    "layout": "split",
+    "visual": "network",
+    "show_brand_panel": true
+  },
+  "profile": {
+    "hero_variant": "banner",
+    "stats_variant": "inline",
+    "avatar_shape": "round",
+    "minecraft_visual": true
+  },
+  "notifications": {
+    "layout": "split",
+    "group_by_date": true
+  },
+  "applications": {
+    "layout": "grid",
+    "thread_variant": "timeline"
+  },
+  "legal": {
+    "layout": "document",
+    "max_width": "readable"
+  }
+}

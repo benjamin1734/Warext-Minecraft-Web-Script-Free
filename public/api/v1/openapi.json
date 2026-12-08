@@ -1,0 +1,155 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Warext Minecraft Web Script API",
+    "version": "v1",
+    "description": "Warext'in hesap, mağaza, sipariş, cüzdan, haber, sunucu ve Discord rol eşitleme uçları. API token'ları hesap ayarlarından oluşturulur; izin verilmeyen kapsamlar 403 döndürür. API sınırı token başına dakikada 120 istektir."
+  },
+  "servers": [{ "url": "/", "description": "Kurulu Warext sitesi" }],
+  "tags": [
+    { "name": "Keşif", "description": "API bilgisi ve şema" },
+    { "name": "Hesap", "description": "Kimliği doğrulanmış hesap bilgileri" },
+    { "name": "Mağaza", "description": "Yayımlanmış kategoriler ve ürünler" },
+    { "name": "Siparişler", "description": "Oturum açmış kullanıcının siparişleri" },
+    { "name": "Cüzdan", "description": "Oturum açmış kullanıcının cüzdanı ve hareketleri" },
+    { "name": "Haberler", "description": "Yayımlanmış haberler" },
+    { "name": "Sunucular", "description": "Herkese açık etkin Minecraft sunucuları" },
+    { "name": "Discord", "description": "Discord rol eşitleme entegrasyonu" }
+  ],
+  "paths": {
+    "/api/v1/schema": {
+      "get": {
+        "tags": ["Keşif"], "summary": "API kapsamlarını ve hız sınırını gösterir", "operationId": "getApiSchema",
+        "responses": { "200": { "description": "API şeması", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SchemaEnvelope" } } } } }
+      }
+    },
+    "/api/v1/account": {
+      "get": {
+        "tags": ["Hesap"], "summary": "Token sahibinin hesap profilini getirir", "operationId": "getAccount", "description": "Gerekli token kapsamı: account:read.", "x-required-scope": "account:read", "security": [{ "BearerToken": [] }],
+        "responses": { "200": { "description": "Hesap profili", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AccountEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/store/categories": {
+      "get": {
+        "tags": ["Mağaza"], "summary": "Yayımlanmış mağaza kategorilerini listeler", "operationId": "getStoreCategories", "description": "Gerekli token kapsamı: store:read.", "x-required-scope": "store:read", "security": [{ "BearerToken": [] }],
+        "responses": { "200": { "description": "Kategori listesi", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CategoryListEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/store/products": {
+      "get": {
+        "tags": ["Mağaza"], "summary": "Yayımlanmış ürünleri sayfalı listeler", "operationId": "getStoreProducts", "description": "Gerekli token kapsamı: store:read.", "x-required-scope": "store:read", "security": [{ "BearerToken": [] }],
+        "parameters": [
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" }, "description": "Kategori slug değeri" },
+          { "$ref": "#/components/parameters/Page" }, { "$ref": "#/components/parameters/PerPage" }
+        ],
+        "responses": { "200": { "description": "Ürün sayfası", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductListEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "404": { "description": "Kategori bulunamadı" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/store/products/{slug}": {
+      "get": {
+        "tags": ["Mağaza"], "summary": "Slug ile yayımlanmış ürünü getirir", "operationId": "getStoreProduct", "description": "Gerekli token kapsamı: store:read.", "x-required-scope": "store:read", "security": [{ "BearerToken": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Slug" }],
+        "responses": { "200": { "description": "Ürün", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "404": { "description": "Ürün bulunamadı" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "tags": ["Siparişler"], "summary": "Token sahibinin siparişlerini sayfalı listeler", "operationId": "getOrders", "description": "Gerekli token kapsamı: orders:read.", "x-required-scope": "orders:read", "security": [{ "BearerToken": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Page" }, { "$ref": "#/components/parameters/PerPage" }],
+        "responses": { "200": { "description": "Sipariş sayfası", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OrderListEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "tags": ["Siparişler"], "summary": "Token sahibine ait bir siparişi ve kalemlerini getirir", "operationId": "getOrder", "description": "Gerekli token kapsamı: orders:read.", "x-required-scope": "orders:read", "security": [{ "BearerToken": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "minimum": 1 } }],
+        "responses": { "200": { "description": "Sipariş ayrıntısı", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OrderEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "404": { "description": "Sipariş bulunamadı" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/wallet": {
+      "get": {
+        "tags": ["Cüzdan"], "summary": "Token sahibinin cüzdan bakiyesini getirir", "operationId": "getWallet", "description": "Gerekli token kapsamı: wallet:read.", "x-required-scope": "wallet:read", "security": [{ "BearerToken": [] }],
+        "responses": { "200": { "description": "Cüzdan", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/WalletEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "404": { "description": "Cüzdan bulunamadı" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/wallet/transactions": {
+      "get": {
+        "tags": ["Cüzdan"], "summary": "Cüzdan hareketlerini sayfalı getirir", "operationId": "getWalletTransactions", "description": "Gerekli token kapsamı: wallet:read.", "x-required-scope": "wallet:read", "security": [{ "BearerToken": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Page" }, { "$ref": "#/components/parameters/PerPage" }],
+        "responses": { "200": { "description": "Hareket sayfası", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TransactionListEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/news": {
+      "get": {
+        "tags": ["Haberler"], "summary": "Yayımlanmış haberleri sayfalı listeler", "operationId": "getNews", "description": "Gerekli token kapsamı: news:read.", "x-required-scope": "news:read", "security": [{ "BearerToken": [] }],
+        "parameters": [{ "name": "category", "in": "query", "required": false, "schema": { "type": "string" } }, { "$ref": "#/components/parameters/Page" }, { "$ref": "#/components/parameters/PerPage" }],
+        "responses": { "200": { "description": "Haber sayfası", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NewsListEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/news/{slug}": {
+      "get": {
+        "tags": ["Haberler"], "summary": "Slug ile yayımlanmış haber ayrıntısını getirir", "operationId": "getNewsItem", "description": "Gerekli token kapsamı: news:read.", "x-required-scope": "news:read", "security": [{ "BearerToken": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Slug" }],
+        "responses": { "200": { "description": "Haber", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NewsEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "404": { "description": "Haber bulunamadı" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/servers": {
+      "get": {
+        "tags": ["Sunucular"], "summary": "Etkin ve herkese açık Minecraft sunucularını listeler", "operationId": "getServers", "description": "Gerekli token kapsamı: server:read.", "x-required-scope": "server:read", "security": [{ "BearerToken": [] }],
+        "responses": { "200": { "description": "Sunucu listesi", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ServerListEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } }
+      }
+    },
+    "/api/v1/discord/linked-users": {
+      "get": {
+        "tags": ["Discord"], "summary": "Discord rol eşitlemesi için bağlantılı kullanıcıları sayfalı getirir", "operationId": "getDiscordLinkedUsers", "description": "Gerekli token kapsamı: discord:sync. Ayrıca hesabın Discord entegrasyonunu yönetme izni olmalıdır.", "x-required-scope": "discord:sync", "security": [{ "BearerToken": [] }],
+        "parameters": [
+          { "name": "after_id", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 0, "default": 0 } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 500, "default": 100 } }
+        ],
+        "responses": { "200": { "description": "Bağlantılı kullanıcı sayfası", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/DiscordLinkedUsersEnvelope" } } } }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "422": { "description": "Geçersiz after_id veya limit" }, "429": { "$ref": "#/components/responses/RateLimited" }, "500": { "description": "Discord eşitleme verisi alınamadı" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerToken": { "type": "http", "scheme": "bearer", "bearerFormat": "Warext API token", "description": "Hesap ayarlarında oluşturulan ve gerekli kapsamlarla sınırlandırılan wxt_ token'ı." }
+    },
+    "parameters": {
+      "Page": { "name": "page", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+      "PerPage": { "name": "per_page", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20 } },
+      "Slug": { "name": "slug", "in": "path", "required": true, "schema": { "type": "string", "minLength": 1 } }
+    },
+    "responses": {
+      "Unauthorized": { "description": "Token eksik veya geçersiz", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "Forbidden": { "description": "Token gerekli kapsama veya Discord yönetim iznine sahip değil", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "RateLimited": { "description": "Token başına dakikada 120 istek sınırı aşıldı", "headers": { "Retry-After": { "schema": { "type": "integer" } }, "X-RateLimit-Limit": { "schema": { "type": "integer" } }, "X-RateLimit-Remaining": { "schema": { "type": "integer" } }, "X-RateLimit-Reset": { "schema": { "type": "integer" } } }, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } }
+    },
+    "schemas": {
+      "ErrorEnvelope": { "type": "object", "properties": { "success": { "type": "boolean", "const": false }, "data": { "type": "null" }, "error": { "type": "object", "properties": { "code": { "type": "string" }, "message": { "type": "string" } }, "required": ["code", "message"] }, "meta": { "type": "object" } }, "required": ["success", "data", "error", "meta"] },
+      "Meta": { "type": "object", "properties": { "count": { "type": "integer" }, "page": { "type": "integer" }, "per_page": { "type": "integer" }, "total": { "type": "integer" }, "pages": { "type": "integer" } }, "additionalProperties": true },
+      "SchemaEnvelope": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "object", "properties": { "version": { "type": "string" }, "openapi": { "type": "string" }, "authentication": { "type": "string" }, "token_prefix": { "type": "string" }, "scopes": { "type": "array", "items": { "type": "string" } }, "rate_limit": { "type": "object", "properties": { "requests": { "type": "integer" }, "window_seconds": { "type": "integer" } } }, "endpoints": { "type": "object", "additionalProperties": { "type": "string" } } } }, "error": { "type": "null" }, "meta": { "$ref": "#/components/schemas/Meta" } }, "required": ["success", "data", "error", "meta"] },
+      "Account": { "type": "object", "properties": { "id": { "type": "string" }, "username": { "type": "string" }, "email": { "type": "string", "format": "email" }, "status": { "type": "string" }, "email_verified_at": { "type": ["string", "null"], "format": "date-time" }, "display_name": { "type": ["string", "null"] }, "bio": { "type": ["string", "null"] }, "minecraft_username": { "type": ["string", "null"] }, "profile_public": { "type": "boolean" }, "created_at": { "type": ["string", "null"], "format": "date-time" } }, "required": ["id", "username", "email", "status", "profile_public"] },
+      "AccountEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "$ref": "#/components/schemas/Account" } } }] },
+      "Category": { "type": "object", "properties": { "name": { "type": "string" }, "slug": { "type": "string" }, "description": { "type": ["string", "null"] }, "image_url": { "type": ["string", "null"] } }, "required": ["name", "slug"] },
+      "Product": { "type": "object", "properties": { "id": { "type": "string" }, "sku": { "type": "string" }, "name": { "type": "string" }, "slug": { "type": "string" }, "short_description": { "type": ["string", "null"] }, "description": { "type": ["string", "null"] }, "category": { "type": "object", "properties": { "name": { "type": "string" }, "slug": { "type": "string" } } }, "price": { "type": "object", "properties": { "base_minor": { "type": "integer" }, "effective_minor": { "type": "integer" }, "compare_minor": { "type": ["integer", "null"] }, "currency": { "type": "string" } } }, "stock_mode": { "type": "string" }, "stock_quantity": { "type": ["integer", "null"] }, "featured": { "type": "boolean" }, "cover_image": { "type": ["string", "null"] } }, "required": ["id", "sku", "name", "slug", "category", "price", "stock_mode", "featured"] },
+      "Order": { "type": "object", "properties": { "id": { "type": "string" }, "number": { "type": "string" }, "status": { "type": "string" }, "currency": { "type": "string" }, "subtotal_minor": { "type": "integer" }, "discount_minor": { "type": "integer" }, "tax_minor": { "type": "integer" }, "tax_rate_percent": { "type": "integer" }, "total_minor": { "type": "integer" }, "refunded_minor": { "type": "integer" }, "minecraft_username": { "type": ["string", "null"] }, "created_at": { "type": ["string", "null"], "format": "date-time" }, "paid_at": { "type": ["string", "null"], "format": "date-time" }, "completed_at": { "type": ["string", "null"], "format": "date-time" }, "cancelled_at": { "type": ["string", "null"], "format": "date-time" }, "items": { "type": "array", "items": { "type": "object", "properties": { "product_id": { "type": "string" }, "name": { "type": "string" }, "slug": { "type": "string" }, "sku": { "type": "string" }, "quantity": { "type": "integer" }, "unit_price_minor": { "type": "integer" }, "line_total_minor": { "type": "integer" } } } } }, "required": ["id", "number", "status", "currency", "total_minor"] },
+      "Wallet": { "type": "object", "properties": { "currency": { "type": "string" }, "balance_minor": { "type": "integer" }, "updated_at": { "type": ["string", "null"], "format": "date-time" } }, "required": ["currency", "balance_minor"] },
+      "Transaction": { "type": "object", "properties": { "id": { "type": "string" }, "type": { "type": "string" }, "amount_minor": { "type": "integer" }, "balance_before_minor": { "type": "integer" }, "balance_after_minor": { "type": "integer" }, "currency": { "type": "string" }, "reference_type": { "type": ["string", "null"] }, "reference_id": { "type": ["integer", "string", "null"] }, "reason": { "type": ["string", "null"] }, "created_at": { "type": ["string", "null"], "format": "date-time" } } },
+      "News": { "type": "object", "properties": { "slug": { "type": "string" }, "title": { "type": "string" }, "excerpt": { "type": ["string", "null"] }, "body_html": { "type": "string" }, "category": { "type": ["string", "null"] }, "author": { "type": ["string", "null"] }, "published_at": { "type": ["string", "null"], "format": "date-time" }, "updated_at": { "type": ["string", "null"], "format": "date-time" } } },
+      "Server": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "slug": { "type": "string" }, "public_address": { "type": ["string", "null"] }, "port": { "type": "integer" }, "primary": { "type": "boolean" }, "health_status": { "type": "string" }, "last_checked_at": { "type": ["string", "null"], "format": "date-time" }, "last_latency_ms": { "type": ["integer", "null"] }, "online_players": { "type": ["integer", "null"] }, "max_players": { "type": ["integer", "null"] } } },
+      "SuccessEnvelope": { "type": "object", "properties": { "success": { "type": "boolean", "const": true }, "data": {}, "error": { "type": "null" }, "meta": { "$ref": "#/components/schemas/Meta" } }, "required": ["success", "data", "error", "meta"] },
+      "CategoryListEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "type": "object", "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/Category" } } } } } }] },
+      "ProductEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "$ref": "#/components/schemas/Product" } } }] },
+      "ProductListEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "type": "object", "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/Product" } } } } } }] },
+      "OrderEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "$ref": "#/components/schemas/Order" } } }] },
+      "OrderListEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "type": "object", "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/Order" } } } } } }] },
+      "WalletEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "$ref": "#/components/schemas/Wallet" } } }] },
+      "TransactionListEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "type": "object", "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/Transaction" } } } } } }] },
+      "NewsEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "$ref": "#/components/schemas/News" } } }] },
+      "NewsListEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "type": "object", "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/News", "description": "Liste öğelerinde body_html ve updated_at bulunmaz." } } } } } }] },
+      "ServerListEnvelope": { "allOf": [{ "$ref": "#/components/schemas/SuccessEnvelope" }, { "properties": { "data": { "type": "object", "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/Server" } } } } } }] },
+      "DiscordLinkedUsersEnvelope": { "type": "object", "properties": { "data": { "type": "object", "properties": { "items": { "type": "array", "items": { "type": "object", "properties": { "user_id": { "type": "integer" }, "discord_user_id": { "type": "string" }, "discord_username": { "type": "string" }, "role_ids": { "type": "array", "items": { "type": "string" } } } } }, "next_after_id": { "type": "integer" }, "has_more": { "type": "boolean" } } }, "error": { "type": "null" }, "meta": { "type": "object", "properties": { "count": { "type": "integer" }, "limit": { "type": "integer" } } } }, "required": ["data", "error", "meta"] }
+    }
+  }
+}
