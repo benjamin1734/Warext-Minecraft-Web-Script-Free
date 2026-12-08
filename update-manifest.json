@@ -2,8 +2,8 @@
   "product": "warext-minecraft-web-script-free",
   "manifest_version": 1,
   "package_type": "update",
-  "from": "1.0.1",
-  "to": "1.0.2",
+  "from": "1.0.2",
+  "to": "1.0.3",
   "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
   "migrations": [],
   "delete": [],
@@ -11,19 +11,21 @@
     "README.md",
     "VERSION",
     "release-manifest.json",
-    "app/Services/Update/UpdateManager.php",
     "public/assets/app.css",
-    "resources/views/home.php",
-    "themes/nameless-revamp/theme.json"
+    "public/assets/member-design-system.css",
+    "public/assets/public-showcase-design.css",
+    "public/assets/illustrations/rank-mvip-v1.webp",
+    "public/assets/illustrations/support-center-hero-v1.webp"
   ],
   "checksums": {
-    "README.md": "f78bc5fa67e37c6b309b9baaca65d29538baba1169811fb8e9c541cbcbbec5d4",
-    "VERSION": "0dc8489f55b24f8c7f12619f9e5e25a3eab2ce5cce7e057413d9c27c26b7d675",
-    "release-manifest.json": "0aa5818c2f89944783f635a819bdf29679404a6c83c1974ea540635a1fc47b1f",
-    "app/Services/Update/UpdateManager.php": "2e6136ae75cbd0b24d3f8b139031ef35033a600988533d13c7905299b91e9090",
-    "public/assets/app.css": "95ce7b2ef2f4c7445f3bccd73559f37c356b22fb22b986870b3112df7d28dd51",
-    "resources/views/home.php": "8848f39c7b09dc6204070d567b6e52089cbab26991af770977b45b4ab0006158",
-    "themes/nameless-revamp/theme.json": "3d3f7fe63a3ab6632fa56192379ba793b076e4bb50ba336b58f3cd160da9f368"
+    "README.md": "8f1c2a1da3c82287448e8806ce218e6a98961ea55a627a2f5dfa0ebbc9a37175",
+    "VERSION": "fc1c281f1d0879bb81d24496eb278296d469a4c7d78565b035a14b51eab620b3",
+    "release-manifest.json": "a7e10f87ea9bde951d0a1d7347cae3f7b2fc5ad7547dc026f2ece82a98ccf9c8",
+    "public/assets/app.css": "ac5addf348a3cb8cce6af2a50e1c292aefc185c1ad3ce3c70d8e5de555b89193",
+    "public/assets/member-design-system.css": "5b39f0ad559ad3163927691a890acf189bfa9f2956fc14ec9782d49827212bfd",
+    "public/assets/public-showcase-design.css": "3c7220a35854e2aa592af343b9f05acc3c4341c485ae99ae25af2ce493c2536a",
+    "public/assets/illustrations/rank-mvip-v1.webp": "3a4ea2be9a64a713ac696d67f189362e0f8069969bd171999558a0aeda87057f",
+    "public/assets/illustrations/support-center-hero-v1.webp": "f23133433e8785ccf37af2ddeffcf48d001a0ff2e7cbb213ea21c6d6cf8aa19a"
   },
-  "generated_at": "2026-12-08T16:35:46Z"
+  "generated_at": "2026-12-08T16:47:48Z"
 }
