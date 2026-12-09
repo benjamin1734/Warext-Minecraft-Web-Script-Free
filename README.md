@@ -30,7 +30,7 @@ Forum ve öneriler, destek talepleri, ödül oyunları (sandık, piyango, günl�
 
 ## Lisans ve atıf
 
-Bu depodaki Warext kodu MIT lisansıyla dağıtılır. Site altbilgisindeki zorunlu “Designed by benjamin17” atfını kaldırma.
+Bu depodaki Warext kodu MIT lisansıyla dağıtılır. Site altbilgisindeki zorunlu “This site was designed and developed by benjamin17.” atfını ve benjamin17 yazısında linklenmiş "https://www.portfolio.warext.com" olan siteyi kaldırılamaz.
 
 ## Sürüm
 
