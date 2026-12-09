@@ -1,9 +1,9 @@
 <?php
 $avatarFallback = '/assets/illustrations/minecraft-avatar-default.svg';
 
-$displayName = trim((string) ($user['display_name'] ?? '')) ?: (string) ($user['username'] ?? 'Oyuncu');
+$displayName = (string) ($user['username'] ?? 'Oyuncu');
 $username = (string) ($user['username'] ?? '');
-$minecraftUsername = trim((string) ($user['minecraft_username'] ?? ''));
+$minecraftUsername = trim((string) ($user['username'] ?? ''));
 $avatarUrl = trim((string) ($user['avatar_url'] ?? ''));
 $avatarUrl = (str_starts_with($avatarUrl, '/') && !str_starts_with($avatarUrl, '//')) || preg_match('#^https://#i', $avatarUrl) === 1 ? $avatarUrl : '';
 $avatarUrl = $avatarUrl !== '' ? $avatarUrl : $avatarFallback;
@@ -60,20 +60,11 @@ $githubNotice = trim((string) ($githubNotice ?? ''));
         <header><div><div class="eyebrow">HESAP BİLGİLERİ</div><h2>Hesap Bilgileri</h2></div><a class="btn btn-small" href="/profile?settings=1#profile-panel-settings">Düzenle</a></header>
         <dl>
           <div><dt>E-posta adresi</dt><dd><?= htmlspecialchars((string) ($user['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?></dd></div>
-          <div><dt>Kullanıcı adı</dt><dd><?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?></dd></div>
+          <div><dt>Kullanıcı adı (Minecraft)</dt><dd><?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?></dd></div>
           <div><dt>Hesap durumu</dt><dd><span class="profile-v3__account-state" data-state="<?= htmlspecialchars((string) ($user['status'] ?? 'unknown'), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) (($user['status'] ?? '') === 'active' ? 'Etkin' : 'Kontrol ediliyor'), ENT_QUOTES, 'UTF-8') ?></span></dd></div>
         </dl>
         <?php if (trim((string) ($user['bio'] ?? '')) !== ''): ?><p class="profile-v4__bio"><?= nl2br(htmlspecialchars((string) $user['bio'], ENT_QUOTES, 'UTF-8')) ?></p><?php endif; ?>
-      </article>
-
-      <article class="profile-v4__card profile-v4__minecraft" id="profile-panel-minecraft">
-        <header><div><div class="eyebrow">MINECRAFT KİMLİĞİM</div><h2>Minecraft Hesabım</h2></div><?php if (trim((string) ($user['minecraft_username'] ?? '')) !== ''): ?><span class="profile-v4__minecraft-state" data-linked="true"><?= $this->render('components.ui.icon', ['name' => 'check']) ?> Kullanıcı adı kayıtlı</span><?php else: ?><span class="profile-v4__minecraft-state" data-linked="false"><?= $this->render('components.ui.icon', ['name' => 'info']) ?> Bağlantı gerekli</span><?php endif; ?></header>
-        <div class="profile-v4__mc-row"><img src="<?= htmlspecialchars($avatarUrl, ENT_QUOTES, 'UTF-8') ?>" alt="" width="48" height="48" loading="lazy" decoding="async" data-avatar-fallback="<?= htmlspecialchars($avatarFallback, ENT_QUOTES, 'UTF-8') ?>"<?= $skinUsername !== '' ? ' data-skin-fallback="' . htmlspecialchars('https://minotar.net/helm/' . rawurlencode($skinUsername) . '/48.png', ENT_QUOTES, 'UTF-8') . '"' : '' ?> onerror="if(this.dataset.skinFallback){this.src=this.dataset.skinFallback;this.dataset.skinFallback='';}else{this.onerror=null;this.src=this.dataset.avatarFallback;}"><div><small>Minecraft kullanıcı adı</small><strong><?= htmlspecialchars((string) (($user['minecraft_username'] ?? '') ?: 'Henüz eklenmedi'), ENT_QUOTES, 'UTF-8') ?></strong></div></div>
-        <?php if (trim((string) ($user['minecraft_username'] ?? '')) !== ''): ?><p>Bu kullanıcı adı mağaza siparişlerindeki oyun içi teslimatlarda kullanılır. Sipariş vermeden önce doğru hesabı kullandığını kontrol et.</p><?php else: ?><p>Mağaza siparişlerinin doğru oyuncuya teslim edilmesi için Minecraft kullanıcı adını ekle.</p><?php endif; ?>
-        <a class="btn" href="#profile-minecraft">Minecraft adını düzenle <?= $this->render('components.ui.icon', ['name' => 'arrow-right']) ?></a>
-      </article>
-
-      <article class="profile-v4__card profile-v4__roles" id="profile-panel-roles"><header><div><div class="eyebrow">TOPLULUK</div><h2>Topluluk rollerim</h2></div><a </a></header><?php if ($roles !== []): ?><div class="profile-v4__role-list"><?php foreach ($roles as $role): ?><span><?= htmlspecialchars(trim($role), ENT_QUOTES, 'UTF-8') ?></span><?php endforeach; ?></div><?php else: ?><p>Henüz bir topluluk rolün yok. Sana bir rol atandığında burada görünür.</p><?php endif; ?></article>
+      </article><article class="profile-v4__card profile-v4__roles" id="profile-panel-roles"><header><div><div class="eyebrow">TOPLULUK</div><h2>Topluluk rollerim</h2></div><a </a></header><?php if ($roles !== []): ?><div class="profile-v4__role-list"><?php foreach ($roles as $role): ?><span><?= htmlspecialchars(trim($role), ENT_QUOTES, 'UTF-8') ?></span><?php endforeach; ?></div><?php else: ?><p>Henüz bir topluluk rolün yok. Sana bir rol atandığında burada görünür.</p><?php endif; ?></article>
 
       <article class="profile-v4__card profile-v4__security" id="profile-panel-security">
         <header><div><div class="eyebrow">HESAP KORUMASI</div><h2>Güvenlik</h2></div><span class="profile-v4__security-state"><?= $this->render('components.ui.icon', ['name' => 'shield']) ?> Hesap durumu: <?= htmlspecialchars((string) (($user['status'] ?? '') === 'active' ? 'Etkin' : 'Kontrol ediliyor'), ENT_QUOTES, 'UTF-8') ?></span></header>
@@ -93,9 +84,7 @@ $githubNotice = trim((string) ($githubNotice ?? ''));
         <div class="profile-v4__settings-content">
           <form class="profile-v2__form" method="post" action="/profile">
             <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
-            <label for="profile-display-name">Görünen ad</label><input id="profile-display-name" name="display_name" maxlength="80" value="<?= htmlspecialchars((string) ($user['display_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
             <label for="profile-bio">Hakkımda</label><textarea id="profile-bio" name="bio" maxlength="500" rows="4"><?= htmlspecialchars((string) ($user['bio'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-            <label for="profile-minecraft">Minecraft kullanıcı adı</label><input id="profile-minecraft" name="minecraft_username" maxlength="16" value="<?= htmlspecialchars((string) ($user['username'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" readonly><small>Bu ad giriş kullanıcı adınla aynıdır ve oyun içi teslimatlarda kullanılır.</small>
             <label class="inline"><input type="checkbox" name="profile_public" value="1" <?= (int) ($user['profile_public'] ?? 1) === 1 ? 'checked' : '' ?>> Profil herkese açık</label>
             <div class="actions"><button class="btn btn-primary" type="submit">Profili Kaydet</button></div>
           </form>

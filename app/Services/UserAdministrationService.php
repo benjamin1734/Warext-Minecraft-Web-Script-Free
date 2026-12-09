@@ -89,7 +89,7 @@ final class UserAdministrationService
         $username = trim((string) ($values['username'] ?? ''));
         $email = mb_strtolower(trim((string) ($values['email'] ?? '')));
         $status = trim((string) ($values['status'] ?? ''));
-        $displayName = trim((string) ($values['display_name'] ?? ''));
+        $displayName = $username;
         // Account usernames are the Minecraft identities throughout this product.
         $minecraftUsername = $username;
         $emailVerified = !empty($values['email_verified']);

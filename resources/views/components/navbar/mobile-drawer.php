@@ -24,7 +24,7 @@ $username = (string) ($shellUser['username'] ?? 'Hesap');
 
     <?php if ($shellUser !== null): ?>
       <div class="mobile-account-card">
-        <?= $this->render('components.ui.avatar', ['name' => $username, 'src' => $shellUser['avatar_url'] ?? '', 'minecraftUsername' => $shellUser['minecraft_username'] ?? '', 'size' => 'lg', 'shape' => 'square']) ?>
+        <?= $this->render('components.ui.avatar', ['name' => $username, 'src' => $shellUser['avatar_url'] ?? '', 'minecraftUsername' => $username, 'size' => 'lg', 'shape' => 'square']) ?>
         <div><strong><?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?></strong><?php if (is_array($shellWallet ?? null) && !empty($shellWallet['formatted'])): ?><small><?= htmlspecialchars((string) $shellWallet['formatted'], ENT_QUOTES, 'UTF-8') ?></small><?php endif; ?></div>
         <?php if ((int) ($notificationCount ?? 0) > 0): ?><span class="ui-badge ui-badge--info"><?= (int) $notificationCount ?> bildirim</span><?php endif; ?>
       </div>

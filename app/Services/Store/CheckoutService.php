@@ -98,7 +98,7 @@ final class CheckoutService
                 ];
             }
 
-            $minecraftUsername = trim((string) ($user['minecraft_username'] ?? ''));
+            $minecraftUsername = trim((string) ($user['username'] ?? ''));
             if ($requiresMinecraftUsername && $minecraftUsername === '') {
                 throw new \InvalidArgumentException(
                     'Minecraft username must be set in your profile before checkout.'

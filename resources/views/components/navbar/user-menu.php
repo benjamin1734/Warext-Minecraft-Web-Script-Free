@@ -6,7 +6,7 @@ $walletText = is_array($shellWallet ?? null) && is_string($shellWallet['formatte
 ?>
 <details class="header-popover header-user-menu<?= !empty($isAccountActive) ? ' is-active' : '' ?>" data-header-popover>
   <summary class="header-user-trigger" aria-expanded="false">
-    <?= $this->render('components.ui.avatar', ['name' => $username, 'src' => $shellUser['avatar_url'] ?? '', 'minecraftUsername' => $shellUser['minecraft_username'] ?? '', 'size' => 'sm']) ?>
+    <?= $this->render('components.ui.avatar', ['name' => $username, 'src' => $shellUser['avatar_url'] ?? '', 'minecraftUsername' => $username, 'size' => 'sm']) ?>
     <span class="header-user-copy"><strong><?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?></strong><?php if ($walletText !== null): ?><small><?= htmlspecialchars($walletText, ENT_QUOTES, 'UTF-8') ?></small><?php endif; ?></span>
     <?= $this->render('components.ui.icon', ['name' => 'chevron-down']) ?>
   </summary>

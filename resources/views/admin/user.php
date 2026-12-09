@@ -5,15 +5,15 @@ $roleOptions=[];
 foreach($allRoles as $role){$roleOptions[(string)$role['role_key']]=(string)$role['name'];}
 $permissionOptions=[];
 foreach($allPermissions as $permission){$permissionOptions[(string)$permission['permission_key']]=(string)$permission['permission_key'];}
-$displayName=trim((string)($user['display_name']??''));
-$minecraftName=trim((string)($user['minecraft_username']??''));
+$displayName=(string)($user['username']??'');
+$minecraftName=(string)($user['username']??'');
 $emailVerified=!empty($user['email_verified_at']);
 $profilePublic=(int)($user['profile_public']??0)===1;
 $formValues=is_array($formValues??null)?$formValues:[];
 $accountUsername=(string)($formValues['username']??$user['username']??'');
 $accountEmail=(string)($formValues['email']??$user['email']??'');
 $accountStatus=(string)($formValues['status']??$status);
-$accountDisplayName=array_key_exists('display_name',$formValues)?(string)$formValues['display_name']:$displayName;
+$accountDisplayName=$accountUsername;
 $accountEmailVerified=array_key_exists('email_verified',$formValues)?!empty($formValues['email_verified']):$emailVerified;
 $accountProfilePublic=array_key_exists('profile_public',$formValues)?!empty($formValues['profile_public']):$profilePublic;
 ?>
@@ -21,7 +21,7 @@ $accountProfilePublic=array_key_exists('profile_public',$formValues)?!empty($for
   <header class="admin-crud-page__head">
     <div>
       <div class="eyebrow">KULLANICI / OYUNCU</div>
-      <div class="admin-user-detail-v3__identity"><?= $this->render('components.ui.avatar',['name'=>(string)(trim((string)($user['minecraft_username']??''))!==''?$user['minecraft_username']:($user['username']??'')),'src'=>'','minecraftUsername'=>(string)($user['minecraft_username']??''),'size'=>'lg','shape'=>'square']) ?><div><h1><?= htmlspecialchars((string)($user['username']??''),ENT_QUOTES,'UTF-8') ?></h1>
+      <div class="admin-user-detail-v3__identity"><?= $this->render('components.ui.avatar',['name'=>(string)($user['username']??''),'src'=>'','minecraftUsername'=>(string)($user['username']??''),'size'=>'lg','shape'=>'square']) ?><div><h1><?= htmlspecialchars((string)($user['username']??''),ENT_QUOTES,'UTF-8') ?></h1>
       <p><?= htmlspecialchars((string)($user['email']??''),ENT_QUOTES,'UTF-8') ?></p>
       <small>Hesap #<?= (int)$user['id'] ?> · <?= htmlspecialchars((string)($user['public_id']??''),ENT_QUOTES,'UTF-8') ?></small></div></div>
     </div>
@@ -35,14 +35,6 @@ $accountProfilePublic=array_key_exists('profile_public',$formValues)?!empty($for
   <?php if($error!==null): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'danger','title'=>'İşlem tamamlanamadı','message'=>(string)$error]) ?><?php endif; ?>
 
   <section class="admin-community-profile">
-    <article>
-      <span aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'user']) ?></span>
-      <div><small>Görünen ad</small><strong><?= htmlspecialchars($displayName!==''?$displayName:'Belirlenmemiş',ENT_QUOTES,'UTF-8') ?></strong></div>
-    </article>
-    <article>
-      <span aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'server']) ?></span>
-      <div><small>Minecraft oyuncusu</small><strong><?= htmlspecialchars($minecraftName!==''?$minecraftName:'Bağlı değil',ENT_QUOTES,'UTF-8') ?></strong></div>
-    </article>
     <article>
       <span aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>$emailVerified?'check':'warning']) ?></span>
       <div><small>E-posta</small><strong><?= $emailVerified?'Doğrulandı':'Doğrulanmadı' ?></strong></div>
@@ -72,12 +64,10 @@ $accountProfilePublic=array_key_exists('profile_public',$formValues)?!empty($for
     <div class="admin-crud-card__head"><div><div class="eyebrow">HESAP AYARLARI</div><h2>Kimlik ve profil</h2></div></div>
     <form method="post" action="/admin/users/<?= (int)$user['id'] ?>/account" data-admin-form class="admin-user-account-editor__form">
       <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>">
-      <?= $this->render('components.admin.form-field',['name'=>'username','label'=>'Kullanıcı adı / Minecraft adı','value'=>$accountUsername,'maxlength'=>16,'required'=>true]) ?>
+      <?= $this->render('components.admin.form-field',['name'=>'username','label'=>'Kullanıcı adı (Minecraft)','value'=>$accountUsername,'maxlength'=>16,'required'=>true]) ?>
       <?= $this->render('components.admin.form-field',['name'=>'email','label'=>'E-posta','type'=>'email','value'=>$accountEmail,'maxlength'=>190,'required'=>true]) ?>
       <?= $this->render('components.admin.form-field',['name'=>'status','label'=>'Hesap durumu','value'=>$accountStatus,'type'=>'select','options'=>$statusLabels]) ?>
-      <?= $this->render('components.admin.form-field',['name'=>'display_name','label'=>'Görünen ad','value'=>$accountDisplayName,'maxlength'=>80]) ?>
-      <label class="admin-form-field"><span>Minecraft kullanıcı adı</span><input type="text" value="<?= htmlspecialchars($accountUsername,ENT_QUOTES,'UTF-8') ?>" readonly><small>Hesap kullanıcı adıyla aynı tutulur.</small></label>
-      <label class="admin-user-account-editor__check"><input type="checkbox" name="email_verified" value="1"<?= $accountEmailVerified?' checked':'' ?>> E-posta doğrulandı</label>
+<label class="admin-user-account-editor__check"><input type="checkbox" name="email_verified" value="1"<?= $accountEmailVerified?' checked':'' ?>> E-posta doğrulandı</label>
       <label class="admin-user-account-editor__check"><input type="checkbox" name="profile_public" value="1"<?= $accountProfilePublic?' checked':'' ?>> Profili herkese açık</label>
       <button class="btn btn-primary" type="submit">Hesap bilgilerini kaydet</button>
     </form>

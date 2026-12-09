@@ -961,9 +961,7 @@ final class AuthService
             throw new AuthException('Kullanıcı bulunamadı.');
         }
 
-        $displayName = $displayName !== null
-            ? trim($displayName)
-            : null;
+        $displayName = (string) ($account['username'] ?? '');
         $bio = $bio !== null
             ? trim($bio)
             : null;

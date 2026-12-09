@@ -193,10 +193,8 @@ final class UserRepository
 
         $userId = (int) $this->pdo->lastInsertId();
 
-        $this->pdo->prepare(
-            'INSERT INTO user_profiles (user_id, minecraft_username)
-             VALUES (?, ?)'
-        )->execute([$userId, $minecraftUsername]);
+        $this->pdo->prepare('INSERT INTO user_profiles (user_id, display_name, minecraft_username)
+             VALUES (?, ?, ?)')->execute([$userId, $username, $minecraftUsername]);
 
         $this->pdo->prepare(
             "INSERT INTO wallets (user_id, currency, balance_minor)

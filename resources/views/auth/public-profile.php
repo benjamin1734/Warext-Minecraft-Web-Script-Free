@@ -3,12 +3,12 @@ $avatarFallback = (string) (($theme['manifest']['site_images']['avatar'] ?? null
 
 $profile = is_array($publicProfile ?? null) ? $publicProfile : [];
 $username = (string) ($profile['username'] ?? 'Oyuncu');
-$displayName = trim((string) ($profile['display_name'] ?? '')) ?: $username;
+$displayName = $username;
 $avatarUrl = trim((string) ($profile['avatar_url'] ?? ''));
 $avatarUrl = ((str_starts_with($avatarUrl, '/') && !str_starts_with($avatarUrl, '//')) || preg_match('#^https://#i', $avatarUrl) === 1)
     ? $avatarUrl
     : $avatarFallback;
-$minecraftUsername = trim((string) ($profile['minecraft_username'] ?? ''));
+$minecraftUsername = trim((string) ($profile['username'] ?? ''));
 $skinUsername = preg_match('/^[A-Za-z0-9_]{3,16}$/', $minecraftUsername) === 1
     ? $minecraftUsername
     : (preg_match('/^[A-Za-z0-9_]{3,16}$/', $username) === 1 ? $username : '');
@@ -42,14 +42,7 @@ $bannerUrl = ((str_starts_with($bannerUrl, '/') && !str_starts_with($bannerUrl, 
       <article class="profile-v4__card profile-v4__account">
         <header><div><div class="eyebrow">HAKKIMDA</div><h2>Oyuncu bilgileri</h2></div></header>
         <?php if ($bio !== ''): ?><p class="profile-v4__bio"><?= nl2br(htmlspecialchars($bio, ENT_QUOTES, 'UTF-8')) ?></p><?php else: ?><p>Bu oyuncu henüz kendisi hakkında bilgi eklememiş.</p><?php endif; ?>
-      </article>
-
-      <article class="profile-v4__card profile-v4__minecraft">
-        <header><div><div class="eyebrow">MINECRAFT KİMLİĞİ</div><h2>Oyuncu hesabı</h2></div><span class="profile-v4__minecraft-state" data-linked="<?= $minecraftUsername !== '' ? 'true' : 'false' ?>"><?= $minecraftUsername !== '' ? $this->render('components.ui.icon', ['name' => 'check']) . ' Bağlı' : 'Belirtilmemiş' ?></span></header>
-        <?php if ($minecraftUsername !== ''): ?><div class="profile-v4__mc-row"><img src="<?= htmlspecialchars($avatarUrl, ENT_QUOTES, 'UTF-8') ?>" alt="" width="48" height="48" loading="lazy" decoding="async"><div><small>Minecraft kullanıcı adı</small><strong><?= htmlspecialchars($minecraftUsername, ENT_QUOTES, 'UTF-8') ?></strong></div></div><?php else: ?><p>Bu oyuncu Minecraft kullanıcı adını herkese açık profilinde paylaşmamış.</p><?php endif; ?>
-      </article>
-
-      <article class="profile-v4__card profile-v4__roles" id="profile-panel-roles"><header><div><div class="eyebrow">TOPLULUK</div><h2>Topluluk rozetleri</h2></div></header><?php if ($roles !== []): ?><div class="profile-v4__role-list"><?php foreach ($roles as $role): ?><span><?= htmlspecialchars(trim($role), ENT_QUOTES, 'UTF-8') ?></span><?php endforeach; ?></div><?php else: ?><p>Henüz görüntülenecek bir topluluk rozeti yok.</p><?php endif; ?></article>
+      </article><article class="profile-v4__card profile-v4__roles" id="profile-panel-roles"><header><div><div class="eyebrow">TOPLULUK</div><h2>Topluluk rozetleri</h2></div></header><?php if ($roles !== []): ?><div class="profile-v4__role-list"><?php foreach ($roles as $role): ?><span><?= htmlspecialchars(trim($role), ENT_QUOTES, 'UTF-8') ?></span><?php endforeach; ?></div><?php else: ?><p>Henüz görüntülenecek bir topluluk rozeti yok.</p><?php endif; ?></article>
 
       
     </div>

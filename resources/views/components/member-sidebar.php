@@ -1,5 +1,5 @@
 <?php
-$memberName = trim((string) (($shellUser['display_name'] ?? '') ?: ($shellUser['username'] ?? 'Oyuncu')));
+$memberName = (string) ($shellUser['username'] ?? 'Oyuncu');
 $memberPath = is_string($currentPath ?? null) ? $currentPath : '/';
 $memberItems = [
     ['section' => 'GENEL', 'label' => 'Ana Sayfa', 'href' => '/', 'icon' => 'arrow-left', 'match' => ['/'], 'exact' => true],

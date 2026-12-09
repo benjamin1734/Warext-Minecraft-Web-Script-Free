@@ -39,7 +39,7 @@ $endPage = min($memberTotalPages, $startPage + 4);
     <label for="members-query">Üye ara</label>
     <?php if ($memberGroup !== ''): ?><input type="hidden" name="group" value="<?= htmlspecialchars($memberGroup, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
     <div class="members-directory__search-row">
-      <input id="members-query" type="search" name="q" maxlength="80" value="<?= htmlspecialchars($memberQuery, ENT_QUOTES, 'UTF-8') ?>" placeholder="Oyuncu adı veya Minecraft adı">
+      <input id="members-query" type="search" name="q" maxlength="80" value="<?= htmlspecialchars($memberQuery, ENT_QUOTES, 'UTF-8') ?>" placeholder="Minecraft kullanıcı adı">
       <button class="ui-button ui-button--primary" type="submit">Ara</button>
     </div>
   </form>
@@ -55,14 +55,14 @@ $endPage = min($memberTotalPages, $startPage + 4);
       <?php foreach ($members as $member): ?>
         <?php
           $username = (string) ($member['username'] ?? '');
-          $displayName = trim((string) ($member['display_name'] ?? '')) ?: $username;
+          $displayName = $username;
         ?>
         <article class="members-directory-card">
           <a class="members-directory-card__identity" href="/oyuncu/<?= rawurlencode($username) ?>">
             <?= $this->render('components.ui.avatar', [
                 'name' => $displayName,
                 'src' => (string) ($member['avatar_url'] ?? ''),
-                'minecraftUsername' => trim((string)($member['minecraft_username']??'')) !== '' ? (string)$member['minecraft_username'] : $username,
+                'minecraftUsername' => $username,
                 'size' => 'lg',
                 'shape' => 'square',
             ]) ?>
@@ -70,14 +70,7 @@ $endPage = min($memberTotalPages, $startPage + 4);
               <strong><?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></strong>
               <small>@<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?></small>
             </span>
-          </a>
-          <?php if (trim((string) ($member['minecraft_username'] ?? '')) !== ''): ?>
-            <div class="members-directory-card__minecraft">
-              <?= $this->render('components.ui.icon', ['name' => 'box']) ?>
-              <span><?= htmlspecialchars((string) $member['minecraft_username'], ENT_QUOTES, 'UTF-8') ?></span>
-            </div>
-          <?php endif; ?>
-          <?php $roleNames = array_filter(array_map('trim', explode('||', (string) ($member['role_names'] ?? '')))); ?>
+          </a><?php $roleNames = array_filter(array_map('trim', explode('||', (string) ($member['role_names'] ?? '')))); ?>
           <?php if ($roleNames !== []): ?>
             <div class="members-directory-card__roles" aria-label="Üye grupları">
               <?php foreach (array_slice($roleNames, 0, 3) as $roleName): ?><span><?= htmlspecialchars($roleName, ENT_QUOTES, 'UTF-8') ?></span><?php endforeach; ?>

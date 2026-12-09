@@ -49,7 +49,7 @@ final class InventoryService
         if ($user === null) {
             throw new \InvalidArgumentException('User not found.');
         }
-        $minecraftUsername = trim((string) ($user['minecraft_username'] ?? ''));
+        $minecraftUsername = trim((string) ($user['username'] ?? ''));
         if ($minecraftUsername === '') {
             throw new \InvalidArgumentException(
                 'Minecraft username must be set in your profile before claiming.'

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T17:35:40Z",
-  "package_type": "full",
-  "product": "warext-minecraft-web-script-free",
+  "version": "1.0.7",
   "manifest_version": 1,
+  "generated_at": "2026-12-09T00:00:00Z",
   "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
-  "version": "1.0.6"
+  "package_type": "full",
+  "product": "warext-minecraft-web-script-free"
 }

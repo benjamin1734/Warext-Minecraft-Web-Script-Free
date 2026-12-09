@@ -1,7 +1,9 @@
 <?php
 $name = is_string($name ?? null) ? trim($name) : '';
 $minecraftUsername = is_string($minecraftUsername ?? null) ? trim($minecraftUsername) : '';
-$skinUsername = preg_match('/^[A-Za-z0-9_]{3,16}$/', $minecraftUsername) === 1 ? $minecraftUsername : '';
+$skinUsername = preg_match('/^[A-Za-z0-9_]{3,16}$/', $minecraftUsername) === 1
+    ? $minecraftUsername
+    : (preg_match('/^[A-Za-z0-9_]{3,16}$/', $name) === 1 ? $name : '');
 $srcValue = is_string($src ?? null) ? trim($src) : '';
 $safeSrc = null;
 if ($srcValue !== '' && ((str_starts_with($srcValue, '/') && !str_starts_with($srcValue, '//')) || preg_match('#^https://#i', $srcValue) === 1)) {
