@@ -1,27 +1,23 @@
 {
-  "product": "warext-minecraft-web-script-free",
-  "manifest_version": 1,
   "package_type": "update",
-  "from": "1.0.12",
-  "to": "1.0.13",
-  "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
-  "migrations": [
-    "database/migrations/20261211_000125_administrator_role_repair.php"
-  ],
+  "to": "1.0.14",
+  "generated_at": "2026-12-11T12:28:38Z",
+  "migrations": [],
+  "manifest_version": 1,
   "delete": [],
   "files": [
-    "database/migrations/20261211_000125_administrator_role_repair.php",
     "app/Services/PermissionService.php",
-    "docs/releases/1.0.13.md",
+    "docs/releases/1.0.14.md",
     "release-manifest.json",
     "VERSION"
   ],
+  "product": "warext-minecraft-web-script-free",
   "checksums": {
-    "database/migrations/20261211_000125_administrator_role_repair.php": "75ff8c0d4d0a12bc369dcefc4943d6a776cf937bd5fd441d93ccff7a03dbbd99",
-    "app/Services/PermissionService.php": "2e983be8f16378e56f229577ba70673117ba652feb86ced645f999e713938bbf",
-    "docs/releases/1.0.13.md": "c44a3fc4ca7defe37af6209319905349b17db3ed3db721fec16418f4b287440a",
-    "release-manifest.json": "0a1ba9a0eaa20ee65e50113a9ce26e96d251c4473e8707d25647d72892201f52",
-    "VERSION": "c48e6e8e49a7201f328a87456445464807aaa2ea2826ea6aa0aa64dcb504d540"
+    "VERSION": "33e81f2f85426cbf27b4346ab5c03b6676b285bbf94a99e679ac04ee3513f709",
+    "docs/releases/1.0.14.md": "d866acbd13e4cdfd2ab3295264ad857f6987f928a860a5626e190e70ac5c85df",
+    "app/Services/PermissionService.php": "b307e787ade5658c2a40418b7ab8c7594341b42a853f8882c6b1ad77bf8685dd",
+    "release-manifest.json": "0e4b3472bbdb3e901d46417a36219e775c6568b5078b5be0f2aa8382942ba61e"
   },
-  "generated_at": "2026-12-11T12:06:59Z"
+  "from": "1.0.13",
+  "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11"
 }

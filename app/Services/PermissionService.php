@@ -37,6 +37,12 @@ final class PermissionService
             return true;
         }
 
+        if (($permissionKey === 'admin.access'
+                || array_key_exists($permissionKey, PermissionCatalog::all()))
+            && $this->hasAdministratorRole($userId)) {
+            return true;
+        }
+
         $rolePermission = $this->pdo->prepare(
             'SELECT 1
              FROM user_roles ur
@@ -117,6 +123,21 @@ final class PermissionService
         }
 
         return $this->granularPermissionsMigrationApplied;
+    }
+
+    private function hasAdministratorRole(int $userId): bool
+    {
+        $statement = $this->pdo->prepare(
+            "SELECT 1
+             FROM user_roles ur
+             JOIN roles r ON r.id = ur.role_id
+             WHERE ur.user_id = ?
+               AND (LOWER(r.role_key) IN ('administrator', 'admin')
+                    OR LOWER(r.name) = 'administrator')
+             LIMIT 1"
+        );
+        $statement->execute([$userId]);
+        return (bool) $statement->fetchColumn();
     }
 
     /** @return list<string> */
@@ -223,13 +244,97 @@ final class PermissionService
                AND p.permission_key IN (' . $placeholders . ')'
         );
         $overrides->execute([$userId, ...$keys]);
+        $overrideEffects = [];
         foreach ($overrides->fetchAll() as $row) {
             if (!is_array($row)) {
                 continue;
             }
             $permissionKey = (string) ($row['permission_key'] ?? '');
             if (array_key_exists($permissionKey, $result)) {
-                $result[$permissionKey] = (string) ($row['effect'] ?? '') === 'allow';
+                $effect = (string) ($row['effect'] ?? '');
+                $overrideEffects[$permissionKey] = $effect;
+                $result[$permissionKey] = $effect === 'allow';
+            }
+        }
+
+        if ($this->hasAdministratorRole($userId)) {
+            foreach ($result as $permissionKey => $_allowed) {
+                if (array_key_exists($permissionKey, $overrideEffects)
+                    && $overrideEffects[$permissionKey] === 'deny') {
+                    $result[$permissionKey] = false;
+                    continue;
+                }
+                $result[$permissionKey] = true;
+            }
+        }
+
+        // Keep the sidebar consistent with can() on installations that have
+        // not yet run the granular-permission repair migration. Older releases
+        // stored grouped permissions only, so resolve those aliases in batches.
+        if (!$this->granularPermissionsMigrationApplied()) {
+            $legacyByPermission = [];
+            $legacyKeys = [];
+            foreach ($keys as $permissionKey) {
+                if (!array_key_exists($permissionKey, PermissionCatalog::all())) {
+                    continue;
+                }
+                $aliases = $this->legacyPermissionKeys($permissionKey);
+                if ($aliases === []) {
+                    continue;
+                }
+                $legacyByPermission[$permissionKey] = $aliases;
+                array_push($legacyKeys, ...$aliases);
+            }
+            $legacyKeys = array_values(array_unique($legacyKeys));
+
+            if ($legacyKeys !== []) {
+                $legacyPlaceholders = implode(',', array_fill(0, count($legacyKeys), '?'));
+                $legacyRoleRows = $this->pdo->prepare(
+                    'SELECT DISTINCT p.permission_key
+                     FROM user_roles ur
+                     JOIN role_permissions rp ON rp.role_id = ur.role_id
+                     JOIN permissions p ON p.id = rp.permission_id
+                     WHERE ur.user_id = ?
+                       AND p.permission_key IN (' . $legacyPlaceholders . ')'
+                );
+                $legacyRoleRows->execute([$userId, ...$legacyKeys]);
+                $legacyRoleGrants = array_fill_keys(
+                    array_map('strval', $legacyRoleRows->fetchAll(\PDO::FETCH_COLUMN)),
+                    true
+                );
+
+                $legacyOverrideRows = $this->pdo->prepare(
+                    'SELECT p.permission_key, up.effect
+                     FROM user_permissions up
+                     JOIN permissions p ON p.id = up.permission_id
+                     WHERE up.user_id = ?
+                       AND p.permission_key IN (' . $legacyPlaceholders . ')'
+                );
+                $legacyOverrideRows->execute([$userId, ...$legacyKeys]);
+                $legacyOverrideEffects = [];
+                foreach ($legacyOverrideRows->fetchAll() as $row) {
+                    if (is_array($row)) {
+                        $legacyOverrideEffects[(string) ($row['permission_key'] ?? '')] =
+                            (string) ($row['effect'] ?? '');
+                    }
+                }
+
+                foreach ($legacyByPermission as $permissionKey => $aliases) {
+                    if ($result[$permissionKey] || array_key_exists($permissionKey, $overrideEffects)) {
+                        continue;
+                    }
+                    foreach ($aliases as $alias) {
+                        $legacyEffect = $legacyOverrideEffects[$alias] ?? null;
+                        if ($legacyEffect === 'deny') {
+                            $result[$permissionKey] = false;
+                            break;
+                        }
+                        if ($legacyEffect === 'allow' || isset($legacyRoleGrants[$alias])) {
+                            $result[$permissionKey] = true;
+                            break;
+                        }
+                    }
+                }
             }
         }
 
@@ -375,18 +480,11 @@ final class PermissionService
     public function allPermissions(): array
     {
         $catalog = PermissionCatalog::all();
-        $rows = $this->pdo->query(
-            'SELECT permission_key, description FROM permissions ORDER BY permission_key'
-        )->fetchAll();
-        $available = [];
-        foreach ($rows as $row) {
-            if (!is_array($row)) continue;
-            $key = (string) ($row['permission_key'] ?? '');
-            if (array_key_exists($key, $catalog)) {
-                $available[$key] = ['permission_key' => $key, 'description' => $catalog[$key]];
-            }
+        $permissions = [];
+        foreach ($catalog as $key => $description) {
+            $permissions[] = ['permission_key' => $key, 'description' => $description];
         }
-        return array_values($available);
+        return $permissions;
     }
 
     private function roleId(string $roleKey): int
