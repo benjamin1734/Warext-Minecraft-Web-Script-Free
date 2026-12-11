@@ -31,7 +31,7 @@ final class RoleController
             null,
             null,
             200,
-            $request->query('saved') === '1' ? 'Rol ayarları kaydedildi.' : null
+            $request->query('bulk') !== null ? 'Toplu rol izni işlemi tamamlandı.' : ($request->query('saved') === '1' ? 'Rol ayarları kaydedildi.' : null)
         );
     }
 
@@ -83,6 +83,31 @@ final class RoleController
         }
     }
 
+    public function bulkPermissions(Request $request, array $params = []): Response
+    {
+        $actorId = $this->auth->currentUserId();
+        if ($actorId === null) return Response::redirect('/login');
+        $roleIdsRaw = $request->body('role_ids', []);
+        $permissionKeys = $request->body('permission_keys', []);
+        $roleIds = is_array($roleIdsRaw)
+            ? array_values(array_filter(array_map(static fn(mixed $id): int => is_scalar($id) && ctype_digit((string) $id) ? (int) $id : 0, $roleIdsRaw), static fn(int $id): bool => $id > 0))
+            : [];
+        $permissionKeys = is_array($permissionKeys) ? $permissionKeys : [];
+        try {
+            $changed = $this->roles->bulkUpdatePermissions(
+                $actorId,
+                $roleIds,
+                $permissionKeys,
+                (string) $request->body('operation', ''),
+                $request->ip(),
+                $request->userAgent()
+            );
+            return Response::redirect('/admin/roles?saved=1&bulk=' . $changed . '#bulk-permissions');
+        } catch (\InvalidArgumentException $exception) {
+            return $this->page(null, $exception->getMessage(), null, 422);
+        }
+    }
+
     /** @param array<string,mixed>|null $values */
     private function page(
         ?int $editingId,
@@ -111,16 +136,6 @@ final class RoleController
             $selectedPermissions = array_values(array_filter($values['permissions'] ?? [], 'is_string'));
         }
         $availablePermissions = $this->permissions->allPermissions();
-        if (defined('WAREXT_FREE_EDITION')) {
-            $availablePermissions = array_values(array_filter(
-                $availablePermissions,
-                static fn(array $permission): bool => (string) ($permission['permission_key'] ?? '') !== 'applications.manage'
-            ));
-            $selectedPermissions = array_values(array_filter(
-                $selectedPermissions,
-                static fn(string $permission): bool => $permission !== 'applications.manage'
-            ));
-        }
 
         return Response::html($this->views->adminPage('admin.roles', [
             'pageTitle' => 'Roller ve İzinler',

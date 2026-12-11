@@ -8,6 +8,7 @@ use Warext\MinecraftWeb\Http\HttpException;
 use Warext\MinecraftWeb\Http\Request;
 use Warext\MinecraftWeb\Http\Response;
 use Warext\MinecraftWeb\Services\PermissionService;
+use Warext\MinecraftWeb\Services\PermissionPolicy;
 
 final class PermissionMiddleware implements MiddlewareInterface
 {
@@ -33,15 +34,14 @@ final class PermissionMiddleware implements MiddlewareInterface
             return Response::redirect('/login?return_to=' . rawurlencode($target));
         }
 
-        if (
-            !$this->permissions->can(
-                $userId,
-                $this->permission
-            )
-        ) {
+        $requiredPermissions = PermissionPolicy::required($this->permission, $request);
+        foreach ($requiredPermissions as $requiredPermission) {
+            if ($this->permissions->can($userId, $requiredPermission)) {
+                continue;
+            }
             throw new HttpException(
                 403,
-                'You do not have permission to perform this action.',
+                'Bu işlemi yapmak için gerekli izniniz yok: ' . $requiredPermission,
                 'permission_denied'
             );
         }

@@ -82,8 +82,9 @@ final class RoleManagementService
             array_map(static fn (mixed $key): string => is_string($key) ? trim($key) : '', $permissionKeys),
             static fn (string $key): bool => $key !== ''
         )));
+        $catalog = PermissionCatalog::all();
         foreach ($selected as $key) {
-            if (!array_key_exists($key, $available)) {
+            if (!array_key_exists($key, $catalog) || !array_key_exists($key, $available)) {
                 throw new \InvalidArgumentException('Bilinmeyen izin seçildi: ' . $key);
             }
         }
@@ -155,6 +156,80 @@ final class RoleManagementService
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
+            throw $exception;
+        }
+    }
+
+    /** @param list<int> $roleIds @param list<string> $permissionKeys */
+    public function bulkUpdatePermissions(
+        int $actorId,
+        array $roleIds,
+        array $permissionKeys,
+        string $operation,
+        string $ip,
+        string $userAgent
+    ): int {
+        if (!in_array($operation, ['grant', 'revoke'], true)) {
+            throw new \InvalidArgumentException('Toplu işlem türü geçersiz.');
+        }
+        $roleIds = array_values(array_unique(array_filter($roleIds, static fn(int $id): bool => $id > 0)));
+        $permissionKeys = array_values(array_unique(array_filter(
+            array_map(static fn(mixed $key): string => is_string($key) ? trim($key) : '', $permissionKeys),
+            static fn(string $key): bool => $key !== ''
+        )));
+        if ($roleIds === [] || $permissionKeys === []) {
+            throw new \InvalidArgumentException('En az bir rol ve bir izin seç.');
+        }
+
+        $permissionRows = $this->pdo->query('SELECT permission_key, id FROM permissions')->fetchAll(\PDO::FETCH_KEY_PAIR);
+        $available = is_array($permissionRows) ? $permissionRows : [];
+        $catalog = PermissionCatalog::all();
+        foreach ($permissionKeys as $key) {
+            if (!array_key_exists($key, $catalog) || !array_key_exists($key, $available)) {
+                throw new \InvalidArgumentException('Bilinmeyen izin seçildi: ' . $key);
+            }
+        }
+
+        $this->pdo->beginTransaction();
+        try {
+            $roleLookup = $this->pdo->prepare('SELECT id, role_key, name FROM roles WHERE id = ? FOR UPDATE');
+            $grant = $this->pdo->prepare('INSERT IGNORE INTO role_permissions (role_id, permission_id) VALUES (?, ?)');
+            $revoke = $this->pdo->prepare('DELETE FROM role_permissions WHERE role_id = ? AND permission_id = ?');
+            $changed = 0;
+            foreach ($roleIds as $roleId) {
+                $roleLookup->execute([$roleId]);
+                $role = $roleLookup->fetch();
+                if (!is_array($role)) {
+                    throw new \InvalidArgumentException('Seçilen rollerden biri bulunamadı.');
+                }
+                if (in_array((string) $role['role_key'], ['administrator', 'member'], true)) {
+                    throw new \InvalidArgumentException('Administrator ve üye sistem rolleri toplu işlemde değiştirilemez.');
+                }
+                $before = $this->permissionsForRole($roleId);
+                foreach ($permissionKeys as $key) {
+                    if ($operation === 'grant') {
+                        $grant->execute([$roleId, (int) $available[$key]]);
+                    } else {
+                        $revoke->execute([$roleId, (int) $available[$key]]);
+                    }
+                    $changed += $operation === 'grant' ? $grant->rowCount() : $revoke->rowCount();
+                }
+                $after = $this->permissionsForRole($roleId);
+                $this->audit->record(
+                    $actorId,
+                    'roles.permissions.bulk_' . $operation,
+                    'role',
+                    (string) $roleId,
+                    $ip,
+                    $userAgent,
+                    ['permissions' => $before],
+                    ['permissions' => $after, 'selected_permissions' => $permissionKeys]
+                );
+            }
+            $this->pdo->commit();
+            return $changed;
+        } catch (\Throwable $exception) {
+            if ($this->pdo->inTransaction()) $this->pdo->rollBack();
             throw $exception;
         }
     }

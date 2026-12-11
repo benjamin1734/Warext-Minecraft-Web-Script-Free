@@ -159,7 +159,7 @@ final class IntegrationService
 
     private function assertManage(int $userId): void
     {
-        if (!$this->permissions->can($userId, 'integrations.manage')) {
+        if (!$this->permissions->can($userId, 'integrations.webhooks.manage')) {
             throw new \RuntimeException('Integration management permission is required.');
         }
     }

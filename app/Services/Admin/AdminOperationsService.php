@@ -601,14 +601,7 @@ final class AdminOperationsService
     public function permissionQa(): array
     {
         $qa = $this->repository->permissionQa();
-        $required = [
-            'admin.access','users.view','users.edit','users.ban',
-            'minecraft.servers.manage','minecraft.commands.manage',
-            'store.catalog.manage','orders.manage','wallet.manage',
-            'payments.manage','delivery.manage','content.manage',
-            'integrations.manage',
-            'audit.view','system.manage','settings.manage','themes.manage','updates.manage','backups.manage',
-        ];
+        $required = array_keys(\Warext\MinecraftWeb\Services\PermissionCatalog::all());
 
         $available = array_column($this->pdo->query(
             'SELECT permission_key FROM permissions ORDER BY permission_key'

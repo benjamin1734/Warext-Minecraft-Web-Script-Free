@@ -240,7 +240,7 @@ final class DiscordRoleSyncService
 
     public function assertCanManage(int $userId): void
     {
-        if (!$this->permissions->can($userId, 'integrations.manage')) {
+        if (!$this->permissions->can($userId, 'integrations.discord.sync')) {
             throw new \RuntimeException('Discord rol eşitleme yönetim izni gerekli.');
         }
     }

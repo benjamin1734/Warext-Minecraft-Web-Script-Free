@@ -16,7 +16,7 @@ $groups = [
         ['label'=>'Kullanıcılar','href'=>'/admin/users','icon'=>'users','permission'=>'users.view'],
     ],
     'İçerik Yönetimi' => [
-        ['label'=>'İçerik','href'=>'/admin/content','icon'=>'file-text','permission'=>'content.manage'],
+        ['label'=>'İçerik','href'=>'/admin/content','icon'=>'file-text','permission'=>'content.view'],
     ],
     'Topluluk' => [
         ['label'=>'Forum ve öneriler · Pro','href'=>'/pro?feature=forum','icon'=>'message-square','permission'=>'admin.access'],
@@ -25,40 +25,40 @@ $groups = [
         ['label'=>'Oyunlar ve ödüller · Pro','href'=>'/pro?feature=rewards','icon'=>'gift','permission'=>'admin.access'],
     ],
     'Bağlantılar' => [
-        ['label'=>'Entegrasyonlar','href'=>'/admin/integrations','icon'=>'external-link','permission'=>'integrations.manage'],
+        ['label'=>'Entegrasyonlar','href'=>'/admin/integrations','icon'=>'external-link','permission'=>'integrations.view'],
     ],
     'Güvenlik & Denetim' => [
-        ['label'=>'Sistem Sağlığı','href'=>'/admin/system/health','icon'=>'shield','permission'=>'system.manage'],
-        ['label'=>'Roller ve İzinler','href'=>'/admin/roles','icon'=>'users','permission'=>'system.manage'],
-        ['label'=>'Turnstile / Bot Koruması','href'=>'/admin/security','icon'=>'shield','permission'=>'integrations.manage'],
+        ['label'=>'Sistem Sağlığı','href'=>'/admin/system/health','icon'=>'shield','permission'=>'system.health.view'],
+        ['label'=>'Roller ve İzinler','href'=>'/admin/roles','icon'=>'users','permission'=>'roles.view'],
+        ['label'=>'Turnstile / Bot Koruması','href'=>'/admin/security','icon'=>'shield','permission'=>'security.turnstile.manage'],
         ['label'=>'Audit Kayıtları','href'=>'/admin/audit','icon'=>'file-text','permission'=>'audit.view'],
-        ['label'=>'Uygulama Logları','href'=>'/admin/logs','icon'=>'file-text','permission'=>'system.manage'],
+        ['label'=>'Uygulama Logları','href'=>'/admin/logs','icon'=>'file-text','permission'=>'system.logs.view'],
     ],
     'Mağaza & Operasyon' => [
-        ['label'=>'Siparişler','href'=>'/admin/orders','icon'=>'file-text','permission'=>'orders.manage'],
-        ['label'=>'Ödemeler','href'=>'/admin/payments','icon'=>'wallet','permission'=>'payments.manage'],
-        ['label'=>'Cüzdan','href'=>'/admin/wallet','icon'=>'wallet','permission'=>'wallet.manage'],
+        ['label'=>'Siparişler','href'=>'/admin/orders','icon'=>'file-text','permission'=>'orders.view'],
+        ['label'=>'Ödemeler','href'=>'/admin/payments','icon'=>'wallet','permission'=>'payments.view'],
+        ['label'=>'Cüzdan','href'=>'/admin/wallet','icon'=>'wallet','permission'=>'wallet.view'],
         ['label'=>'Kuponlar · Pro','href'=>'/pro?feature=coupons','icon'=>'ticket','permission'=>'admin.access'],
         ['label'=>'Hediye kartları · Pro','href'=>'/pro?feature=gift-cards','icon'=>'gift','permission'=>'admin.access'],
         ['label'=>'Bakiye transferi · Pro','href'=>'/pro?feature=wallet-transfers','icon'=>'repeat','permission'=>'admin.access'],
-        ['label'=>'Kategoriler','href'=>'/admin/store/categories','icon'=>'folder','permission'=>'store.catalog.manage'],
-        ['label'=>'Ürünler','href'=>'/admin/store/products','icon'=>'package','permission'=>'store.catalog.manage'],
-        ['label'=>'Kampanyalar','href'=>'/admin/store/campaigns','icon'=>'sparkles','permission'=>'store.catalog.manage'],
-        ['label'=>'Teslimatlar','href'=>'/admin/delivery','icon'=>'send','permission'=>'delivery.manage'],
+        ['label'=>'Kategoriler','href'=>'/admin/store/categories','icon'=>'folder','permission'=>'store.categories.view'],
+        ['label'=>'Ürünler','href'=>'/admin/store/products','icon'=>'package','permission'=>'store.products.view'],
+        ['label'=>'Kampanyalar','href'=>'/admin/store/campaigns','icon'=>'sparkles','permission'=>'store.campaigns.view'],
+        ['label'=>'Teslimatlar','href'=>'/admin/delivery','icon'=>'send','permission'=>'delivery.jobs.view'],
     ],
     'Minecraft' => [
-        ['label'=>'Sunucular','href'=>'/admin/minecraft/servers','icon'=>'server','permission'=>'minecraft.servers.manage'],
-        ['label'=>'Oyun Grupları','href'=>'/admin/minecraft/groups','icon'=>'layers','permission'=>'minecraft.servers.manage'],
+        ['label'=>'Sunucular','href'=>'/admin/minecraft/servers','icon'=>'server','permission'=>'minecraft.servers.view'],
+        ['label'=>'Oyun Grupları','href'=>'/admin/minecraft/groups','icon'=>'layers','permission'=>'minecraft.groups.manage'],
         ['label'=>'Oyuncu etkinliği · Pro','href'=>'/pro?feature=player-activity','icon'=>'activity','permission'=>'admin.access'],
         ['label'=>'Komut Şablonları · Pro','href'=>'/pro?feature=command-templates','icon'=>'file-text','permission'=>'admin.access'],
-        ['label'=>'Teslimat Kuyruğu','href'=>'/admin/minecraft/queue','icon'=>'inbox','permission'=>'delivery.manage'],
+        ['label'=>'Teslimat Kuyruğu','href'=>'/admin/minecraft/queue','icon'=>'inbox','permission'=>'minecraft.commands.view'],
     ],
     'Yapılandırma' => [
-        ['label'=>'Ayarlar','href'=>'/admin/settings','icon'=>'edit-3','permission'=>'settings.manage'],
-        ['label'=>'Theme Studio','href'=>'/admin/themes','icon'=>'sparkles','permission'=>'themes.manage'],
-        ['label'=>'Ana Sayfa Builder','href'=>'/admin/homepage','icon'=>'folder','permission'=>'settings.manage'],
-        ['label'=>'Permission QA','href'=>'/admin/permissions/qa','icon'=>'shield','permission'=>'system.manage'],
-        ['label'=>'Yedekleme ve Güncelleme','href'=>'/admin/updates','icon'=>'download','permission'=>['updates.manage','backups.manage']],
+        ['label'=>'Ayarlar','href'=>'/admin/settings','icon'=>'edit-3','permission'=>'settings.view'],
+        ['label'=>'Theme Studio','href'=>'/admin/themes','icon'=>'sparkles','permission'=>'themes.view'],
+        ['label'=>'Ana Sayfa Builder','href'=>'/admin/homepage','icon'=>'folder','permission'=>'homepage.manage'],
+        ['label'=>'Permission QA','href'=>'/admin/permissions/qa','icon'=>'shield','permission'=>'permissions.catalog.view'],
+        ['label'=>'Yedekleme ve Güncelleme','href'=>'/admin/updates','icon'=>'download','permission'=>['updates.view','backups.view']],
     ],
 ];
 
@@ -185,7 +185,7 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
         ?>
           <a class="btn" href="<?= htmlspecialchars($url, ENT_QUOTES, 'UTF-8') ?>"><?= $this->render('components.ui.icon',['name'=>(string)($action['icon']??'arrow-right')]) ?> <?= htmlspecialchars((string)($action['label']??'Aç'), ENT_QUOTES, 'UTF-8') ?></a>
         <?php endforeach; ?>
-        <?php if (($permissions['system.manage'] ?? false) === true): ?><a class="btn" href="/admin/system/health"><?= $this->render('components.ui.icon',['name'=>'shield']) ?> Sistem</a><?php endif; ?>
+        <?php if (($permissions['system.health.view'] ?? false) === true): ?><a class="btn" href="/admin/system/health"><?= $this->render('components.ui.icon',['name'=>'shield']) ?> Sistem</a><?php endif; ?>
         <a class="btn" href="/"><?= $this->render('components.ui.icon',['name'=>'external-link']) ?> Site</a>
       </div>
     </header>

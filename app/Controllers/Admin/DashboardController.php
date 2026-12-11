@@ -37,13 +37,13 @@ final class DashboardController
             if ($this->permissions->can($userId, 'users.view')) {
                 $allowedTypes[] = 'users';
             }
-            if ($this->permissions->can($userId, 'orders.manage')) {
+            if ($this->permissions->can($userId, 'orders.view')) {
                 $allowedTypes[] = 'orders';
             }
-            if ($this->permissions->can($userId, 'store.catalog.manage')) {
+            if ($this->permissions->can($userId, 'store.products.view')) {
                 $allowedTypes[] = 'products';
             }
-            if ($this->permissions->can($userId, 'content.manage')) {
+            if ($this->permissions->can($userId, 'content.view')) {
                 $allowedTypes[] = 'content';
             }
         }
@@ -62,7 +62,7 @@ final class DashboardController
                 'searchTypes' => $allowedTypes,
                 'adminActions' => [
                     ['label' => 'Kullanıcılar', 'url' => '/admin/users', 'permission' => 'users.view', 'icon' => 'users'],
-                    ['label' => 'Siparişler', 'url' => '/admin/orders', 'permission' => 'orders.manage', 'icon' => 'file-text'],
+                    ['label' => 'Siparişler', 'url' => '/admin/orders', 'permission' => 'orders.view', 'icon' => 'file-text'],
                 ],
                 ...$this->operations->dashboard($q, $type, $status, $allowedTypes, $trendDays),
             ])

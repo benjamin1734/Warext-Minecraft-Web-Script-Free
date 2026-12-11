@@ -18,13 +18,6 @@ final class ShellContext
     /** @var list<string> */
     private const ADMIN_PERMISSION_KEYS = [
         'admin.access',
-        'users.view','users.edit','users.ban',
-        'minecraft.servers.manage','minecraft.commands.manage',
-        'store.catalog.manage','orders.manage','wallet.manage',
-        'payments.manage','delivery.manage','content.manage',
-        'integrations.manage',
-        'audit.view','system.manage','settings.manage','themes.manage',
-        'updates.manage','backups.manage',
     ];
     public function __construct(
         private readonly SettingsRepository $settings,
@@ -108,10 +101,12 @@ final class ShellContext
 
         $adminPermissions = [];
         if ($userId !== null && str_starts_with($currentPath, '/admin')) {
-            $adminPermissions = $this->permissions->mapForUser(
-                $userId,
-                self::ADMIN_PERMISSION_KEYS
-            );
+            $permissionRows = $this->permissions->allPermissions();
+            $permissionKeys = array_values(array_filter(array_map(
+                static fn(array $permission): string => (string) ($permission['permission_key'] ?? ''),
+                $permissionRows
+            )));
+            $adminPermissions = $this->permissions->mapForUser($userId, $permissionKeys);
         }
 
         $serverLatency = $server !== null && is_numeric($server['last_latency_ms'] ?? null)

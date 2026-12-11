@@ -246,16 +246,19 @@ final class PermissionService
      */
     public function allPermissions(): array
     {
-        return array_values(
-            array_filter(
-                $this->pdo->query(
-                    'SELECT permission_key, description
-                     FROM permissions
-                     ORDER BY permission_key'
-                )->fetchAll(),
-                'is_array'
-            )
-        );
+        $catalog = PermissionCatalog::all();
+        $rows = $this->pdo->query(
+            'SELECT permission_key, description FROM permissions ORDER BY permission_key'
+        )->fetchAll();
+        $available = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) continue;
+            $key = (string) ($row['permission_key'] ?? '');
+            if (array_key_exists($key, $catalog)) {
+                $available[$key] = ['permission_key' => $key, 'description' => $catalog[$key]];
+            }
+        }
+        return array_values($available);
     }
 
     private function roleId(string $roleKey): int
@@ -278,6 +281,9 @@ final class PermissionService
     private function permissionId(
         string $permissionKey
     ): int {
+        if (!array_key_exists($permissionKey, PermissionCatalog::all())) {
+            throw new \InvalidArgumentException('Bu sürümde bulunmayan bir izin seçildi.');
+        }
         $statement = $this->pdo->prepare(
             'SELECT id
              FROM permissions

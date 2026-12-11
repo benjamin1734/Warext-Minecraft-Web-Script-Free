@@ -137,6 +137,29 @@ final class UserController
     /** @param array<string,string> $params */
     public function account(Request $request, array $params = []): Response
     {
+        $actorId = $this->auth->currentUserId();
+        $targetId = $this->userId($params);
+        $before = $this->users->findById($targetId);
+        if ($before === null) throw new HttpException(404, 'Kullanıcı bulunamadı.', 'user_not_found');
+        $checks = [
+            ['username', 'username', 'users.username.edit'],
+            ['email', 'email', 'users.email.edit'],
+            ['status', 'status', 'users.status.change'],
+            ['email_verified', 'email_verified', 'users.email.verify'],
+            ['profile_public', 'profile_public', 'users.profile.edit'],
+        ];
+        foreach ($checks as [$field, $column, $permission]) {
+            $submitted = in_array($field, ['email_verified', 'profile_public'], true)
+                ? ($this->bodyString($request, $field) === '1' ? 1 : 0)
+                : trim($this->bodyString($request, $field));
+            $current = in_array($field, ['email_verified', 'profile_public'], true)
+                ? ((bool) ($before[$column] ?? false) ? 1 : 0)
+                : trim((string) ($before[$column] ?? ''));
+            if ($submitted !== $current && ($actorId === null || !$this->permissions->can($actorId, $permission))) {
+                throw new HttpException(403, 'Bu hesap alanını değiştirmek için gerekli izniniz yok: ' . $permission, 'permission_denied');
+            }
+        }
+
         $formValues = [
             'username' => $this->bodyString($request, 'username'),
             'email' => $this->bodyString($request, 'email'),

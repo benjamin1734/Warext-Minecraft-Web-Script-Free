@@ -6,7 +6,7 @@ $roleKey=(string)($values['role_key']??$editing['role_key']??'');
 $roleName=(string)($values['name']??$editing['name']??'');
 $roleId=(string)($values['role_id']??$editing['id']??'');
 $locked=$editing!==null&&(string)($editing['role_key']??'')==='administrator';
-$groupNames=['admin'=>'Yönetim','audit'=>'Denetim','content'=>'İçerik','delivery'=>'Teslimatlar','integrations'=>'Entegrasyonlar','minecraft'=>'Minecraft','orders'=>'Siparişler','payments'=>'Ödemeler','settings'=>'Ayarlar','store'=>'Mağaza','system'=>'Sistem','users'=>'Kullanıcılar','wallet'=>'Cüzdan','themes'=>'Temalar','backups'=>'Yedekleme','updates'=>'Güncellemeler'];
+$groupNames=['admin'=>'Yönetim','applications'=>'Başvurular','audit'=>'Denetim','backups'=>'Yedekleme','content'=>'İçerik','delivery'=>'Teslimatlar','forum'=>'Forum','gamification'=>'Ödül sistemi','gift_cards'=>'Hediye kartları','homepage'=>'Ana sayfa','integrations'=>'Entegrasyonlar','minecraft'=>'Minecraft','orders'=>'Siparişler','payments'=>'Ödemeler','permissions'=>'İzin kataloğu','security'=>'Güvenlik','settings'=>'Ayarlar','store'=>'Mağaza','support'=>'Destek','system'=>'Sistem','themes'=>'Temalar','updates'=>'Güncellemeler','users'=>'Kullanıcılar','vote'=>'Oy sistemi','wallet'=>'Cüzdan'];
 $grouped=[];
 foreach($permissions as $permission){$key=(string)($permission['permission_key']??'');$prefix=strstr($key,'.',true)?:'other';$grouped[$prefix][]=$permission;}
 ksort($grouped);
@@ -18,6 +18,16 @@ ksort($grouped);
   </header>
   <?php if(!empty($message)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'success','title'=>'Kaydedildi','message'=>(string)$message]) ?><?php endif; ?>
   <?php if(!empty($error)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'danger','title'=>'İşlem tamamlanamadı','message'=>(string)$error]) ?><?php endif; ?>
+  <section id="bulk-permissions" class="admin-v3-panel" style="margin-bottom:1rem">
+    <header class="admin-v3-panel__head"><div><div class="eyebrow">TOPLU İZİN İŞLEMİ</div><h2>Birden fazla role izin ata veya kaldır</h2><p>Seçilen roller ve izinler tek işlemde güncellenir. Sistem rolleri korunur; hassas izinler için ayrı yetki gerekir.</p></div></header>
+    <form method="post" action="/admin/roles/bulk-permissions" class="admin-roles-editor__form" data-admin-form>
+      <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>">
+      <label>İşlem<select name="operation" required><option value="grant">Seçili izinleri ata</option><option value="revoke">Seçili izinleri kaldır</option></select></label>
+      <fieldset><legend>Roller</legend><div class="admin-roles-permissions"><?php foreach($roles as $role): if(in_array((string)$role['role_key'],['administrator','member'],true)) continue; ?><label><input type="checkbox" name="role_ids[]" value="<?= (int)$role['id'] ?>"><span><strong><?= htmlspecialchars((string)$role['name'],ENT_QUOTES,'UTF-8') ?></strong><small><?= htmlspecialchars((string)$role['role_key'],ENT_QUOTES,'UTF-8') ?></small></span></label><?php endforeach; ?></div></fieldset>
+      <fieldset><legend>İzinler</legend><div class="admin-roles-permission-tools"><input type="search" placeholder="İzin ara…" data-role-permission-search><button class="btn btn-sm" type="button" data-role-permission-action="select">Görünenleri seç</button><button class="btn btn-sm" type="button" data-role-permission-action="clear">Seçimleri temizle</button></div><div class="admin-roles-permissions"><?php foreach($grouped as $prefix=>$items): ?><fieldset><legend><?= htmlspecialchars($groupNames[$prefix]??ucfirst(str_replace('_',' ',$prefix)),ENT_QUOTES,'UTF-8') ?></legend><?php foreach($items as $permission): $key=(string)$permission['permission_key']; ?><label data-role-permission-row><input type="checkbox" name="permission_keys[]" value="<?= htmlspecialchars($key,ENT_QUOTES,'UTF-8') ?>" data-role-permission><span><strong><?= htmlspecialchars($key,ENT_QUOTES,'UTF-8') ?></strong><small><?= htmlspecialchars((string)($permission['description']??''),ENT_QUOTES,'UTF-8') ?></small></span></label><?php endforeach; ?></fieldset><?php endforeach; ?></div></fieldset>
+      <button class="btn btn-primary" type="submit">Toplu işlemi uygula</button>
+    </form>
+  </section>
   <div class="admin-roles-page__layout">
     <section id="role-list" class="admin-v3-panel">
       <header class="admin-v3-panel__head"><div><div class="eyebrow">ROL LİSTESİ</div><h2><?= count($roles) ?> rol</h2><p>Administrator rolü sistem erişimini korumak için kilitlidir.</p></div></header>
@@ -53,7 +63,7 @@ ksort($grouped);
               <?php foreach($items as $permission): $key=(string)$permission['permission_key']; ?><label data-role-permission-row><input type="checkbox" name="permissions[]" value="<?= htmlspecialchars($key,ENT_QUOTES,'UTF-8') ?>" data-role-permission<?= isset($selected[$key])?' checked':'' ?>><span><strong><?= htmlspecialchars($key,ENT_QUOTES,'UTF-8') ?></strong><?php if(!empty($permission['description'])): ?><small><?= htmlspecialchars((string)$permission['description'],ENT_QUOTES,'UTF-8') ?></small><?php endif; ?></span></label><?php endforeach; ?>
             </fieldset><?php endforeach; ?>
           </div>
-          <div class="admin-roles-editor__warning"><strong>Yüksek yetkiler</strong><span><code>admin.access</code>, <code>system.manage</code> ve ödeme/mağaza izinleri geniş yönetim yetkisi verir. Yalnız gerekli izinleri seç.</span></div>
+          <div class="admin-roles-editor__warning"><strong>Hassas izinler</strong><span><code>admin.access</code>, rol/izin yönetimi, sistem ayarları ve kullanıcı izin istisnaları geniş yetki verir. Yalnız gerekli izinleri seç.</span></div>
         <?php endif; ?>
         <div class="admin-roles-editor__footer"><button class="btn btn-primary" type="submit"<?= $locked?' disabled':'' ?>><?= $editing?'Rolü ve izinleri kaydet':'Rolü oluştur' ?></button></div>
       </form>
