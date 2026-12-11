@@ -102,7 +102,7 @@ $accountProfilePublic=array_key_exists('profile_public',$formValues)?!empty($for
     </section>
 
     <section id="admin-user-permissions" class="admin-crud-card">
-      <div class="admin-crud-card__head"><div><div class="eyebrow">OVERRIDE</div><h2>Hesap İzni</h2></div><span><?= count($permissionOptions) ?> izin</span></div>
+      <div class="admin-crud-card__head"><div><div class="eyebrow">OVERRIDE</div><h2>Hesap İzni</h2></div><span><?= count($permissionOverrides) ?> özel izin</span></div>
       <p class="admin-crud-card__hint">Hesap bazlı allow/deny sonucu rol izinlerinden önce değerlendirilir. “Rolü miras al” override kaydını kaldırır.</p>
       <?php if($permissionOverrides!==[]): ?><div class="admin-user-overrides"><h3>Mevcut özel izinler</h3><?php foreach($permissionOverrides as $override): ?><div><code><?= htmlspecialchars((string)$override['permission_key'],ENT_QUOTES,'UTF-8') ?></code><span class="admin-user-overrides__effect" data-effect="<?= htmlspecialchars((string)$override['effect'],ENT_QUOTES,'UTF-8') ?>"><?= (string)$override['effect']==='allow'?'İzin ver':'Reddedildi' ?></span></div><?php endforeach; ?></div><?php else: ?><p class="admin-crud-card__hint">Özel hesap izni yok; hesap rol izinlerini kullanıyor.</p><?php endif; ?>
       <form method="post" action="/admin/users/<?= (int)$user['id'] ?>/permission" data-admin-form>
