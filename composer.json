@@ -20,6 +20,19 @@
     "ext-sodium": "*",
     "ext-zip": "*"
   },
+  "scripts": {
+    "assets:build": "php tools/build-assets.php",
+    "assets:check": "php tools/build-assets.php --check",
+    "test": "php tests/run.php",
+    "test:security": "php bin/verify-security.php",
+    "test:free": "php tests/free-edition.php",
+    "test:all": [
+      "@assets:check",
+      "@test",
+      "@test:security",
+      "@test:free"
+    ]
+  },
   "autoload": {
     "psr-4": {
       "Warext\\MinecraftWeb\\": "app/"

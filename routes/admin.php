@@ -142,7 +142,6 @@ $storeManage = new PermissionMiddleware(
             $router->post('/themes/{key}/activate', [$system, 'activateTheme'], 'admin.themes.activate', [$themesManage, $csrf]);
             $router->post('/themes/preview', [$system, 'previewTheme'], 'admin.themes.preview', [$themesManage, $csrf]);
             $router->post('/themes/preview/clear', [$system, 'clearThemePreview'], 'admin.themes.preview.clear', [$themesManage, $csrf]);
-            $router->post('/themes/package/install', [$system, 'installThemePackage'], 'admin.themes.package.install', [$themesManage, $csrf]);
             $router->post('/themes/{key}/package/update', [$system, 'updateThemePackage'], 'admin.themes.package.update', [$themesManage, $csrf]);
             $router->post('/themes/{key}/package/delete', [$system, 'deleteThemePackage'], 'admin.themes.package.delete', [$themesManage, $csrf]);
             $router->post('/themes/history/{id}/rollback', [$system, 'rollbackThemePackage'], 'admin.themes.package.rollback', [$themesManage, $csrf]);

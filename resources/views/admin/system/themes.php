@@ -55,22 +55,7 @@ $draftFieldCount = is_array($studio['draft'] ?? null) ? count($studio['draft']) 
   <?php if (!empty($message)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'success','title'=>'Tema Stüdyosu güncellendi','message'=>(string)$message]) ?><?php endif; ?>
   <?php if (!empty($error)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'danger','title'=>'Tema Stüdyosu işlemi başarısız','message'=>(string)$error]) ?><?php endif; ?>
 
-  <section class="theme-package-install">
-    <details>
-      <summary>
-        <span><strong>Yeni tema paketi kur</strong><small>ZIP doğrulama, geçici alana çıkarma ve uyumluluk denetimi</small></span>
-        <span class="badge-label">Tema yetkisi</span>
-      </summary>
-      <div class="theme-package-install__body">
-        <p class="notice">PHP görünümü içeren üçüncü taraf temalar çalıştırılabilir kod barındırır. Yalnızca kaynağına güvendiğin paketleri kur.</p>
-        <form method="post" action="/admin/themes/package/install" enctype="multipart/form-data">
-          <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
-          <label>Tema ZIP<input type="file" name="theme_zip" accept=".zip,application/zip" required></label>
-          <button class="btn btn-primary" type="submit">Paketi Doğrula ve Kur</button>
-        </form>
-      </div>
-    </details>
-  </section>
+  <p class="notice">Ücretsiz sürüm Warext Default ve Moderna temalarını içerir. Yeni tema paketi ekleme bu sürümde kapalıdır.</p>
 
   <section aria-labelledby="installed-themes-title">
     <div class="theme-studio-section-head">

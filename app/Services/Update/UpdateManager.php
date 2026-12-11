@@ -465,6 +465,9 @@ final class UpdateManager
             'resources/',
             'routes/',
             'themes/',
+            'tests/',
+            'tools/',
+            '.github/',
             'vendor/',
         ];
         $allowed = in_array($path, $exact, true);

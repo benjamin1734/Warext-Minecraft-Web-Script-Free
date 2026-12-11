@@ -1,0 +1,28 @@
+name: Quality checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: curl, dom, fileinfo, intl, mbstring, openssl, pdo_mysql, sodium, zip
+      - name: Verify generated CSS
+        run: php tools/build-assets.php --check
+      - name: Lint PHP sources
+        run: |
+          php -l public/index.php
+          php -l runtime-compatibility.php
+          find app bin database install resources routes tests tools -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Run unit checks
+        run: php tests/run.php
+      - name: Run security checks
+        run: php bin/verify-security.php
+      - name: Verify free edition contents
+        run: php tests/free-edition.php

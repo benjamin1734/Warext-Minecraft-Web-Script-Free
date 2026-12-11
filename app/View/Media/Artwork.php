@@ -14,6 +14,39 @@ final class Artwork
     private const ROOT = '/assets/illustrations/';
 
     /**
+     * Replace known oversized starter PNGs with their verified bundled
+     * WebP/JPEG equivalents while preserving cache query strings.
+     */
+    public static function optimizedUrl(string $url): string
+    {
+        $path = parse_url($url, PHP_URL_PATH);
+        if (!is_string($path) || !str_starts_with($path, self::ROOT)) {
+            return $url;
+        }
+
+        $replacements = [
+            'rank-mvp-v3.png' => 'rank-mvp-v3.jpg',
+            'rank-mvp-v4.png' => 'rank-mvp-v4.webp',
+            'rank-vip-v3.png' => 'rank-vip-v3.webp',
+            'crate-legendary-v3.png' => 'crate-legendary-v3.webp',
+            'key-legendary-v3.png' => 'key-legendary-v3.webp',
+            'coin-stack-v3.png' => 'coin-stack-v3.webp',
+        ];
+        $replacement = $replacements[basename($path)] ?? null;
+        if ($replacement === null) {
+            return $url;
+        }
+
+        $candidate = substr($path, 0, -strlen(basename($path))) . $replacement;
+        $publicRoot = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'public';
+        if (!is_file($publicRoot . str_replace('/', DIRECTORY_SEPARATOR, $candidate))) {
+            return $url;
+        }
+
+        return $candidate . substr($url, strlen($path));
+    }
+
+    /**
      * Build a WebP source only for bundled artwork with a verified local
      * fallback file. User uploaded URLs always remain untouched.
      */
@@ -56,6 +89,7 @@ final class Artwork
         }
 
         $escape = static fn (string|int $value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+        $url = self::optimizedUrl($url);
         $imageAttributes = ' src="' . $escape($url) . '" alt="' . $escape($alt) . '"';
         foreach ($attributes as $name => $value) {
             if (preg_match('/^(?:loading|fetchpriority|decoding|width|height|class|data-[a-z0-9-]+)$/', (string) $name) !== 1) {
@@ -75,7 +109,7 @@ final class Artwork
     public static function hero(string $themeKey, string $configuredUrl): string
     {
         if (trim($configuredUrl) !== '') {
-            return $configuredUrl;
+            return self::optimizedUrl($configuredUrl);
         }
         return $themeKey === 'default' ? self::ROOT . 'hero-modern.jpg' : '';
     }
@@ -87,7 +121,7 @@ final class Artwork
         $bundledSvg = str_starts_with($url, self::ROOT)
             && preg_match('/\.svg(?:\?.*)?$/i', $url) === 1;
         if ($url !== '' && !$bundledSvg) {
-            return $url;
+            return self::optimizedUrl($url);
         }
         $name = self::normalize((string) ($category['slug'] ?? '') . ' ' . (string) ($category['name'] ?? ''));
         $category = match (true) {
@@ -116,7 +150,7 @@ final class Artwork
         $usesBundledIllustration = str_starts_with($url, self::ROOT)
             && preg_match('/\.svg(?:\?.*)?$/i', $url) === 1;
         if ($url !== '' && !$usesBundledIllustration) {
-            return $url;
+            return self::optimizedUrl($url);
         }
         $name = self::normalize((string) ($product['name'] ?? ''));
         $productArtwork = match (true) {
@@ -168,7 +202,7 @@ final class Artwork
         $bundledLocalSvg = str_starts_with($url, self::ROOT)
             && preg_match('/\.svg(?:\?.*)?$/i', $url) === 1;
         if ($url !== '' && $bundledIllustration === null && !$bundledLocalSvg) {
-            return $url;
+            return self::optimizedUrl($url);
         }
 
         // The starter Nether guide used the generic travel SVG, which mapped to
