@@ -341,6 +341,19 @@ final class ApiV1Controller
         ]);
     }
 
+    /** @param array<string,string> $params */
+    public function openApi(Request $request, array $params = []): Response
+    {
+        $path = dirname(__DIR__, 3) . '/docs/api/openapi.json';
+        $contents = is_file($path) ? file_get_contents($path) : false;
+        $document = is_string($contents) ? json_decode($contents, true) : null;
+        if (!is_array($document) || json_last_error() !== JSON_ERROR_NONE) {
+            return $this->error(503, 'api_schema_unavailable', 'The API schema is unavailable.');
+        }
+
+        return Response::json($document);
+    }
+
     /**
      * @param callable(int,array{id:int,user_id:int,scopes:list<string>}):Response $handler
      */

@@ -1,0 +1,54 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Warext Minecraft Web Script Free API",
+    "version": "v1",
+    "description": "Account-scoped read API. Create and revoke tokens from the signed-in account's API token settings. Each token is limited to its selected scopes and rate limit."
+  },
+  "servers": [{ "url": "/" }],
+  "security": [{ "bearerAuth": [] }],
+  "tags": [
+    { "name": "Discovery" },
+    { "name": "Account" },
+    { "name": "Store" },
+    { "name": "Orders" },
+    { "name": "Wallet" },
+    { "name": "News" },
+    { "name": "Servers" },
+    { "name": "Discord" }
+  ],
+  "paths": {
+    "/api/v1/schema": { "get": { "tags": ["Discovery"], "summary": "Read API scopes and endpoint index", "security": [], "responses": { "200": { "description": "API schema envelope" } } } },
+    "/api/v1/openapi.json": { "get": { "tags": ["Discovery"], "summary": "Download this OpenAPI document", "security": [], "responses": { "200": { "description": "OpenAPI 3.1 document" }, "503": { "description": "Schema file unavailable" } } } },
+    "/api/v1/account": { "get": { "tags": ["Account"], "summary": "Read the token owner's account", "x-warext-scope": "account:read", "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/store/categories": { "get": { "tags": ["Store"], "summary": "List active store categories", "x-warext-scope": "store:read", "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/store/products": { "get": { "tags": ["Store"], "summary": "List active products", "x-warext-scope": "store:read", "parameters": [{ "$ref": "#/components/parameters/Page" }, { "$ref": "#/components/parameters/PerPage" }, { "name": "category", "in": "query", "schema": { "type": "string" } }], "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/store/products/{slug}": { "get": { "tags": ["Store"], "summary": "Read one active product", "x-warext-scope": "store:read", "parameters": [{ "$ref": "#/components/parameters/Slug" }], "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "404": { "$ref": "#/components/responses/NotFound" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/orders": { "get": { "tags": ["Orders"], "summary": "List the token owner's recent orders", "x-warext-scope": "orders:read", "parameters": [{ "$ref": "#/components/parameters/Page" }, { "$ref": "#/components/parameters/PerPage" }], "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/orders/{id}": { "get": { "tags": ["Orders"], "summary": "Read one order owned by the token owner", "x-warext-scope": "orders:read", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "minimum": 1 } }], "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "404": { "$ref": "#/components/responses/NotFound" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/wallet": { "get": { "tags": ["Wallet"], "summary": "Read the token owner's wallet balance", "x-warext-scope": "wallet:read", "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "404": { "$ref": "#/components/responses/NotFound" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/wallet/transactions": { "get": { "tags": ["Wallet"], "summary": "List the token owner's wallet transactions", "x-warext-scope": "wallet:read", "parameters": [{ "$ref": "#/components/parameters/Page" }, { "$ref": "#/components/parameters/PerPage" }], "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/news": { "get": { "tags": ["News"], "summary": "List published news", "x-warext-scope": "news:read", "parameters": [{ "$ref": "#/components/parameters/Page" }, { "$ref": "#/components/parameters/PerPage" }, { "name": "category", "in": "query", "schema": { "type": "string" } }], "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/news/{slug}": { "get": { "tags": ["News"], "summary": "Read one published news item", "x-warext-scope": "news:read", "parameters": [{ "$ref": "#/components/parameters/Slug" }], "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "404": { "$ref": "#/components/responses/NotFound" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/servers": { "get": { "tags": ["Servers"], "summary": "List public enabled Minecraft servers", "x-warext-scope": "server:read", "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "429": { "$ref": "#/components/responses/RateLimited" } } } },
+    "/api/v1/discord/linked-users": { "get": { "tags": ["Discord"], "summary": "Read linked Discord accounts for role synchronization", "x-warext-scope": "discord:sync", "parameters": [{ "name": "after_id", "in": "query", "schema": { "type": "integer", "minimum": 0, "default": 0 } }, { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 500, "default": 100 } }], "responses": { "200": { "$ref": "#/components/responses/Success" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "403": { "$ref": "#/components/responses/Forbidden" }, "422": { "description": "Invalid pagination values" }, "429": { "$ref": "#/components/responses/RateLimited" } } } }
+  },
+  "components": {
+    "securitySchemes": { "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "Warext API token (wxt_...)" } },
+    "parameters": {
+      "Page": { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+      "PerPage": { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20 } },
+      "Slug": { "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } }
+    },
+    "schemas": {
+      "Envelope": { "type": "object", "required": ["success", "data", "error", "meta"], "properties": { "success": { "type": "boolean" }, "data": {}, "error": { "oneOf": [{ "type": "object", "properties": { "code": { "type": "string" }, "message": { "type": "string" } } }, { "type": "null" }] }, "meta": { "type": "object" } } }
+    },
+    "responses": {
+      "Success": { "description": "Request completed. Data shape depends on the endpoint.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+      "Unauthorized": { "description": "Missing, invalid, or expired bearer token" },
+      "Forbidden": { "description": "Token lacks the required scope or integration permission" },
+      "NotFound": { "description": "Resource not found or not owned by this account" },
+      "RateLimited": { "description": "Token rate limit exceeded; Retry-After indicates when to retry" }
+    }
+  }
+}

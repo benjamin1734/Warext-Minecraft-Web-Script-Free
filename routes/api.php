@@ -13,6 +13,7 @@ return static function (
     CsrfMiddleware $csrf
 ): void {
     $router->get('/api/v1/schema', [$api, 'schema'], 'api.v1.schema');
+    $router->get('/api/v1/openapi.json', [$api, 'openApi'], 'api.v1.openapi');
     $router->get('/api/v1/discord/linked-users', [$discordSync, 'linkedUsers'], 'api.v1.discord.linked_users');
 
     $router->get('/api/v1/tokens', [$api, 'tokenIndex'], 'api.v1.tokens');
