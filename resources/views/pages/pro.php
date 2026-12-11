@@ -7,13 +7,15 @@ $premiumFeatures = is_array($premiumFeatures ?? null) ? $premiumFeatures : [];
     <header class="public-document-v3__head">
       <span class="eyebrow">WAREXT PRO</span>
       <div>
-        <h1><?= $selectedFeature !== null ? htmlspecialchars($selectedFeature, ENT_QUOTES, 'UTF-8') : 'Daha fazla topluluk aracı' ?></h1>
-        <p>Bu modül ücretsiz sürümde sunulmaz. Warext Pro sürümünde kullanılabilir.</p>
+        <h1><?= $selectedFeature !== null ? htmlspecialchars($selectedFeature, ENT_QUOTES, 'UTF-8') : 'Warext Pro özellikleri' ?></h1>
+        <p>Warext Pro, topluluk yönetimi, mağaza ve Minecraft sunucusu için aşağıdaki ek sistemleri sunar.</p>
       </div>
     </header>
     <div class="public-document-v3__content">
       <ul>
-        <?php foreach ($premiumFeatures as $label): ?><li><?= htmlspecialchars((string) $label, ENT_QUOTES, 'UTF-8') ?></li><?php endforeach; ?>
+        <?php foreach ($premiumFeatures as $feature): ?>
+          <li><strong><?= htmlspecialchars((string) ($feature['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>:</strong> <?= htmlspecialchars((string) ($feature['description'] ?? ''), ENT_QUOTES, 'UTF-8') ?></li>
+        <?php endforeach; ?>
       </ul>
       <p>Pro sürümü hakkında bilgi için Warext ekibiyle iletişime geç.</p>
     </div>

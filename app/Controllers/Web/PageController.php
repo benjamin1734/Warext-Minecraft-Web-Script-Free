@@ -48,27 +48,14 @@ final class PageController
 
     public function pro(Request $request, array $params = []): Response
     {
-        $features = [
-            'forum' => 'Forum ve öneri sistemi',
-            'support' => 'Destek talepleri ve yardım merkezi',
-            'player-activity' => 'Minecraft oyuncu etkinliği ve oturum geçmişi',
-            'rewards' => 'Sandık oyunu, piyango, çekiliş ve ödül yönetimi',
-            'daily-rewards' => 'Günlük ödül ve seri sistemi',
-            'reward-definitions' => 'Ödül tanımları ve ödül havuzları',
-            'coupons' => 'Kupon yönetimi',
-            'gift-cards' => 'Hediye kartları',
-            'wallet-transfers' => 'Oyuncular arası bakiye transferi',
-            'command-templates' => 'Minecraft komut şablonları',
-            'authme' => 'AuthMe bağlantısı',
-            'luckperms' => 'LuckPerms eşitlemesi',
-        ];
         $featureKey = is_string($request->query('feature')) ? $request->query('feature') : '';
+        $features = ProFeatureCatalog::all();
 
         return Response::html($this->views->page('pages.pro', [
             'pageTitle' => 'Warext Pro',
-            'metaDescription' => 'Warext Pro modülleri hakkında bilgi alın.',
+            'metaDescription' => 'Warext Pro başvuru, topluluk, ödül, destek, ödeme ve Minecraft entegrasyonu özelliklerini inceleyin.',
             'premiumFeatures' => $features,
-            'selectedFeature' => $features[$featureKey] ?? null,
+            'selectedFeature' => ProFeatureCatalog::selectedName($featureKey),
         ]));
     }
 
