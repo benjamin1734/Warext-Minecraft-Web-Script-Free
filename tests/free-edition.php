@@ -23,6 +23,8 @@ $assert($themeDirs === ['default', 'nameless-revamp'], 'Free edition ships only 
 $adminRoutes = file_get_contents($basePath . '/routes/admin.php') ?: '';
 $themePage = file_get_contents($basePath . '/resources/views/admin/system/themes.php') ?: '';
 $assert(!str_contains($adminRoutes, "'/themes/package/install'"), 'Free edition has no theme-install endpoint');
+$assert(!str_contains($adminRoutes, "'/extensions/package/install'"), 'Free edition has no extension-package install endpoint');
+$assert(!is_dir($basePath . '/app/Extensions'), 'Free edition ships no extension runtime loader');
 $assert(!str_contains($themePage, 'action="/admin/themes/package/install"'), 'Free edition exposes no theme-install upload form');
 $assert(str_contains($themePage, 'Yeni tema paketi ekleme bu sürümde kapalıdır'), 'Theme limit is explained in the admin panel');
 $assert(!is_dir($basePath . '/resources/lang'), 'Free edition does not include multilingual resources');
@@ -40,6 +42,10 @@ foreach ($paidPermissionPrefixes as $prefix) {
     );
 }
 $assert(!in_array('wallet.bonus.grant', $freePermissions, true), 'Free permission catalog excludes Pro-only bonus wallet administration');
+$assert(
+    count(array_filter($freePermissions, static fn (string $permission): bool => str_starts_with($permission, 'extensions.'))) === 0,
+    'Free permission catalog has no extension-management permissions'
+);
 $proFeatures = \Warext\MinecraftWeb\Services\ProFeatureCatalog::all();
 $assert(count($proFeatures) === 15, 'Pro page lists all 15 requested feature groups');
 foreach (['applications', 'forum', 'support', 'rewards', 'coupons', 'gift-cards', 'wallet-transfers', 'player-activity', 'command-templates', 'authme', 'luckperms', 'advanced-support', 'payments', 'languages', 'themes'] as $featureKey) {
