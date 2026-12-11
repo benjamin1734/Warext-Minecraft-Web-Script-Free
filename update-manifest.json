@@ -1,23 +1,25 @@
 {
   "package_type": "update",
   "product": "warext-minecraft-web-script-free",
-  "generated_at": "2026-12-11T15:30:09Z",
+  "generated_at": "2026-12-11T15:46:28Z",
   "manifest_version": 1,
   "delete": [],
-  "from": "1.0.16",
+  "from": "1.0.17",
   "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
   "files": [
     "VERSION",
-    "docs/releases/1.0.17.md",
-    "release-manifest.json",
-    "tests/free-edition.php"
+    "docs/releases/1.0.18.md",
+    "public/assets/app.css",
+    "public/assets/public-showcase-design.css",
+    "release-manifest.json"
   ],
-  "to": "1.0.17",
+  "to": "1.0.18",
   "checksums": {
-    "VERSION": "e66b84f76935e94809ac6cc005df8ab25dd959123760ca89f77dc3afa7fcaf7d",
-    "docs/releases/1.0.17.md": "cadbc2b6ebeeac506138312802336941db99b06ac4b47ceb61170f6804d64b96",
-    "release-manifest.json": "cb05c6f319623f1d8755cdc93b316790ef3f13ed11dcae8cb40d0dc698f4ae67",
-    "tests/free-edition.php": "eb3e65475e298690b02d7920568aa0fec6f0b7a503c67473226a9195da08f50a"
+    "VERSION": "5a5d65c415b7fbe29d662337a7f8b5b75d0dd7c14c46b902843a39c8efac8d64",
+    "docs/releases/1.0.18.md": "efe1bd38d0e245895548ecd5c25bc74ed3ba6bdf0c6e715da5a0976b9052bae7",
+    "public/assets/app.css": "05ba1d41ac639751d5b4952fde5c0ce7872c647a78f0652ca181a681ab0a543c",
+    "public/assets/public-showcase-design.css": "75c486b49812ddb2b7e2755693fd5a6c4d2c7dbe5634d54dffcd2137970eff0b",
+    "release-manifest.json": "32bdc4d210a7ae1f6787865ac15cebc7b10ba57595faa370da63c13008ae25f6"
   },
   "migrations": []
 }
