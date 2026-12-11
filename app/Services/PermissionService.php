@@ -5,6 +5,8 @@ namespace Warext\MinecraftWeb\Services;
 
 final class PermissionService
 {
+    private ?bool $granularPermissionsMigrationApplied = null;
+
     public function __construct(private readonly \PDO $pdo)
     {
     }
@@ -49,7 +51,133 @@ final class PermissionService
             $permissionKey,
         ]);
 
-        return (bool) $rolePermission->fetchColumn();
+        if ((bool) $rolePermission->fetchColumn()) {
+            return true;
+        }
+
+        // Older installs can enforce the new granular route policy before the
+        // updater has had a chance to run the permission-catalog migration.
+        // Keep the old grouped grants working only until migration 125 repairs
+        // the catalog and Administrator role; explicit user overrides above
+        // continue to take precedence.
+        if (!array_key_exists($permissionKey, PermissionCatalog::all())
+            || $this->granularPermissionsMigrationApplied()) {
+            return false;
+        }
+
+        foreach ($this->legacyPermissionKeys($permissionKey) as $legacyKey) {
+            $legacyOverride = $this->pdo->prepare(
+                'SELECT up.effect
+                 FROM user_permissions up
+                 JOIN permissions p ON p.id = up.permission_id
+                 WHERE up.user_id = ? AND p.permission_key = ?
+                 LIMIT 1'
+            );
+            $legacyOverride->execute([$userId, $legacyKey]);
+            $legacyEffect = $legacyOverride->fetchColumn();
+            if ($legacyEffect === 'deny') {
+                return false;
+            }
+            if ($legacyEffect === 'allow') {
+                return true;
+            }
+
+            $legacyRolePermission = $this->pdo->prepare(
+                'SELECT 1
+                 FROM user_roles ur
+                 JOIN role_permissions rp ON rp.role_id = ur.role_id
+                 JOIN permissions p ON p.id = rp.permission_id
+                 WHERE ur.user_id = ? AND p.permission_key = ?
+                 LIMIT 1'
+            );
+            $legacyRolePermission->execute([$userId, $legacyKey]);
+            if ((bool) $legacyRolePermission->fetchColumn()) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function granularPermissionsMigrationApplied(): bool
+    {
+        if ($this->granularPermissionsMigrationApplied !== null) {
+            return $this->granularPermissionsMigrationApplied;
+        }
+
+        try {
+            $statement = $this->pdo->prepare(
+                'SELECT 1 FROM schema_migrations WHERE migration = ? LIMIT 1'
+            );
+            $statement->execute(['20261211_000125_administrator_role_repair']);
+            $this->granularPermissionsMigrationApplied = (bool) $statement->fetchColumn();
+        } catch (\PDOException) {
+            // A pre-migration database has no schema_migrations table yet.
+            $this->granularPermissionsMigrationApplied = false;
+        }
+
+        return $this->granularPermissionsMigrationApplied;
+    }
+
+    /** @return list<string> */
+    private function legacyPermissionKeys(string $permissionKey): array
+    {
+        $exact = [
+            'admin.dashboard.view' => ['admin.access'],
+            'roles.view' => ['system.manage'],
+            'roles.create' => ['system.manage'],
+            'roles.edit' => ['system.manage'],
+            'roles.delete' => ['system.manage'],
+            'roles.permissions.assign' => ['system.manage'],
+            'roles.permissions.bulk_assign' => ['system.manage'],
+            'roles.permissions.assign_privileged' => ['system.manage'],
+        ];
+        if (isset($exact[$permissionKey])) {
+            return $exact[$permissionKey];
+        }
+
+        $prefixes = [
+            'users.ban' => ['users.ban'],
+            'users.unban' => ['users.ban'],
+            'users.' => ['users.edit'],
+            'permissions.catalog.' => ['system.manage'],
+            'system.logs.' => ['system.manage'],
+            'system.health.' => ['system.manage'],
+            'store.categories.' => ['store.catalog.manage', 'store.categories.manage'],
+            'store.products.' => ['store.catalog.manage', 'store.products.manage'],
+            'store.campaigns.' => ['store.catalog.manage'],
+            'store.coupons.' => ['orders.manage'],
+            'orders.' => ['orders.manage'],
+            'gift_cards.' => ['wallet.gift_cards.manage', 'wallet.manage'],
+            'wallet.' => ['wallet.manage'],
+            'payments.' => ['payments.manage'],
+            'delivery.' => ['delivery.manage'],
+            'content.' => ['content.manage'],
+            'minecraft.groups.' => ['minecraft.servers.manage'],
+            'minecraft.servers.' => ['minecraft.servers.manage'],
+            'minecraft.commands.' => ['minecraft.commands.manage'],
+            'minecraft.queue.' => ['minecraft.commands.manage'],
+            'settings.' => ['settings.manage'],
+            'modules.' => ['settings.manage'],
+            'homepage.' => ['settings.manage'],
+            'themes.' => ['themes.manage'],
+            'updates.' => ['updates.manage'],
+            'backups.' => ['backups.manage'],
+            'integrations.' => ['integrations.manage'],
+            'security.turnstile.' => ['integrations.manage'],
+            'support.' => ['support.manage', 'support.reply'],
+            'forum.' => ['forum.moderate'],
+            'applications.' => ['applications.manage'],
+            'vote.' => ['vote.manage'],
+            'gamification.' => ['gamification.manage'],
+        ];
+        foreach ($prefixes as $prefix => $legacyKeys) {
+            if (str_starts_with($permissionKey, $prefix)) {
+                return $legacyKeys;
+            }
+        }
+
+        return [];
     }
 
     /**
