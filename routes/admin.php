@@ -154,6 +154,8 @@ $storeManage = new PermissionMiddleware(
 
             $router->get('/users', [$users, 'index'], 'admin.users', [$view]);
             $router->get('/roles', [$roles, 'index'], 'admin.roles', [$systemManage]);
+            $router->get('/roles/new', [$roles, 'create'], 'admin.roles.create', [$systemManage]);
+            $router->get('/roles/{id}', [$roles, 'edit'], 'admin.roles.edit', [$systemManage]);
             $router->post('/roles/save', [$roles, 'save'], 'admin.roles.save', [$systemManage, $csrf]);
             $router->post('/roles/bulk-permissions', [$roles, 'bulkPermissions'], 'admin.roles.bulk-permissions', [$systemManage, $csrf]);
             $router->post('/roles/{id}/delete', [$roles, 'delete'], 'admin.roles.delete', [$systemManage, $csrf]);

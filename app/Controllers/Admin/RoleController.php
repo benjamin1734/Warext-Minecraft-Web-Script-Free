@@ -24,15 +24,24 @@ final class RoleController
 
     public function index(Request $request, array $params = []): Response
     {
-        $editId = filter_var($request->query('edit', null), FILTER_VALIDATE_INT);
-        $editing = is_int($editId) && $editId > 0 ? $editId : null;
-        return $this->page(
-            $editing,
-            null,
-            null,
-            200,
-            $request->query('bulk') !== null ? 'Toplu rol izni işlemi tamamlandı.' : ($request->query('saved') === '1' ? 'Rol ayarları kaydedildi.' : null)
-        );
+        $message = $request->query('bulk') !== null
+            ? 'Toplu rol izni işlemi tamamlandı.'
+            : ($request->query('saved') === '1' ? 'Rol ayarları kaydedildi.' : null);
+        return $this->indexPage(null, $message);
+    }
+
+    public function create(Request $request, array $params = []): Response
+    {
+        return $this->formPage(null, null, null);
+    }
+
+    public function edit(Request $request, array $params = []): Response
+    {
+        $roleId = filter_var($params['id'] ?? null, FILTER_VALIDATE_INT);
+        if (!is_int($roleId) || $roleId < 1) {
+            return $this->indexPage('Düzenlenecek rol bulunamadı.', null, 404);
+        }
+        return $this->formPage($roleId, null, null);
     }
 
     public function save(Request $request, array $params = []): Response
@@ -61,7 +70,7 @@ final class RoleController
             );
             return Response::redirect('/admin/roles?saved=1#role-list');
         } catch (\InvalidArgumentException $exception) {
-            return $this->page($roleId, $exception->getMessage(), $values, 422);
+            return $this->formPage($roleId, $exception->getMessage(), $values, 422);
         }
     }
 
@@ -73,20 +82,22 @@ final class RoleController
         }
         $roleId = filter_var($params['id'] ?? null, FILTER_VALIDATE_INT);
         if (!is_int($roleId) || $roleId < 1) {
-            return $this->page(null, 'Rol kimliği geçersiz.', null, 422);
+            return $this->indexPage('Rol kimliği geçersiz.', null, 422);
         }
         try {
             $this->roles->delete($actorId, $roleId, $request->ip(), $request->userAgent());
             return Response::redirect('/admin/roles?saved=1#role-list');
         } catch (\InvalidArgumentException $exception) {
-            return $this->page(null, $exception->getMessage(), null, 422);
+            return $this->indexPage($exception->getMessage(), null, 422);
         }
     }
 
     public function bulkPermissions(Request $request, array $params = []): Response
     {
         $actorId = $this->auth->currentUserId();
-        if ($actorId === null) return Response::redirect('/login');
+        if ($actorId === null) {
+            return Response::redirect('/login');
+        }
         $roleIdsRaw = $request->body('role_ids', []);
         $permissionKeys = $request->body('permission_keys', []);
         $roleIds = is_array($roleIdsRaw)
@@ -104,49 +115,51 @@ final class RoleController
             );
             return Response::redirect('/admin/roles?saved=1&bulk=' . $changed . '#bulk-permissions');
         } catch (\InvalidArgumentException $exception) {
-            return $this->page(null, $exception->getMessage(), null, 422);
+            return $this->indexPage($exception->getMessage(), null, 422);
         }
     }
 
+    private function indexPage(?string $error, ?string $message, int $status = 200): Response
+    {
+        return Response::html($this->views->adminPage('admin.roles', [
+            'pageTitle' => 'Roller ve İzinler',
+            'csrf' => $this->csrf->token(),
+            'roles' => $this->roles->all(),
+            'permissions' => $this->permissions->allPermissions(),
+            'error' => $error,
+            'message' => $message,
+        ]), $status);
+    }
+
     /** @param array<string,mixed>|null $values */
-    private function page(
-        ?int $editingId,
-        ?string $error,
-        ?array $values,
-        int $status = 200,
-        ?string $message = null
-    ): Response {
-        $roles = $this->roles->all();
+    private function formPage(?int $editingId, ?string $error, ?array $values, int $status = 200): Response
+    {
         $editing = null;
         $selectedPermissions = [];
         if ($editingId !== null) {
-            foreach ($roles as $role) {
+            foreach ($this->roles->all() as $role) {
                 if ((int) ($role['id'] ?? 0) === $editingId) {
                     $editing = $role;
                     break;
                 }
             }
-            if ($editing !== null) {
-                $selectedPermissions = $this->roles->permissionsForRole($editingId);
-            } elseif ($error === null) {
-                $error = 'Düzenlenecek rol bulunamadı.';
+            if ($editing === null) {
+                return $this->indexPage($error ?? 'Düzenlenecek rol bulunamadı.', null, 404);
             }
+            $selectedPermissions = $this->roles->permissionsForRole($editingId);
         }
         if ($values !== null) {
             $selectedPermissions = array_values(array_filter($values['permissions'] ?? [], 'is_string'));
         }
-        $availablePermissions = $this->permissions->allPermissions();
 
-        return Response::html($this->views->adminPage('admin.roles', [
-            'pageTitle' => 'Roller ve İzinler',
+        return Response::html($this->views->adminPage('admin.role-form', [
+            'pageTitle' => $editing === null ? 'Yeni Rol Oluştur' : 'Rolü Düzenle',
             'csrf' => $this->csrf->token(),
-            'roles' => $roles,
-            'permissions' => $availablePermissions,
+            'permissions' => $this->permissions->allPermissions(),
             'editing' => $editing,
             'selectedPermissions' => $selectedPermissions,
             'formValues' => $values ?? [],
             'error' => $error,
-            'message' => $message,
         ]), $status);
     }
 }

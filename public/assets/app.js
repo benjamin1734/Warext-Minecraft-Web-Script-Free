@@ -846,26 +846,43 @@ field.closest('.admin-form-field, .admin-media-field')?.classList.remove('is-inv
 document.querySelectorAll('.admin-roles-editor__form').forEach((form) => {
 const rows = Array.from(form.querySelectorAll('[data-role-permission-row]'));
 const boxes = Array.from(form.querySelectorAll('[data-role-permission]'));
+const categories = Array.from(form.querySelectorAll('[data-role-permission-category]'));
 const search = form.querySelector('[data-role-permission-search]');
 const count = form.querySelector('[data-role-permission-count]');
 const syncCount = () => {
 const selected = boxes.filter((box) => box instanceof HTMLInputElement && box.checked).length;
 if (count) count.textContent = selected + ' seçili';
+categories.forEach((category) => {
+const categoryBoxes = Array.from(category.querySelectorAll('[data-role-permission]'));
+const categorySelected = categoryBoxes.filter((box) => box instanceof HTMLInputElement && box.checked).length;
+const categoryCount = category.querySelector('[data-role-permission-category-count]');
+if (categoryCount) categoryCount.textContent = categorySelected + ' / ' + categoryBoxes.length;
+});
 };
 search?.addEventListener('input', () => {
 const query = search.value.trim().toLocaleLowerCase('tr');
 rows.forEach((row) => {
 row.hidden = query !== '' && !row.textContent.toLocaleLowerCase('tr').includes(query);
 });
+if (query !== '') {
+categories.forEach((category) => {
+category.open = Array.from(category.querySelectorAll('[data-role-permission-row]')).some((row) => !row.hidden);
+});
+}
 });
 boxes.forEach((box) => box.addEventListener('change', syncCount));
 form.querySelectorAll('[data-role-permission-action]').forEach((button) => {
 button.addEventListener('click', () => {
 const action = button.getAttribute('data-role-permission-action');
-rows.forEach((row) => {
-if (action === 'select' && row.hidden) return;
+const category = button.closest('[data-role-permission-category]');
+const targetRows = category && action?.endsWith('-category')
+? Array.from(category.querySelectorAll('[data-role-permission-row]'))
+: rows;
+const shouldSelect = action === 'select' || action === 'select-category';
+targetRows.forEach((row) => {
+if (shouldSelect && row.hidden) return;
 const box = row.querySelector('[data-role-permission]');
-if (box instanceof HTMLInputElement) box.checked = action === 'select';
+if (box instanceof HTMLInputElement) box.checked = shouldSelect;
 });
 syncCount();
 });

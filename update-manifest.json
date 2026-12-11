@@ -1,23 +1,35 @@
 {
   "package_type": "update",
-  "to": "1.0.14",
-  "generated_at": "2026-12-11T12:28:38Z",
-  "migrations": [],
+  "product": "warext-minecraft-web-script-free",
+  "generated_at": "2026-12-11T12:54:54Z",
   "manifest_version": 1,
   "delete": [],
+  "from": "1.0.14",
+  "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
   "files": [
-    "app/Services/PermissionService.php",
-    "docs/releases/1.0.14.md",
+    "app/Controllers/Admin/RoleController.php",
+    "public/assets/app.css",
+    "public/assets/app.js",
+    "resources/styles/app.css",
+    "resources/views/admin/roles.php",
+    "resources/views/admin/role-form.php",
+    "routes/admin.php",
+    "docs/releases/1.0.15.md",
     "release-manifest.json",
     "VERSION"
   ],
-  "product": "warext-minecraft-web-script-free",
+  "to": "1.0.15",
   "checksums": {
-    "VERSION": "33e81f2f85426cbf27b4346ab5c03b6676b285bbf94a99e679ac04ee3513f709",
-    "docs/releases/1.0.14.md": "d866acbd13e4cdfd2ab3295264ad857f6987f928a860a5626e190e70ac5c85df",
-    "app/Services/PermissionService.php": "b307e787ade5658c2a40418b7ab8c7594341b42a853f8882c6b1ad77bf8685dd",
-    "release-manifest.json": "0e4b3472bbdb3e901d46417a36219e775c6568b5078b5be0f2aa8382942ba61e"
+    "resources/views/admin/role-form.php": "273e023f7efaf07285ba9161c7fcfbeddbd84e601b810e68d2f8df55558540ed",
+    "resources/styles/app.css": "eb5a39a539672f276d581f02876f034357f1606276df5d295e0df53bce60c02b",
+    "public/assets/app.js": "4b0daab89a2c4eea9af3efa0d97ee40b4b1127e3b5bd20d47801e16cab028949",
+    "public/assets/app.css": "05ba1d41ac639751d5b4952fde5c0ce7872c647a78f0652ca181a681ab0a543c",
+    "routes/admin.php": "ab3bd2cf9d1958eea175dae0b27c40de2c4ef9d76961d63c75f704006bc13302",
+    "VERSION": "c646138cd87adccb736ed6b63feefec3530869669dca4c1122ba2ddbacbbcaf0",
+    "docs/releases/1.0.15.md": "e4dbdc0050688048b23c963f6a1942a3b9b0305548490ae8b6c8b0a0322834c8",
+    "app/Controllers/Admin/RoleController.php": "9162a01dcd66f76fcb6d9331a5599f3dfedade549f83b912c2a24349f75db1c2",
+    "release-manifest.json": "43d9936c47bb32fc2a298aa7b0a2bbd9672913b0fe90a8802d62624b2e832b3d",
+    "resources/views/admin/roles.php": "08097e2e6ece3c80bbbd6ee48fd8a9f6a7cf8f9ae1dfee8cc97d9d5b3563c4d0"
   },
-  "from": "1.0.13",
-  "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11"
+  "migrations": []
 }
