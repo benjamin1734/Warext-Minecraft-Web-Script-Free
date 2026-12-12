@@ -77,6 +77,13 @@ $pwaWorker = is_file($pwaWorkerPath) ? (string) file_get_contents($pwaWorkerPath
 $assert(is_array($pwaManifest) && ($pwaManifest['display'] ?? null) === 'standalone', 'PWA manifest enables standalone installation');
 $assert(is_array($pwaManifest) && ($pwaManifest['icons'][0]['src'] ?? null) === '/assets/brand/warext-server-logo-v1.png', 'PWA manifest uses the site logo');
 $assert(is_string($publicLayout) && str_contains($publicLayout, 'rel="manifest"'), 'Public layout links the PWA manifest');
+$appCoreCss = (string) @file_get_contents($basePath . '/public/assets/app.css');
+$adminCss = (string) @file_get_contents($basePath . '/public/assets/app-admin.css');
+$homeCss = (string) @file_get_contents($basePath . '/public/assets/app-home.css');
+$assert($appCoreCss !== '' && $adminCss !== '' && $homeCss !== '', 'Shared, admin, and homepage CSS bundles are built');
+$assert(!str_contains($appCoreCss, '.admin-sidebar') && str_contains($adminCss, '.admin-sidebar'), 'Admin-only styles are kept out of the shared bundle');
+$assert(str_contains($homeCss, '.home-hero'), 'Homepage bundle includes homepage-scoped styles');
+$assert(is_string($publicLayout) && str_contains($publicLayout, "'assets/app-' . \$cssRoute"), 'Public routes select their page CSS bundle');
 $assert(is_string($publicLayout) && str_contains($publicLayout, "register('/sw.js')"), 'Public layout registers the service worker');
 $assert(str_contains($pwaWorker, "request.mode === 'navigate'") && str_contains($pwaWorker, "caches.match('/offline.html')"), 'Service worker provides an offline navigation fallback');
 $assert(!preg_match('/caches\.match\([^)]*(?:request|url)[^)]*\).*navigation/i', $pwaWorker), 'Service worker does not serve cached private pages');

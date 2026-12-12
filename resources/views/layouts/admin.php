@@ -119,7 +119,7 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
   <link rel="icon" type="image/png" href="<?= htmlspecialchars($adminFavicon, ENT_QUOTES, 'UTF-8') ?>">
   <link rel="apple-touch-icon" href="<?= htmlspecialchars($adminFavicon, ENT_QUOTES, 'UTF-8') ?>">
   <title><?= htmlspecialchars($pageTitleText, ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></title>
-  <link rel="stylesheet" href="/assets/app.css?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app.css') ?: 0)) ?>">
+  <link rel="stylesheet" href="/assets/app-admin.css?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app-admin.css') ?: 0)) ?>">
 </head>
 <body class="admin-body admin-v3-body">
 <a class="skip-link" href="#admin-content">İçeriğe geç</a>

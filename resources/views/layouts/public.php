@@ -59,7 +59,16 @@ $coreAssetVersion = static function (string $asset): string {
     $mtime = @filemtime($file);
     return $mtime !== false ? (string) $mtime : '1';
 };
-$cssVersion = $coreAssetVersion('assets/app.css');
+$cssRoute = match (true) {
+    ($currentPath ?? '') === '/' => 'home',
+    preg_match('#^/(magaza|pazar|sepet|cart|siparisler|orders|cuzdan|wallet|envanter|inventory|favoriler)(?:/|$)#', (string) ($currentPath ?? '')) === 1 => 'commerce',
+    preg_match('#^/(forum|oneriler|haberler|haber|duyurular|duyuru|oy|oyunlar|destek|support|yardim-merkezi|basvurular|basvurularim)(?:/|$)#', (string) ($currentPath ?? '')) === 1 => 'community',
+    preg_match('#^/(profile|account|oyuncu|bildirimler|notifications|mesajlar|giris|login|kayit|register|sifremi-unuttum)(?:/|$)#', (string) ($currentPath ?? '')) === 1 => 'account',
+    preg_match('#^/(sunucu|sunucular|servers|server)(?:/|$)#', (string) ($currentPath ?? '')) === 1 => 'servers',
+    default => null,
+};
+$appCssAsset = is_string($cssRoute) ? 'assets/app-' . $cssRoute . '.css' : 'assets/app.css';
+$cssVersion = $coreAssetVersion($appCssAsset);
 $jsVersion = $coreAssetVersion('assets/app.js');
 $memberShellPrefixes = [
     '/profile', '/account', '/oyuncu', '/siparisler', '/orders', '/odemeler', '/payments', '/cuzdan', '/wallet',
@@ -172,7 +181,7 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
   <meta property="og:type" content="<?= htmlspecialchars((string) ($ogType ?? 'website'), ENT_QUOTES, 'UTF-8') ?>">
   <?php if (!empty($robotsMeta)): ?><meta name="robots" content="<?= htmlspecialchars((string) $robotsMeta, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
   <?php if (!empty($structuredData) && is_array($structuredData)): ?><script type="application/ld+json"><?= json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script><?php endif; ?>
-  <link rel="stylesheet" href="/assets/app.css?v=<?= rawurlencode($cssVersion) ?>">
+  <link rel="stylesheet" href="/<?= htmlspecialchars($appCssAsset, ENT_QUOTES, 'UTF-8') ?>?v=<?= rawurlencode($cssVersion) ?>">
   <?php if ($currentPath === '/oneriler'): ?><link rel="stylesheet" href="/assets/suggestions.css?v=<?= rawurlencode($coreAssetVersion('assets/suggestions.css')) ?>"><?php endif; ?>
   <?php foreach (($theme['styles'] ?? []) as $themeStyle): $sep = str_contains((string) $themeStyle, '?') ? '&' : '?'; ?><link rel="stylesheet" href="<?= htmlspecialchars((string) $themeStyle . $sep . 'v=' . rawurlencode((string) ($theme['version'] ?? '')), ENT_QUOTES, 'UTF-8') ?>"><?php endforeach; ?>
   <?php if (($theme['key'] ?? '') === 'default'): ?><link rel="stylesheet" href="/assets/shell-identity.css?v=<?= rawurlencode($coreAssetVersion('assets/shell-identity.css')) ?>"><?php endif; ?>
@@ -186,9 +195,8 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
       <noscript><link rel="stylesheet" href="/assets/member-design-system.css?v=<?= rawurlencode($coreAssetVersion('assets/member-design-system.css')) ?>"></noscript>
     <?php endif; ?>
   <?php endif; ?>
-  <?php $showEditorialCss = in_array((string) ($currentPath ?? '/'), ['/', '/magaza', '/forum', '/oneriler', '/haberler', '/duyurular', '/oy', '/oyunlar'], true)
-      || preg_match('#^/(magaza|forum|haberler|duyuru|haber|oneriler|oy|oyunlar)/#', (string) ($currentPath ?? '')) === 1; ?>
-  <?php if (($theme['key'] ?? '') === 'default' && $showEditorialCss): ?><link rel="stylesheet" href="/assets/public-showcase-design.css?v=<?= rawurlencode($coreAssetVersion('assets/public-showcase-design.css')) ?>"><?php endif; ?>
+  <?php $showEditorialCss = in_array($cssRoute, ['home', 'commerce', 'community'], true); ?>
+  <?php if (($theme['key'] ?? '') === 'default' && $showEditorialCss): $showcaseCssAsset = 'assets/public-showcase-' . $cssRoute . '.css'; ?><link rel="stylesheet" href="/<?= htmlspecialchars($showcaseCssAsset, ENT_QUOTES, 'UTF-8') ?>?v=<?= rawurlencode($coreAssetVersion($showcaseCssAsset)) ?>"><?php endif; ?>
 </head>
 <body<?= $bodyClassAttribute ?>>
 <a class="skip-link" href="#main-content">İçeriğe geç</a>
