@@ -155,6 +155,8 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#1e88d2">
+  <link rel="manifest" href="/manifest.webmanifest">
   <?php if (($theme['key'] ?? '') === 'nameless-revamp' && empty($showMemberSidebar)): ?><link rel="preload" as="image" href="/assets/illustrations/hero-modern.jpg" fetchpriority="high"><?php endif; ?>
   <link rel="icon" type="image/png" href="/assets/brand/warext-server-logo-v1.png">
   <link rel="apple-touch-icon" href="/assets/brand/warext-server-logo-v1.png">
@@ -275,6 +277,7 @@ $globalHeroServerAddress = is_array($serverStatus ?? null) && is_string($serverS
 <?php foreach (($theme['scripts'] ?? []) as $themeScript): ?><script src="<?= htmlspecialchars((string) $themeScript, ENT_QUOTES, 'UTF-8') ?>" defer></script><?php endforeach; ?>
 <script src="/assets/app.js?v=<?= rawurlencode($jsVersion) ?>" defer></script>
 <script src="/assets/cookie-consent.js?v=<?= rawurlencode($coreAssetVersion('assets/cookie-consent.js')) ?>" defer></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
 </body>
 </html>
 
