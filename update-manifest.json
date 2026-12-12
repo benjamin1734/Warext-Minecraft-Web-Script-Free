@@ -1,20 +1,20 @@
 {
-    "package_type": "update",
-    "product": "warext-minecraft-web-script-free",
-    "manifest_version": 1,
-    "generated_at": "2026-12-12T15:49:05Z",
-    "delete": [],
-    "from": "1.0.20",
-    "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
-    "files": [
-        "VERSION",
-        "docs/releases/1.0.21.md",
-        "release-manifest.json"
-    ],
-    "to": "1.0.21",
-    "checksums": {
-        "VERSION": "7c17d29cc88ac4854b5aa04dd8f6dcb5431e05ccd517a1552769db99485d3d0c",
-        "docs/releases/1.0.21.md": "f0d8d1da44b901c6911d0f4bc30b0916a4a670fbfda037ff7938f0443d1f32fb",
-        "release-manifest.json": "53e32cd1f2d9941e40d1cc67edb4245b510f8fa64758671c12b32825cf286083"
-    }
+  "package_type": "update",
+  "product": "warext-minecraft-web-script-free",
+  "manifest_version": 1,
+  "generated_at": "2026-12-12T16:34:04Z",
+  "delete": [],
+  "from": "1.0.21",
+  "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
+  "files": [
+    "VERSION",
+    "docs/releases/1.0.22.md",
+    "release-manifest.json"
+  ],
+  "to": "1.0.22",
+  "checksums": {
+    "VERSION": "c35ad504909101c7e61ecdee29d8ed743a9908fe4e8f1798bcc2a7ed28c645cc",
+    "docs/releases/1.0.22.md": "3c9338e9a222fad54ebb8650b17d44addc5777c086ff10fca856533c54761fcf",
+    "release-manifest.json": "3eda6a6f8fc3a7b46506e5f5d618717ff6dc49085c51c9f0f3deb638da4fdf1f"
+  }
 }
