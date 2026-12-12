@@ -1,25 +1,31 @@
 {
   "package_type": "update",
   "product": "warext-minecraft-web-script-free",
-  "generated_at": "2026-12-11T15:46:28Z",
   "manifest_version": 1,
+  "generated_at": "2026-12-12T14:44:37Z",
   "delete": [],
-  "from": "1.0.17",
+  "from": "1.0.18",
   "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
   "files": [
-    "VERSION",
-    "docs/releases/1.0.18.md",
-    "public/assets/app.css",
-    "public/assets/public-showcase-design.css",
-    "release-manifest.json"
+    "docs/releases/1.0.19.md",
+    "public/manifest.webmanifest",
+    "public/offline.html",
+    "public/sw.js",
+    "release-manifest.json",
+    "resources/views/layouts/public.php",
+    "tests/run.php",
+    "VERSION"
   ],
-  "to": "1.0.18",
+  "to": "1.0.19",
   "checksums": {
-    "VERSION": "5a5d65c415b7fbe29d662337a7f8b5b75d0dd7c14c46b902843a39c8efac8d64",
-    "docs/releases/1.0.18.md": "efe1bd38d0e245895548ecd5c25bc74ed3ba6bdf0c6e715da5a0976b9052bae7",
-    "public/assets/app.css": "05ba1d41ac639751d5b4952fde5c0ce7872c647a78f0652ca181a681ab0a543c",
-    "public/assets/public-showcase-design.css": "75c486b49812ddb2b7e2755693fd5a6c4d2c7dbe5634d54dffcd2137970eff0b",
-    "release-manifest.json": "32bdc4d210a7ae1f6787865ac15cebc7b10ba57595faa370da63c13008ae25f6"
+    "release-manifest.json": "ffa42fb1ab2d7c1c37ca392873131a1f3d408862dac10f8cdae2e0266e9213ff",
+    "VERSION": "de845d5f200af97f735e5f5dcc7b8c843cc6b98e0be7c23cc8ca1b3f73d078b9",
+    "docs/releases/1.0.19.md": "248813a69db9695859d1a63bb54d69e19638d28df66bb6d77b66ac03823290c6",
+    "public/manifest.webmanifest": "c3efc1a2c1c458f8d3a0009798f15dac673bc082d8773aa8645dc370ef6f7278",
+    "public/offline.html": "8075cff23224c7374484001ee5bc877df3526f3b00a2d14c25bf0402e0c160c5",
+    "public/sw.js": "bf999e3919355d626ed8e27add8d5dd6c9bb138896686e7157a65b514a0b0803",
+    "resources/views/layouts/public.php": "11e5439078868e84eb95c471fc96541552f72d840e9a136a69174c89caf835ec",
+    "tests/run.php": "3c277d3c60d7b7eccfed582ca7dac9f117e36bb6aa592aec0f5eab0c9403e966"
   },
   "migrations": []
 }

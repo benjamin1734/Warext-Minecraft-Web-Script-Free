@@ -186,7 +186,9 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
       <noscript><link rel="stylesheet" href="/assets/member-design-system.css?v=<?= rawurlencode($coreAssetVersion('assets/member-design-system.css')) ?>"></noscript>
     <?php endif; ?>
   <?php endif; ?>
-  <?php if (($theme['key'] ?? '') === 'default'): ?><link rel="stylesheet" href="/assets/public-showcase-design.css?v=<?= rawurlencode($coreAssetVersion('assets/public-showcase-design.css')) ?>"><?php endif; ?>
+  <?php $showEditorialCss = in_array((string) ($currentPath ?? '/'), ['/', '/magaza', '/forum', '/oneriler', '/haberler', '/duyurular', '/oy', '/oyunlar'], true)
+      || preg_match('#^/(magaza|forum|haberler|duyuru|haber|oneriler|oy|oyunlar)/#', (string) ($currentPath ?? '')) === 1; ?>
+  <?php if (($theme['key'] ?? '') === 'default' && $showEditorialCss): ?><link rel="stylesheet" href="/assets/public-showcase-design.css?v=<?= rawurlencode($coreAssetVersion('assets/public-showcase-design.css')) ?>"><?php endif; ?>
 </head>
 <body<?= $bodyClassAttribute ?>>
 <a class="skip-link" href="#main-content">İçeriğe geç</a>
