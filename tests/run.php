@@ -67,5 +67,20 @@ $assert(
     'Responsive artwork renders the optimized source directly'
 );
 
+$pwaManifestPath = $basePath . '/public/manifest.webmanifest';
+$pwaWorkerPath = $basePath . '/public/sw.js';
+$publicLayout = file_get_contents($basePath . '/resources/views/layouts/public.php');
+$pwaManifest = is_file($pwaManifestPath)
+    ? json_decode((string) file_get_contents($pwaManifestPath), true)
+    : null;
+$pwaWorker = is_file($pwaWorkerPath) ? (string) file_get_contents($pwaWorkerPath) : '';
+$assert(is_array($pwaManifest) && ($pwaManifest['display'] ?? null) === 'standalone', 'PWA manifest enables standalone installation');
+$assert(is_array($pwaManifest) && ($pwaManifest['icons'][0]['src'] ?? null) === '/assets/brand/warext-server-logo-v1.png', 'PWA manifest uses the site logo');
+$assert(is_string($publicLayout) && str_contains($publicLayout, 'rel="manifest"'), 'Public layout links the PWA manifest');
+$assert(is_string($publicLayout) && str_contains($publicLayout, "register('/sw.js')"), 'Public layout registers the service worker');
+$assert(str_contains($pwaWorker, "request.mode === 'navigate'") && str_contains($pwaWorker, "caches.match('/offline.html')"), 'Service worker provides an offline navigation fallback');
+$assert(!preg_match('/caches\.match\([^)]*(?:request|url)[^)]*\).*navigation/i', $pwaWorker), 'Service worker does not serve cached private pages');
+$assert(is_file($basePath . '/public/offline.html'), 'Offline fallback document exists');
+
 printf("Tests: %d passed, %d failed\n", $passed, $failed);
 exit($failed === 0 ? 0 : 1);
