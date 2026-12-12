@@ -331,7 +331,7 @@
           "key": "hero.artwork",
           "type": "image",
           "label": "Arka plan görseli",
-          "default": "/assets/illustrations/hero-modern.jpg"
+          "default": "/assets/illustrations/hero-modern.webp"
         },
         {
           "key": "hero.overlay",
@@ -432,7 +432,7 @@
           "key": "global_hero.slide_1_artwork",
           "type": "image",
           "label": "1. slayt arka planı",
-          "default": "/assets/illustrations/hero-modern.jpg"
+          "default": "/assets/illustrations/hero-modern.webp"
         },
         {
           "key": "global_hero.slide_1_cta_label",
@@ -465,7 +465,7 @@
           "key": "global_hero.slide_2_artwork",
           "type": "image",
           "label": "2. slayt arka planı",
-          "default": "/assets/illustrations/announcement-community.jpg"
+          "default": "/assets/illustrations/announcement-community.webp"
         },
         {
           "key": "global_hero.slide_2_cta_label",
@@ -498,7 +498,7 @@
           "key": "global_hero.slide_3_artwork",
           "type": "image",
           "label": "3. slayt arka planı",
-          "default": "/assets/illustrations/news-season.jpg"
+          "default": "/assets/illustrations/news-season.webp"
         },
         {
           "key": "global_hero.slide_3_cta_label",
@@ -974,21 +974,21 @@
           "key": "images.server_hero",
           "type": "image",
           "label": "Sunucu sayfası üst görseli",
-          "default": "/assets/illustrations/hero-modern.jpg",
+          "default": "/assets/illustrations/hero-modern.webp",
           "placeholder": "/uploads/gorsel.webp veya HTTPS görsel adresi"
         },
         {
           "key": "images.community_promo",
           "type": "image",
           "label": "Üye menüsü tanıtım görseli",
-          "default": "/assets/illustrations/announcement-community.jpg",
+          "default": "/assets/illustrations/announcement-community.webp",
           "placeholder": "/uploads/gorsel.webp veya HTTPS görsel adresi"
         },
         {
           "key": "images.auth_brand",
           "type": "image",
           "label": "Giriş ve kayıt paneli görseli",
-          "default": "/assets/illustrations/news-season.jpg",
+          "default": "/assets/illustrations/news-season.webp",
           "placeholder": "/uploads/gorsel.webp veya HTTPS görsel adresi"
         },
         {

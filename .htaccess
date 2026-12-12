@@ -1,6 +1,8 @@
 Options -Indexes
 RewriteEngine On
 
+RewriteRule ^assets/illustrations/(hero-modern|news-season|announcement-community|rank-mvp-v3)\.jpg$ assets/illustrations/$1.webp [R=301,L,NC]
+
 RewriteRule ^(?:app|bootstrap|config|database|docs|resources|routes|storage|tests|tools|vendor)(?:/|$) - [F,L,NC]
 RewriteRule ^(?:\.env|composer\.(?:json|lock)|phpunit\.xml|phpstan\.neon|VERSION|SECURITY\.md|CHANGELOG\.md|release-manifest\.json|update-manifest\.json|update-manifest-sha256\.txt|runtime-compatibility\.php)$ - [F,L,NC]
 

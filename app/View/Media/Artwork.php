@@ -25,7 +25,11 @@ final class Artwork
         }
 
         $replacements = [
-            'rank-mvp-v3.png' => 'rank-mvp-v3.jpg',
+            'hero-modern.jpg' => 'hero-modern.webp',
+            'news-season.jpg' => 'news-season.webp',
+            'announcement-community.jpg' => 'announcement-community.webp',
+            'rank-mvp-v3.jpg' => 'rank-mvp-v3.webp',
+            'rank-mvp-v3.png' => 'rank-mvp-v3.webp',
             'rank-mvp-v4.png' => 'rank-mvp-v4.webp',
             'rank-vip-v3.png' => 'rank-vip-v3.webp',
             'crate-legendary-v3.png' => 'crate-legendary-v3.webp',
@@ -111,7 +115,7 @@ final class Artwork
         if (trim($configuredUrl) !== '') {
             return self::optimizedUrl($configuredUrl);
         }
-        return $themeKey === 'default' ? self::ROOT . 'hero-modern.jpg' : '';
+        return $themeKey === 'default' ? self::ROOT . 'hero-modern.webp' : '';
     }
 
     /** @param array<string,mixed> $category */
@@ -214,9 +218,9 @@ final class Artwork
 
         $cover = match ($bundledIllustration) {
             'cherry' => 'news-cherry-grove-v1.webp',
-            'redstone' => 'hero-modern.jpg',
+            'redstone' => 'hero-modern.webp',
             'travel' => 'support-center-hero-v1.webp',
-            'trial' => 'news-season.jpg',
+            'trial' => 'news-season.webp',
             default => 'news-cherry-grove-v1.webp',
         };
 

@@ -52,7 +52,7 @@
     "defaults": {
       "hero": {
         "eyebrow": "MINECRAFT SUNUCUSU",
-        "background_image": "/assets/illustrations/hero-modern.jpg",
+        "background_image": "/assets/illustrations/hero-modern.webp",
         "overlay": "soft",
         "alignment": "left",
         "server_widget": true,

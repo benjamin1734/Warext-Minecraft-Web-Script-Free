@@ -371,9 +371,9 @@ final class ThemeStudioService
             'footer_logo' => $settings['branding.footer_logo'] ?? '',
         ];
         $manifest['site_images'] = [
-            'server_hero' => $image('images.server_hero', '/assets/illustrations/hero-modern.jpg'),
-            'community_promo' => $image('images.community_promo', '/assets/illustrations/announcement-community.jpg'),
-            'auth_brand' => $image('images.auth_brand', '/assets/illustrations/news-season.jpg'),
+            'server_hero' => $image('images.server_hero', '/assets/illustrations/hero-modern.webp'),
+            'community_promo' => $image('images.community_promo', '/assets/illustrations/announcement-community.webp'),
+            'auth_brand' => $image('images.auth_brand', '/assets/illustrations/news-season.webp'),
             'empty_store' => $image('images.empty_store', '/assets/illustrations/product-crates-v1.webp'),
             'wallet_topup' => $image('images.wallet_topup', '/assets/illustrations/wallet-coins.svg'),
             'avatar' => $image('images.avatar', '/assets/illustrations/minecraft-avatar-default.svg'),

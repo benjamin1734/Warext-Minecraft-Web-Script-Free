@@ -5,7 +5,7 @@ $servers = is_array($servers ?? null) ? $servers : [];
   <?= $this->render('components.ui.breadcrumbs', ['items' => [['label' => 'Ana Sayfa', 'href' => '/'], ['label' => 'Sunucu']]]) ?>
   <div class="ui-container server-info-v3__content">
     <header class="server-info-v3__hero">
-      <?php $siteImages=is_array($theme['manifest']['site_images']??null)?$theme['manifest']['site_images']:[]; ?><img src="<?= htmlspecialchars((string)($siteImages['server_hero']??'/assets/illustrations/hero-modern.jpg'),ENT_QUOTES,'UTF-8') ?>" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      <?php $siteImages=is_array($theme['manifest']['site_images']??null)?$theme['manifest']['site_images']:[]; ?><img src="<?= htmlspecialchars((string)($siteImages['server_hero']??'/assets/illustrations/hero-modern.webp'),ENT_QUOTES,'UTF-8') ?>" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
       <div class="server-info-v3__hero-copy">
         <span class="server-info-v3__eyebrow">WAREXT NETWORK</span>
         <h1>Maceraya katıl</h1>

@@ -820,21 +820,21 @@
           "key": "images.server_hero",
           "type": "image",
           "label": "Sunucu sayfası üst görseli",
-          "default": "/assets/illustrations/hero-modern.jpg",
+          "default": "/assets/illustrations/hero-modern.webp",
           "placeholder": "/uploads/gorsel.webp veya HTTPS görsel adresi"
         },
         {
           "key": "images.community_promo",
           "type": "image",
           "label": "Üye menüsü tanıtım görseli",
-          "default": "/assets/illustrations/announcement-community.jpg",
+          "default": "/assets/illustrations/announcement-community.webp",
           "placeholder": "/uploads/gorsel.webp veya HTTPS görsel adresi"
         },
         {
           "key": "images.auth_brand",
           "type": "image",
           "label": "Giriş ve kayıt paneli görseli",
-          "default": "/assets/illustrations/news-season.jpg",
+          "default": "/assets/illustrations/news-season.webp",
           "placeholder": "/uploads/gorsel.webp veya HTTPS görsel adresi"
         },
         {

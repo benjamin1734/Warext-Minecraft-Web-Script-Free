@@ -37,7 +37,11 @@ $assert(
 );
 
 $mappedAssets = [
-    '/assets/illustrations/rank-mvp-v3.png' => '/assets/illustrations/rank-mvp-v3.jpg',
+    '/assets/illustrations/rank-mvp-v3.png' => '/assets/illustrations/rank-mvp-v3.webp',
+    '/assets/illustrations/hero-modern.jpg' => '/assets/illustrations/hero-modern.webp',
+    '/assets/illustrations/news-season.jpg' => '/assets/illustrations/news-season.webp',
+    '/assets/illustrations/announcement-community.jpg' => '/assets/illustrations/announcement-community.webp',
+    '/assets/illustrations/rank-mvp-v3.jpg' => '/assets/illustrations/rank-mvp-v3.webp',
     '/assets/illustrations/rank-mvp-v4.png' => '/assets/illustrations/rank-mvp-v4.webp',
     '/assets/illustrations/rank-vip-v3.png' => '/assets/illustrations/rank-vip-v3.webp',
     '/assets/illustrations/crate-legendary-v3.png' => '/assets/illustrations/crate-legendary-v3.webp',
@@ -51,7 +55,7 @@ foreach ($mappedAssets as $source => $optimized) {
     $assert(!is_file($basePath . '/public' . str_replace('/', DIRECTORY_SEPARATOR, $source)), "Oversized source is absent: {$source}");
 }
 $assert(
-    Artwork::optimizedUrl('/assets/illustrations/rank-mvp-v3.png?v=4') === '/assets/illustrations/rank-mvp-v3.jpg?v=4',
+    Artwork::optimizedUrl('/assets/illustrations/rank-mvp-v3.png?v=4') === '/assets/illustrations/rank-mvp-v3.webp?v=4',
     'Artwork URL query strings are preserved'
 );
 $assert(
@@ -63,7 +67,7 @@ $assert(
     'External URLs are not rewritten'
 );
 $assert(
-    str_contains(Artwork::responsiveImage('/assets/illustrations/rank-mvp-v3.png', 'MVP'), 'src="/assets/illustrations/rank-mvp-v3.jpg"'),
+    str_contains(Artwork::responsiveImage('/assets/illustrations/rank-mvp-v3.png', 'MVP'), 'src="/assets/illustrations/rank-mvp-v3.webp"'),
     'Responsive artwork renders the optimized source directly'
 );
 

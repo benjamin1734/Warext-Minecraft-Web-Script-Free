@@ -166,7 +166,7 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1e88d2">
   <link rel="manifest" href="/manifest.webmanifest">
-  <?php if (($theme['key'] ?? '') === 'nameless-revamp' && empty($showMemberSidebar)): ?><link rel="preload" as="image" href="/assets/illustrations/hero-modern.jpg" fetchpriority="high"><?php endif; ?>
+  <?php if (($theme['key'] ?? '') === 'nameless-revamp' && empty($showMemberSidebar)): ?><link rel="preload" as="image" href="/assets/illustrations/hero-modern.webp" fetchpriority="high"><?php endif; ?>
   <link rel="icon" type="image/png" href="/assets/brand/warext-server-logo-v1.png">
   <link rel="apple-touch-icon" href="/assets/brand/warext-server-logo-v1.png">
   <title><?= htmlspecialchars((string) ($pageTitle ?? $siteName), ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></title>
@@ -210,9 +210,9 @@ $showGlobalPageHero = ($theme['key'] ?? '') === 'nameless-revamp'
     && empty($showMemberSidebar);
 $globalHeroSettings = is_array($theme['studio_settings'] ?? null) ? $theme['studio_settings'] : [];
 $globalHeroDefaults = [
-    1 => ['Yeni dünyalara bağlan', 'Warext topluluğunda sunucuları keşfet, haberleri takip et ve macerana katıl.', '/assets/illustrations/hero-modern.jpg', 'Sunucuları keşfet', '/sunucu'],
-    2 => ['Topluluğu keşfet', 'Warext üyelerini ve topluluk duyurularını tek yerden takip et.', '/assets/illustrations/announcement-community.jpg', 'Üyeleri keşfet', '/uyeler'],
-    3 => ['Maceranı seç', 'Rütbeleri, kasaları ve topluluk için hazırlanan içerikleri incele.', '/assets/illustrations/news-season.jpg', 'Mağazayı keşfet', '/magaza'],
+    1 => ['Yeni dünyalara bağlan', 'Warext topluluğunda sunucuları keşfet, haberleri takip et ve macerana katıl.', '/assets/illustrations/hero-modern.webp', 'Sunucuları keşfet', '/sunucu'],
+    2 => ['Topluluğu keşfet', 'Warext üyelerini ve topluluk duyurularını tek yerden takip et.', '/assets/illustrations/announcement-community.webp', 'Üyeleri keşfet', '/uyeler'],
+    3 => ['Maceranı seç', 'Rütbeleri, kasaları ve topluluk için hazırlanan içerikleri incele.', '/assets/illustrations/news-season.webp', 'Mağazayı keşfet', '/magaza'],
 ];
 $globalHeroSlides = [];
 foreach ($globalHeroDefaults as $slideNumber => [$defaultTitle, $defaultSubtitle, $defaultArtwork, $defaultCtaLabel, $defaultCtaUrl]) {

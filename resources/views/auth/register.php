@@ -11,7 +11,7 @@ $showBrand = $isDefaultTheme || ($authUi['show_brand_panel'] ?? false) === true;
   <div class="container auth-v2__shell">
     <?php if ($showBrand): ?>
       <aside class="auth-v2__brand auth-v2__brand--register" aria-label="Warext topluluğu">
-        <span class="auth-v2__brand-art" aria-hidden="true"><img src="<?= htmlspecialchars((string) (($manifest['site_images']['auth_brand'] ?? null) ?: '/assets/illustrations/news-season.jpg'), ENT_QUOTES, 'UTF-8') ?>" alt="" decoding="async"></span>
+        <span class="auth-v2__brand-art" aria-hidden="true"><img src="<?= htmlspecialchars((string) (($manifest['site_images']['auth_brand'] ?? null) ?: '/assets/illustrations/news-season.webp'), ENT_QUOTES, 'UTF-8') ?>" alt="" decoding="async"></span>
         <div class="auth-v2__benefit-card"><div class="eyebrow">Topluluğa katıl</div><strong>Oyun, topluluk ve ödüller</strong><p>Warext hesabınla tüm dünyalara tek yerden ulaş.</p><ul class="auth-v2__benefits"><li><span aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'users']) ?></span>Aktif topluluk</li><li><span aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'sparkles']) ?></span>Özel etkinlikler</li><li><span aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'trophy']) ?></span>Kaliteli oyun deneyimi</li></ul></div>
       </aside>
     <?php endif; ?>

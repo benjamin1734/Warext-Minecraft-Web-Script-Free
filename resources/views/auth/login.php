@@ -12,7 +12,7 @@ $socialError = is_string($socialError ?? null) ? $socialError : null;
   <div class="container auth-v2__shell">
     <?php if ($showBrand): ?>
       <aside class="auth-v2__brand" aria-label="Sunucu bilgileri">
-        <span class="auth-v2__brand-art" aria-hidden="true"><img src="<?= htmlspecialchars((string) (($manifest['site_images']['auth_brand'] ?? null) ?: '/assets/illustrations/news-season.jpg'), ENT_QUOTES, 'UTF-8') ?>" alt="" decoding="async"></span>
+        <span class="auth-v2__brand-art" aria-hidden="true"><img src="<?= htmlspecialchars((string) (($manifest['site_images']['auth_brand'] ?? null) ?: '/assets/illustrations/news-season.webp'), ENT_QUOTES, 'UTF-8') ?>" alt="" decoding="async"></span>
         <span class="auth-v2__brand-mark" aria-hidden="true">W</span>
         <div class="eyebrow"><?= htmlspecialchars((string) ($brandShort ?? 'WAREXT'), ENT_QUOTES, 'UTF-8') ?></div>
         <h2>Daha büyük bir oyun topluluğu.</h2>
