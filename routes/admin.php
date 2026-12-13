@@ -17,6 +17,7 @@ use Warext\MinecraftWeb\Controllers\Admin\UpdateController;
 use Warext\MinecraftWeb\Controllers\Admin\UserController;
 use Warext\MinecraftWeb\Controllers\Admin\RoleController;
 use Warext\MinecraftWeb\Controllers\Admin\WalletController;
+use Warext\MinecraftWeb\Controllers\Admin\LanguageController;
 use Warext\MinecraftWeb\Http\Middleware\AuthMiddleware;
 use Warext\MinecraftWeb\Http\Middleware\CsrfMiddleware;
 use Warext\MinecraftWeb\Http\Middleware\PermissionMiddleware;
@@ -43,7 +44,8 @@ return static function (
     AuthMiddleware $auth,
     CsrfMiddleware $csrf,
     AuthService $authService,
-    PermissionService $permissions
+    PermissionService $permissions,
+    LanguageController $languages
 ): void {
     $admin = new PermissionMiddleware($authService, $permissions, 'admin.access');
     $view = new PermissionMiddleware($authService, $permissions, 'users.view');
@@ -85,6 +87,7 @@ $storeManage = new PermissionMiddleware(
     $themesManage = new PermissionMiddleware($authService, $permissions, 'themes.manage');
     $updatesManage = new PermissionMiddleware($authService, $permissions, 'updates.manage');
     $backupsManage = new PermissionMiddleware($authService, $permissions, 'backups.manage');
+    $languageManage = new PermissionMiddleware($authService, $permissions, 'settings.languages.manage');
 
     $router->group(
         ['prefix' => '/admin', 'middleware' => [$auth, $admin]],
@@ -119,13 +122,19 @@ $storeManage = new PermissionMiddleware(
             $settingsManage,
             $themesManage,
             $updatesManage,
-            $backupsManage
+            $backupsManage,
+            $languages,
+            $languageManage
         ): void {
             $router->get('', [$dashboard, 'index'], 'admin.dashboard');
             $router->get('/audit', [$system, 'audit'], 'admin.audit', [$auditView]);
             $router->get('/logs', [$system, 'logs'], 'admin.logs', [$systemManage]);
             $router->get('/system/health', [$system, 'health'], 'admin.system.health', [$systemManage]);
             $router->get('/settings', [$system, 'settings'], 'admin.settings', [$settingsManage]);
+            $router->get('/languages', [$languages, 'index'], 'admin.languages', [$languageManage]);
+            $router->post('/languages', [$languages, 'install'], 'admin.languages.install', [$languageManage, $csrf]);
+            $router->get('/languages/template', [$languages, 'template'], 'admin.languages.template', [$languageManage]);
+            $router->post('/languages/{locale}/remove', [$languages, 'remove'], 'admin.languages.remove', [$languageManage, $csrf]);
             $router->post('/settings', [$system, 'saveSettings'], 'admin.settings.save', [$settingsManage, $csrf]);
             $router->post('/settings/module', [$system, 'setModule'], 'admin.settings.module', [$settingsManage, $csrf]);
             $router->get('/themes', [$system, 'themes'], 'admin.themes', [$themesManage]);

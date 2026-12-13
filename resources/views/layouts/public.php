@@ -159,13 +159,13 @@ $bodyClassNames = array_values(array_unique(array_filter($bodyClassNames, 'is_st
 $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchars(implode(' ', $bodyClassNames), ENT_QUOTES, 'UTF-8') . '"';
 ?>
 <!doctype html>
-<html lang="tr" data-theme="<?= htmlspecialchars((string) ($theme['key'] ?? 'default'), ENT_QUOTES, 'UTF-8') ?>" data-theme-preview="<?= !empty($theme['is_preview']) ? '1' : '0' ?>" data-theme-motion="<?= htmlspecialchars($runtimeMotion, ENT_QUOTES, 'UTF-8') ?>" data-theme-texture="<?= htmlspecialchars($runtimeTexture, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode="<?= htmlspecialchars($runtimeMode, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-policy="<?= htmlspecialchars($runtimeModePolicy, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-default="<?= htmlspecialchars($runtimeModeDefault, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-user-choice="<?= $runtimeModeUserChoice ? '1' : '0' ?>" data-card-border="<?= htmlspecialchars($cardBorder, ENT_QUOTES, 'UTF-8') ?>" data-card-shadow="<?= htmlspecialchars($cardShadow, ENT_QUOTES, 'UTF-8') ?>" data-card-hover="<?= htmlspecialchars($cardHover, ENT_QUOTES, 'UTF-8') ?>" data-card-media-ratio="<?= htmlspecialchars($cardMediaRatio, ENT_QUOTES, 'UTF-8') ?>" style="<?= htmlspecialchars($runtimeCssVariables, ENT_QUOTES, 'UTF-8') ?>">
+<html lang="<?= htmlspecialchars((string) ($locale ?? 'tr'), ENT_QUOTES, 'UTF-8') ?>" dir="<?= htmlspecialchars((string) (array_column($availableLocales ?? [], 'direction', 'code')[$locale ?? 'tr'] ?? 'ltr'), ENT_QUOTES, 'UTF-8') ?>" data-theme="<?= htmlspecialchars((string) ($theme['key'] ?? 'default'), ENT_QUOTES, 'UTF-8') ?>" data-theme-preview="<?= !empty($theme['is_preview']) ? '1' : '0' ?>" data-theme-motion="<?= htmlspecialchars($runtimeMotion, ENT_QUOTES, 'UTF-8') ?>" data-theme-texture="<?= htmlspecialchars($runtimeTexture, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode="<?= htmlspecialchars($runtimeMode, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-policy="<?= htmlspecialchars($runtimeModePolicy, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-default="<?= htmlspecialchars($runtimeModeDefault, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-user-choice="<?= $runtimeModeUserChoice ? '1' : '0' ?>" data-card-border="<?= htmlspecialchars($cardBorder, ENT_QUOTES, 'UTF-8') ?>" data-card-shadow="<?= htmlspecialchars($cardShadow, ENT_QUOTES, 'UTF-8') ?>" data-card-hover="<?= htmlspecialchars($cardHover, ENT_QUOTES, 'UTF-8') ?>" data-card-media-ratio="<?= htmlspecialchars($cardMediaRatio, ENT_QUOTES, 'UTF-8') ?>" style="<?= htmlspecialchars($runtimeCssVariables, ENT_QUOTES, 'UTF-8') ?>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1e88d2">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="manifest" href="/manifest/<?= rawurlencode((string) ($locale ?? 'tr')) ?>.webmanifest">
   <?php if (($theme['key'] ?? '') === 'nameless-revamp' && empty($showMemberSidebar)): ?><link rel="preload" as="image" href="/assets/illustrations/hero-modern.webp" fetchpriority="high"><?php endif; ?>
   <link rel="icon" type="image/png" href="/assets/brand/warext-server-logo-v1.png">
   <link rel="apple-touch-icon" href="/assets/brand/warext-server-logo-v1.png">
@@ -285,6 +285,7 @@ $globalHeroServerAddress = is_array($serverStatus ?? null) && is_string($serverS
 <div class="ui-toast-region" data-toast-region aria-live="polite" aria-atomic="false"></div>
 <?= $this->render('components.cookie-consent', get_defined_vars()) ?>
 <?php foreach (($theme['scripts'] ?? []) as $themeScript): ?><script src="<?= htmlspecialchars((string) $themeScript, ENT_QUOTES, 'UTF-8') ?>" defer></script><?php endforeach; ?>
+<?php if (($locale ?? 'tr') !== 'tr'): ?><script>window.WarextClientTranslations = <?= json_encode($clientTranslations ?? [], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script><?php endif; ?>
 <script src="/assets/app.js?v=<?= rawurlencode($jsVersion) ?>" defer></script>
 <script src="/assets/cookie-consent.js?v=<?= rawurlencode($coreAssetVersion('assets/cookie-consent.js')) ?>" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>

@@ -9,6 +9,7 @@ use Warext\MinecraftWeb\Controllers\Web\PaymentController;
 use Warext\MinecraftWeb\Controllers\Web\StoreController;
 use Warext\MinecraftWeb\Controllers\Web\ThemeAssetController;
 use Warext\MinecraftWeb\Controllers\Web\WalletController;
+use Warext\MinecraftWeb\Controllers\Web\LocaleController;
 use Warext\MinecraftWeb\Http\Middleware\AuthMiddleware;
 use Warext\MinecraftWeb\Http\Middleware\CsrfMiddleware;
 use Warext\MinecraftWeb\Routing\Router;
@@ -23,10 +24,13 @@ return static function (
     WalletController $wallet,
     InventoryController $inventory,
     PaymentController $payments,
+    LocaleController $locale,
     AuthMiddleware $auth,
     CsrfMiddleware $csrf
 ): void {
     $router->get('/theme-asset', [$themeAssets, 'show'], 'theme.asset');
+    $router->get('/dil/{locale}', [$locale, 'choose'], 'locale.choose');
+    $router->get('/manifest/{locale}.webmanifest', [$locale, 'manifest'], 'locale.manifest');
     $router->get('/login', [$controller, 'loginForm'], 'auth.login');
     $router->post('/login', [$controller, 'login'], 'auth.login.submit', [$csrf]);
     $router->get('/login/tfa', [$controller, 'twoFactorLoginForm'], 'auth.tfa.login');

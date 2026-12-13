@@ -18,6 +18,7 @@ use Warext\MinecraftWeb\Controllers\Admin\SystemController;
 use Warext\MinecraftWeb\Controllers\Admin\UpdateController as AdminUpdateController;
 use Warext\MinecraftWeb\Controllers\Admin\UserController as AdminUserController;
 use Warext\MinecraftWeb\Controllers\Admin\RoleController as AdminRoleController;
+use Warext\MinecraftWeb\Controllers\Admin\LanguageController as AdminLanguageController;
 use Warext\MinecraftWeb\Controllers\Admin\WalletController as AdminWalletController;
 use Warext\MinecraftWeb\Controllers\HealthController;
 use Warext\MinecraftWeb\Controllers\Api\ApiV1Controller;
@@ -34,6 +35,8 @@ use Warext\MinecraftWeb\Controllers\Web\PaymentController;
 use Warext\MinecraftWeb\Controllers\Web\StoreController;
 use Warext\MinecraftWeb\Controllers\Web\ThemeAssetController;
 use Warext\MinecraftWeb\Controllers\Web\WalletController;
+use Warext\MinecraftWeb\Controllers\Web\LocaleController;
+use Warext\MinecraftWeb\Services\Localization\LocalePackManager;
 use Warext\MinecraftWeb\Core\Application;
 use Warext\MinecraftWeb\Database\DatabaseManager;
 use Warext\MinecraftWeb\Http\Middleware\AuthMiddleware;
@@ -377,7 +380,8 @@ $themes = new ThemeManager(
     $themeAssets,
     $themeStudio
 );
-$views = new ViewRenderer($basePath . '/resources/views', $themeViews);
+$localePacks = new LocalePackManager($basePath);
+$views = new ViewRenderer($basePath . '/resources/views', $themeViews, $localePacks);
 $themeAssetController = new ThemeAssetController($themeAssets);
 $homepageService = new HomepageService(
     $pdo,
@@ -420,7 +424,8 @@ $shell = new ShellContext(
     $carts,
     $wallets,
     $users,
-    $pdo
+    $pdo,
+    $localePacks
 );
 $views->setSharedProvider(static fn(): array => $shell->build());
 
@@ -571,6 +576,7 @@ $adminRoleController = new AdminRoleController(
     $views,
     $csrf
 );
+$adminLanguageController = new AdminLanguageController($localePacks, $views, $csrf);
 $dashboardController = new DashboardController(
     $views,
     $adminOperations,
@@ -743,6 +749,7 @@ $router->post(
 );
 
 $webRoutes = require $basePath . '/routes/web.php';
+$localeController = new LocaleController($localePacks);
 $webRoutes(
     $router,
     $themeAssetController,
@@ -753,6 +760,7 @@ $webRoutes(
     $walletController,
     $inventoryController,
     $paymentController,
+    $localeController,
     $authMiddleware,
     $csrfMiddleware
 );
@@ -781,7 +789,8 @@ $adminRoutes(
     $authMiddleware,
     $csrfMiddleware,
     $authService,
-    $permissions
+    $permissions,
+    $adminLanguageController
 );
 
 

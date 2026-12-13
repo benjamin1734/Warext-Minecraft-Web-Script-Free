@@ -3,17 +3,22 @@ declare(strict_types=1);
 
 namespace Warext\MinecraftWeb\View;
 
+use Warext\MinecraftWeb\Services\Localization\Translator;
+use Warext\MinecraftWeb\Services\Localization\LocalePackManager;
 use Warext\MinecraftWeb\View\Theme\ThemeViewResolver;
 
 final class ViewRenderer
 {
     private ?\Closure $sharedProvider = null;
     private ?string $renderThemeKey = null;
+    private readonly LocalePackManager $locales;
 
     public function __construct(
         private readonly string $basePath,
-        private readonly ?ThemeViewResolver $themeViews = null
+        private readonly ?ThemeViewResolver $themeViews = null,
+        ?LocalePackManager $locales = null
     ) {
+        $this->locales = $locales ?? new LocalePackManager(dirname($basePath, 2));
     }
 
     public function setSharedProvider(\Closure $provider): void
@@ -36,8 +41,10 @@ final class ViewRenderer
                     ->format($dateOnly ? 'd.m.Y' : 'd.m.Y H:i');
             }
 
+            $requestedLocale = $_COOKIE['warext_locale'] ?? 'tr';
+            $locale = is_string($requestedLocale) && $this->locales->supports($requestedLocale) ? str_replace('-', '_', $requestedLocale) : 'tr_TR';
             $formatter = new \IntlDateFormatter(
-                'tr_TR',
+                $locale,
                 \IntlDateFormatter::MEDIUM,
                 $dateOnly ? \IntlDateFormatter::NONE : \IntlDateFormatter::SHORT,
                 $timezone
@@ -88,7 +95,12 @@ final class ViewRenderer
         ob_start();
         require $file;
 
-        return (string) ob_get_clean();
+        $output = (string) ob_get_clean();
+        $requestedLocale = $_COOKIE['warext_locale'] ?? 'tr';
+        if (is_string($requestedLocale) && $this->locales->supports($requestedLocale)) {
+            $output = (new Translator($requestedLocale, $this->locales))->translateHtml($output);
+        }
+        return $output;
     }
 
     /** @param array<string,mixed> $data */

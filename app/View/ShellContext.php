@@ -12,6 +12,8 @@ use Warext\MinecraftWeb\Repositories\SettingsRepository;
 use Warext\MinecraftWeb\Repositories\UserRepository;
 use Warext\MinecraftWeb\Repositories\WalletRepository;
 use Warext\MinecraftWeb\Services\PermissionService;
+use Warext\MinecraftWeb\Services\Localization\LocalePackManager;
+use Warext\MinecraftWeb\Services\Localization\Translator;
 
 final class ShellContext
 {
@@ -30,13 +32,17 @@ final class ShellContext
         private readonly CartRepository $carts,
         private readonly WalletRepository $wallets,
         private readonly UserRepository $users,
-        private readonly \PDO $pdo
+        private readonly \PDO $pdo,
+        private readonly LocalePackManager $locales
     ) {
     }
 
     /** @return array<string,mixed> */
     public function build(): array
     {
+        $requestedLocale = $_COOKIE['warext_locale'] ?? 'tr';
+        $locale = is_string($requestedLocale) && $this->locales->supports($requestedLocale) ? $requestedLocale : 'tr';
+        $translator = new Translator($locale, $this->locales);
         $user = $this->auth->currentUser();
         $userId = $this->auth->currentUserId();
         $server = $this->minecraftServers->primaryPublic();
@@ -151,6 +157,10 @@ final class ShellContext
             ];
 
         return [
+            'locale' => $locale,
+            'availableLocales' => $this->locales->available(),
+            't' => static fn(string $source): string => $translator->translate($source),
+            'clientTranslations' => $translator->clientMessages(),
             'siteName' => trim((string) ($themeBranding['brand_full'] ?? '')) !== ''
                 ? (string) $themeBranding['brand_full']
                 : ($this->settings->get('site', 'name', 'Warext Minecraft') ?? 'Warext Minecraft'),

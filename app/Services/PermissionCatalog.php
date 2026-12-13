@@ -89,6 +89,7 @@ final class PermissionCatalog
             'minecraft.queue.process' => 'Bekleyen komut kuyruğu işlerini çalıştırır.',
             'settings.view' => 'Genel site ayarlarını görüntüler.',
             'settings.edit' => 'Genel site ayarlarını değiştirir.',
+            'settings.languages.manage' => 'Dahili dilleri ve harici JSON çeviri paketlerini yönetir.',
             'modules.toggle' => 'Paneldeki modülleri açar veya kapatır.',
             'themes.view' => 'Yüklü temaları ve tema ayarlarını görüntüler.',
             'themes.customize' => 'Tema taslağını ve görünüm ayarlarını düzenler.',

@@ -55,6 +55,7 @@ $groups = [
     ],
     'Yapılandırma' => [
         ['label'=>'Ayarlar','href'=>'/admin/settings','icon'=>'edit-3','permission'=>'settings.view'],
+        ['label'=>'Diller ve Çeviriler','href'=>'/admin/languages','icon'=>'globe','permission'=>'settings.languages.manage'],
         ['label'=>'Theme Studio','href'=>'/admin/themes','icon'=>'sparkles','permission'=>'themes.view'],
         ['label'=>'Ana Sayfa Builder','href'=>'/admin/homepage','icon'=>'folder','permission'=>'homepage.manage'],
         ['label'=>'Permission QA','href'=>'/admin/permissions/qa','icon'=>'shield','permission'=>'permissions.catalog.view'],
@@ -111,7 +112,7 @@ if ($displayName === '') {
 $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
 ?>
 <!doctype html>
-<html lang="tr" data-theme="<?= htmlspecialchars((string) ($theme['key'] ?? 'default'), ENT_QUOTES, 'UTF-8') ?>" style="<?= htmlspecialchars((string) ($theme['css_variables'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+<html lang="<?= htmlspecialchars((string) ($locale ?? 'tr'), ENT_QUOTES, 'UTF-8') ?>" dir="<?= htmlspecialchars((string) (array_column($availableLocales ?? [], 'direction', 'code')[$locale ?? 'tr'] ?? 'ltr'), ENT_QUOTES, 'UTF-8') ?>" data-theme="<?= htmlspecialchars((string) ($theme['key'] ?? 'default'), ENT_QUOTES, 'UTF-8') ?>" style="<?= htmlspecialchars((string) ($theme['css_variables'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -176,6 +177,7 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
         </nav>
       </div>
       <div class="admin-v3-topbar__actions">
+        <details class="admin-locale-menu"><summary class="btn" aria-label="Dil seç">🌐 <?= htmlspecialchars(strtoupper((string) ($locale ?? 'tr')), ENT_QUOTES, 'UTF-8') ?></summary><div class="admin-locale-menu__items"><?php foreach (($availableLocales ?? []) as $availableLocale): if (!is_array($availableLocale)) continue; $code=(string)($availableLocale['code']??'tr'); ?><a lang="<?= htmlspecialchars($code, ENT_QUOTES, 'UTF-8') ?>" href="/dil/<?= rawurlencode($code) ?>?return_to=<?= rawurlencode((string) ($currentPath ?? '/admin')) ?>"><?= htmlspecialchars((string)($availableLocale['native_name']??$code), ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?></div></details>
         <?php foreach ($pageActions as $action):
           if (!is_array($action)) continue;
           $permission=(string)($action['permission']??'admin.access');
@@ -192,6 +194,7 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
     <main id="admin-content" class="admin-v3-content" tabindex="-1"><?= $content ?></main>
   </div>
 </div>
+<?php if (($locale ?? 'tr') !== 'tr'): ?><script>window.WarextClientTranslations = <?= json_encode($clientTranslations ?? [], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script><?php endif; ?>
 <script src="/assets/app.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app.js') ?: 0)) ?>" defer></script>
 </body>
 </html>

@@ -111,6 +111,7 @@ foreach ($accountNav as $accountItem) {
           <span class="header-action-label">Topluluk</span>
         </a>
       <?php endif; ?>
+      <details class="header-locale-menu"><summary class="header-icon-action header-language-action" aria-label="Dil seç">🌐 <?= htmlspecialchars(strtoupper((string) ($locale ?? 'tr')), ENT_QUOTES, 'UTF-8') ?></summary><div class="header-locale-menu__items"><?php foreach (($availableLocales ?? []) as $availableLocale): if (!is_array($availableLocale)) continue; $code=(string)($availableLocale['code']??'tr'); ?><a lang="<?= htmlspecialchars($code, ENT_QUOTES, 'UTF-8') ?>" href="/dil/<?= rawurlencode($code) ?>?return_to=<?= rawurlencode((string) ($currentPath ?? '/')) ?>"><?= htmlspecialchars((string)($availableLocale['native_name']??$code), ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?></div></details>
       <?php if ($showModeToggle): ?>
         <button class="header-icon-action theme-mode-toggle" type="button" data-theme-mode-toggle aria-label="Tema modunu değiştir" title="Tema modunu değiştir">
           <span class="theme-mode-icon theme-mode-icon--light" aria-hidden="true"><?= $this->render('components.ui.icon', ['name' => 'sun']) ?></span>

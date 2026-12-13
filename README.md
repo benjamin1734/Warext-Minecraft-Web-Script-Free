@@ -2,6 +2,8 @@
 
 Ücretsiz, kendi sunucuna kurulan Minecraft topluluk sitesi ve mağaza altyapısı.
 
+Arayüz Türkçe ve İngilizce dahili kataloglarla gelir. Yönetim panelindeki **Diller ve Çeviriler** bölümünden JSON şablonunu indirip harici dil paketleri yükleyebilirsin; bu işlem uygulama PHP dosyalarını çalıştırmaz.
+
 ## Özellikler
 
 - Hesap kaydı, giriş, e-posta doğrulama, parola sıfırlama ve iki adımlı doğrulama

@@ -23,7 +23,7 @@ final class ProFeatureCatalog
             'luckperms' => ['name' => 'LuckPerms eşitlemesi', 'description' => 'Site rolleri ile LuckPerms gruplarının eşitlenmesini sağlar.'],
             'advanced-support' => ['name' => 'Gelişmiş destek araçları', 'description' => 'Mağaza ve topluluk iş akışları için ek yönetim seçenekleri sunar.'],
             'payments' => ['name' => 'Ödeme sağlayıcıları', 'description' => 'iyzico, PayTR, Stripe ve PayPal arasından uygun sağlayıcıları yapılandırıp tek bir firmaya bağlı kalmadan ödeme almanı sağlar.'],
-            'languages' => ['name' => 'Çoklu dil desteği', 'description' => 'Birden fazla dil seçeneği yakında Warext Pro’ya eklenecek.'],
+            'languages' => ['name' => 'Geniş dahili dil kataloğu', 'description' => 'Türkçe ve İngilizceye ek Warext tarafından sunulan dahili dil kataloglarını kullanır.'],
             'themes' => ['name' => 'Gelişmiş temalar', 'description' => 'Desteklenen ücretsiz veya ücretli tema paketlerini yüklemeyi ve özel tema eklemeyi sağlar.'],
         ];
     }
