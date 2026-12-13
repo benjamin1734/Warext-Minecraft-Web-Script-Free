@@ -43,6 +43,59 @@ $assert($translator->translate('8 yorum') === '8 comments', 'English catalogue t
 $assert($translator->translate('0 tepki') === '0 reactions', 'English catalogue translates zero reaction counts');
 $assert($translator->translate('1 tepki') === '1 reaction', 'English catalogue uses the singular reaction count');
 $assert($translator->translate('8 tepki') === '8 reactions', 'English catalogue translates variable reaction counts');
+$assert(
+    str_contains($translator->translateHtml('<form data-confirm="Bu mesajı silmek istediğine emin misin?">'), 'data-confirm="Are you sure you want to delete this post?"'),
+    'English catalogue translates confirmation data attributes used by JavaScript'
+);
+$assert(
+    str_contains($translator->translateHtml('<button data-copy-label="IP Kopyala">'), 'data-copy-label="Copy IP"'),
+    'English catalogue translates copy-label data attributes used by JavaScript'
+);
+$assert(
+    str_contains($translator->translateHtml('<form data-confirm="Yönetici rolü silinsin mi? Bu işlem geri alınamaz.">'), 'data-confirm="Delete the Yönetici role? This cannot be undone."'),
+    'English catalogue translates interpolated role-delete confirmation text'
+);
+$confirmationMessages = [
+    'Takip ettiğin tüm konuları bırakmak istiyor musun?',
+    'Sepetindeki tüm ürünler ve uygulanan kupon kaldırılacak. Devam edilsin mi?',
+    'İki aşamalı doğrulamayı kapatmak istediğine emin misin?',
+    'Bu cihaz dahil tüm Beni Hatırla erişimleri kapatılacak. Devam edilsin mi?',
+    'Bu üçüncü taraf tema paketini kaldırmak istiyor musun?',
+    'Yayınlanmamış tüm tema değişiklikleri geri alınacak.',
+    'Tema ayarları paket varsayılanlarına dönecek.',
+    'Bu tema güncellemesini yedek kopyadan geri yüklemek istiyor musun?',
+    'Konu moderasyon işlemi uygulanacak. Devam edilsin mi?',
+    'Rapor kuyruğu kaydı kapatılacak. Devam edilsin mi?',
+    'Raporlanan mesaj silinecek. Bu işlem moderasyon günlüğüne yazılır. Devam edilsin mi?',
+    'Başvurunun inceleme durumu güncellenecek. Devam edilsin mi?',
+    'Seçili yorumların görünürlüğü toplu olarak değiştirilecek. Devam edilsin mi?',
+    'Seçili kayıtlar güncellenecek. Devam edilsin mi?',
+    'Kupon silinecek. Geçmiş kullanım kayıtları korunur. Devam edilsin mi?',
+    'Bu ödeme için iade işlemi başlatılacak. Bu işlem geri alınamayabilir. Devam edilsin mi?',
+    'Sipariş durumu değiştirilecek. Devam edilsin mi?',
+    'Ödemesi alınmış siparişin eksik teslim handoff kaydı yeniden oluşturulacak. Devam edilsin mi?',
+    'Kullanıcı bakiyesi doğrudan değiştirilecek ve audit kaydı oluşacak. Devam edilsin mi?',
+    'Kullanıcı cüzdanına bonus eklenecek. Devam edilsin mi?',
+    'Sunucu kaydı silinecek. Ürün veya kuyruk ilişkileri nedeniyle işlem reddedilebilir. Devam edilsin mi?',
+    'Kampanya silinecek. Devam edilsin mi?',
+    'Bu ürün görseli silinecek. Devam edilsin mi?',
+    'Ürün silinecek. Sipariş geçmişi nedeniyle işlem reddedilebilir. Devam edilsin mi?',
+    'Kategori silinecek. Ürün ilişkileri nedeniyle işlem reddedilebilir. Devam edilsin mi?',
+    'Bu kullanıcının aktif banı kaldırılacak. Devam edilsin mi?',
+    'Bu kullanıcı site erişiminden kısıtlanacak. Devam edilsin mi?',
+    'Yeni manuel backup oluşturulacak. Devam edilsin mi?',
+    'Staging paketi üretim dosyalarına uygulanacak. Devam edilsin mi?',
+    'Bu güncelleme rollback edilecek. Devam edilsin mi?',
+    'Site homepage override silinecek ve aktif tema varsayılanına dönülecek. Devam edilsin mi?',
+    'Modül durumu değiştirilecek. İlgili sayfalar ve işlemler bu durumdan etkilenecek. Devam edilsin mi?',
+    'Minecraft sunucusunda önceki komutun çalışıp çalışmadığını kontrol et. Tekrar denemek aynı komutu yeniden gönderebilir. Yine de yeniden denensin mi?',
+    'Önceki Minecraft komutlarının sunucuda çalışıp çalışmadığını kontrol et. Yeniden denemek bazı komutları tekrar gönderebilir. Devam edilsin mi?',
+    'Bu teslimat işi iptal edilecek. Devam edilsin mi?',
+    'Bu teslimat ve tamamlanmamış işleri iptal edilecek. Devam edilsin mi?',
+];
+foreach ($confirmationMessages as $message) {
+    $assert($translator->translate($message) !== $message, 'English catalogue translates a confirmation prompt');
+}
 
 $mappedAssets = [
     '/assets/illustrations/rank-mvp-v3.png' => '/assets/illustrations/rank-mvp-v3.webp',

@@ -155,7 +155,7 @@ REGEX;
         }, $html) ?? $html;
 
         return preg_replace_callback(
-            '/\b(placeholder|title|aria-label|alt)\s*=\s*(["\'])(.*?)\2/isu',
+            '/\b(placeholder|title|aria-label|alt|data-confirm|data-copy-label)\s*=\s*(["\'])(.*?)\2/isu',
             function (array $match): string {
                 $source = html_entity_decode((string) $match[3], ENT_QUOTES | ENT_HTML5, 'UTF-8');
                 $translated = $this->translate($source);

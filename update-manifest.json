@@ -1,27 +1,29 @@
 {
-    "package_type": "update",
-    "product": "warext-minecraft-web-script-free",
-    "manifest_version": 1,
-    "generated_at": "2026-12-13T09:40:15Z",
-    "delete": [],
-    "from": "1.0.24",
-    "to": "1.0.25",
-    "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
-    "migrations": [],
-    "files": [
-        "VERSION",
-        "docs/releases/1.0.25.md",
-        "release-manifest.json",
-        "resources/lang/en-completion.php",
-        "tests/free-edition.php",
-        "tests/run.php"
-    ],
-    "checksums": {
-        "VERSION": "79c1c2fe97b71ef1d5c5dd85eb7af3711a1a74dc05c1ca3aeb63dcc6c8d440d6",
-        "docs/releases/1.0.25.md": "7625fe0179e55460fcd093ca04d4fbc1eab77d040ab33f462ae1570a34e918af",
-        "release-manifest.json": "de36aeea25e82c1b99dc04f0161343b6c37de32463e4d57d0e30f5d0f906144f",
-        "resources/lang/en-completion.php": "5e2f6ea2e4f0dfc2ca342073406f1943d58728b0755ceb5708b06d7252266a27",
-        "tests/free-edition.php": "dce795d43736f57cc2aee62428e40a80a2e6c852116ff190d25b4611008258fa",
-        "tests/run.php": "8c310fb651ff201d7e46f9579c6e5b50805ba631819c5aad2bd12bb15bdad72b"
-    }
+  "package_type": "update",
+  "product": "warext-minecraft-web-script-free",
+  "manifest_version": 1,
+  "generated_at": "2026-12-13T15:29:19Z",
+  "delete": [],
+  "from": "1.0.25",
+  "to": "1.0.26",
+  "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
+  "migrations": [],
+  "files": [
+    "VERSION",
+    "app/Services/Localization/Translator.php",
+    "docs/audits/1.1.672-and-free-1.0.26-review.md",
+    "docs/releases/1.0.26.md",
+    "release-manifest.json",
+    "resources/lang/en-completion.php",
+    "tests/run.php"
+  ],
+  "checksums": {
+    "VERSION": "b355d874a16534088e84fbc6f520d01ebc6947671b699a56d68f3aadde56f6f5",
+    "app/Services/Localization/Translator.php": "4de1f342458a34805b0039d1f6be8809e0c48a813e5678d2394061e75cd51ff4",
+    "docs/audits/1.1.672-and-free-1.0.26-review.md": "315ac51b14655155e916e62ce8972f5fedaa292d09420618ad8a4df0afeed011",
+    "docs/releases/1.0.26.md": "f75ca3ad4f8a925074853f6f696401fa7899c08098f5098c641a7c6619331c59",
+    "release-manifest.json": "54b6cf2906db7419c402390127ea476000ce9bcf126f392f25abd02eab94ce75",
+    "resources/lang/en-completion.php": "61bb7d0c4a102bc7f53480dd2635dc55c22819317fcac3e07f5ed2b3717a11ab",
+    "tests/run.php": "c384b11a269ed99d18c7845f1030c4c82ff3c2cc3d2bdc1d91f9444a67c1d36a"
+  }
 }
