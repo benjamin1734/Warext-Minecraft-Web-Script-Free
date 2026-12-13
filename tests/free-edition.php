@@ -27,7 +27,15 @@ $assert(!str_contains($adminRoutes, "'/extensions/package/install'"), 'Free edit
 $assert(!is_dir($basePath . '/app/Extensions'), 'Free edition ships no extension runtime loader');
 $assert(!str_contains($themePage, 'action="/admin/themes/package/install"'), 'Free edition exposes no theme-install upload form');
 $assert(str_contains($themePage, 'Yeni tema paketi ekleme bu sürümde kapalıdır'), 'Theme limit is explained in the admin panel');
-$assert(!is_dir($basePath . '/resources/lang'), 'Free edition does not include multilingual resources');
+$languageDirectory = $basePath . '/resources/lang';
+$builtInLanguages = is_dir($languageDirectory)
+    ? array_values(array_map('basename', glob($languageDirectory . '/*.php') ?: []))
+    : [];
+sort($builtInLanguages);
+$assert(
+    $builtInLanguages === ['en-client.php', 'en-completion.php', 'en.php', 'tr.php'],
+    'Free edition includes only Turkish and English built-in language catalogues'
+);
 
 $freePermissions = array_keys(\Warext\MinecraftWeb\Services\PermissionCatalog::all());
 $paidPermissionPrefixes = [

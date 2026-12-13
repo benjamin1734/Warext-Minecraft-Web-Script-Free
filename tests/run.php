@@ -35,6 +35,14 @@ $assert(
     CssMinifier::minify('/* remove */ .box { color: red; }') === '.box{color:red;}',
     'ordinary comments are removed'
 );
+$translator = new \Warext\MinecraftWeb\Services\Localization\Translator('en');
+$assert($translator->translate('Foruma Git') === 'Go to the forum', 'English catalogue translates capitalized forum links');
+$assert($translator->translate('0 yorum') === '0 comments', 'English catalogue translates zero comment counts');
+$assert($translator->translate('1 yorum') === '1 comment', 'English catalogue uses the singular comment count');
+$assert($translator->translate('8 yorum') === '8 comments', 'English catalogue translates variable comment counts');
+$assert($translator->translate('0 tepki') === '0 reactions', 'English catalogue translates zero reaction counts');
+$assert($translator->translate('1 tepki') === '1 reaction', 'English catalogue uses the singular reaction count');
+$assert($translator->translate('8 tepki') === '8 reactions', 'English catalogue translates variable reaction counts');
 
 $mappedAssets = [
     '/assets/illustrations/rank-mvp-v3.png' => '/assets/illustrations/rank-mvp-v3.webp',
