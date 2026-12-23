@@ -113,3 +113,48 @@ html[data-theme-mode="dark"] main .auth-v2 :is(.auth-v2__input-field, .auth-v2__
 html[data-theme-mode="dark"] main .auth-v2 .auth-v2__password-toggle,
 html[data-theme-mode="dark"] main .auth-v2 .auth-v2__field-icon { color: #b8c8d8; }
 html[data-theme-mode="dark"] main .auth-v2 :is(.auth-v2__login-options a, .auth-v2__switch a) { color: #80c7ff; }
+
+/* Keep language controls and status labels aligned in both header variants. */
+html .header-locale-menu > summary.header-language-action {
+  display: inline-flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: 60px !important;
+  min-width: 60px !important;
+  max-width: 60px !important;
+  height: 44px;
+  padding: 0 5px !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+.header-language-action__icon, .header-language-action__code {
+  display: block;
+  flex: 0 0 auto;
+  line-height: 1;
+}
+.header-language-action__icon { font-size: 17px; }
+.header-language-action__code { font-size: 13px; font-weight: 700; }
+.ui-server-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: .55rem;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+  padding: .45rem .75rem;
+}
+.ui-server-badge > .ui-server-dot { flex: 0 0 .62rem; }
+.ui-server-badge > strong {
+  display: block;
+  min-width: 0;
+  font-size: .9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .ui-server-badge { padding: .4rem .65rem; }
+}

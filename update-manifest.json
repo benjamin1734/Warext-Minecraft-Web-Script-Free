@@ -2,26 +2,26 @@
     "package_type": "update",
     "product": "warext-minecraft-web-script-free",
     "manifest_version": 1,
-    "generated_at": "2026-12-23T08:47:02+00:00",
+    "generated_at": "2026-12-23T10:49:20+00:00",
     "delete": [],
-    "from": "1.0.27",
-    "to": "1.0.28",
+    "from": "1.0.28",
+    "to": "1.0.29",
     "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
     "migrations": [],
     "files": [
         "VERSION",
-        "docs/releases/1.0.28.md",
-        "install/index.php",
-        "install/storage-directories.php",
+        "docs/releases/1.0.29.md",
+        "public/assets/mobile-layout.css",
         "release-manifest.json",
-        "tests/install-storage.php"
+        "resources/views/components/member-app-header.php",
+        "resources/views/components/navbar.php"
     ],
     "checksums": {
-        "VERSION": "497165511148a62a6815b0fc5cfe626b8909d8d3a6a31b9470820a37096f2310",
-        "docs/releases/1.0.28.md": "a5fb5e1a9821fd014e8c5e3f8bbd88af3130cd6b23e9b049a63475683beb9ee1",
-        "install/index.php": "8a974f43448a953f577888cc78e37320c5908b3585bde21a2aa62e073cb025c0",
-        "install/storage-directories.php": "bbc5e4afba1c554ea64e2ed02c13107449aa53438363b5744318789fa66a858d",
-        "release-manifest.json": "6344bb231548733a17387b5272addcee3c7433efb06c6cb5cbea58fae2343409",
-        "tests/install-storage.php": "749e97b0d5d20d24c40a55a215d26f168fe75aaf170508fcc504360a95c8e924"
+        "VERSION": "0e887dd135a865254dda6079a7ffdba2b348cb74831596702a01cde250a392f8",
+        "docs/releases/1.0.29.md": "c17d3280419c3c4fb92bca029801be2d9cc3c00394f2ec6748e7bbd8ce56014b",
+        "public/assets/mobile-layout.css": "4ee131fb24af7103bcdafc83afe2af0000603ee5cd4026d8edbb169cdddf75cc",
+        "release-manifest.json": "3b6f54904c6ad5577b415eccff8a04dd4a43c8b384b05e226a591af5b029a0e9",
+        "resources/views/components/member-app-header.php": "30998709323845ce381bef6c40ae47641cfd61aea213a6b6f69be67309c63428",
+        "resources/views/components/navbar.php": "448a1582ab5160ba954fdb099f840f396122e0537c57b034d6f132e4fef2360b"
     }
 }
