@@ -67,6 +67,13 @@
           "label": "Tam marka adı",
           "default": "Warext Minecraft",
           "max_length": 80
+        },
+        {
+          "key": "branding.tagline",
+          "type": "text",
+          "label": "Alt bilgi marka açıklaması",
+          "default": "",
+          "max_length": 160
         }
       ]
     },
@@ -414,6 +421,39 @@
       "label": "Tüm sayfalar için slider",
       "description": "Ana sayfa dahil tüm genel sayfalarda ortak kullanılan dönen slider. Slaytları buradan bir kez düzenle.",
       "settings": [
+        {
+          "key": "global_hero.show",
+          "type": "toggle",
+          "label": "Karşılama sliderını göster",
+          "default": true
+        },
+        {
+          "key": "global_hero.eyebrow",
+          "type": "text",
+          "label": "Karşılama üst etiketi",
+          "default": "",
+          "max_length": 100,
+          "help": "Boş bırakılırsa site adı kullanılır."
+        },
+        {
+          "key": "global_hero.show_eyebrow",
+          "type": "toggle",
+          "label": "Üst etiketi göster",
+          "default": true
+        },
+        {
+          "key": "global_hero.show_server",
+          "type": "toggle",
+          "label": "Sunucu durum kartını göster",
+          "default": true
+        },
+        {
+          "key": "global_hero.server_label",
+          "type": "text",
+          "label": "Sunucu durum kartı başlığı",
+          "default": "",
+          "max_length": 80
+        },
         {
           "key": "global_hero.slide_1_title",
           "type": "text",
@@ -788,6 +828,41 @@
           "type": "url",
           "label": "Düğme bağlantısı",
           "default": "/register"
+        },
+        {
+          "key": "footer.discover_label",
+          "type": "text",
+          "label": "Keşfet alt bilgi yazısı",
+          "default": "",
+          "max_length": 80
+        },
+        {
+          "key": "footer.community_label",
+          "type": "text",
+          "label": "Topluluk alt bilgi yazısı",
+          "default": "",
+          "max_length": 80
+        },
+        {
+          "key": "footer.social_label",
+          "type": "text",
+          "label": "Bizi Takip Et alt bilgi yazısı",
+          "default": "",
+          "max_length": 80
+        },
+        {
+          "key": "footer.legal_label",
+          "type": "text",
+          "label": "Bilgi alt bilgi yazısı",
+          "default": "",
+          "max_length": 80
+        },
+        {
+          "key": "footer.join_label",
+          "type": "text",
+          "label": "Aramıza Katıl alt bilgi yazısı",
+          "default": "",
+          "max_length": 80
         }
       ]
     },
@@ -1011,6 +1086,61 @@
           "label": "Varsayılan avatar",
           "default": "/assets/illustrations/minecraft-avatar-default.svg",
           "placeholder": "/uploads/gorsel.webp veya HTTPS görsel adresi"
+        }
+      ]
+    },
+    {
+      "key": "navigation",
+      "label": "Ana menü metinleri",
+      "description": "Boş alanlarda varsayılan menü yazıları kullanılır.",
+      "settings": [
+        {
+          "key": "navigation.home_label",
+          "type": "text",
+          "label": "Ana Sayfa menü yazısı",
+          "default": "",
+          "max_length": 60,
+          "help": "Boş bırakılırsa varsayılan yazı kullanılır."
+        },
+        {
+          "key": "navigation.servers_label",
+          "type": "text",
+          "label": "Sunucular menü yazısı",
+          "default": "",
+          "max_length": 60,
+          "help": "Boş bırakılırsa varsayılan yazı kullanılır."
+        },
+        {
+          "key": "navigation.news_label",
+          "type": "text",
+          "label": "Haberler menü yazısı",
+          "default": "",
+          "max_length": 60,
+          "help": "Boş bırakılırsa varsayılan yazı kullanılır."
+        },
+        {
+          "key": "navigation.announcements_label",
+          "type": "text",
+          "label": "Duyurular menü yazısı",
+          "default": "",
+          "max_length": 60,
+          "help": "Boş bırakılırsa varsayılan yazı kullanılır."
+        },
+        {
+          "key": "navigation.store_label",
+          "type": "text",
+          "label": "Mağaza menü yazısı",
+          "default": "",
+          "max_length": 60,
+          "help": "Boş bırakılırsa varsayılan yazı kullanılır."
+        },
+        {
+          "key": "navigation.members_label",
+          "type": "text",
+          "label": "Üyeler menü yazısı",
+          "default": "",
+          "max_length": 60,
+          "help": "Boş bırakılırsa varsayılan yazı kullanılır."
         }
       ]
     }

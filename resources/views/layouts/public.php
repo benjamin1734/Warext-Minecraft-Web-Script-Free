@@ -142,6 +142,17 @@ $primaryNavItems = [
     ['href' => '/magaza', 'label' => 'Mağaza', 'active_prefixes' => ['/magaza', '/sepet', '/cart', '/checkout', '/siparisler', '/orders', '/cuzdan', '/wallet', '/envanter', '/inventory', '/favoriler', '/odemeler', '/payments']],
     ['href' => '/uyeler', 'label' => 'Üyeler'],
 ];
+$navTextKeys = [
+    '/' => 'home', '/sunucu' => 'servers', '/haberler' => 'news',
+    '/duyurular' => 'announcements', '/magaza' => 'store', '/uyeler' => 'members',
+];
+foreach ($primaryNavItems as &$navItem) {
+    $key = $navTextKeys[$navItem['href']] ?? null;
+    if ($key !== null) {
+        $navItem['label'] = \Warext\MinecraftWeb\Support\StudioText::text($theme, "navigation.{$key}_label", $navItem['label']);
+    }
+}
+unset($navItem);
 $navModuleByPath = [
     '/sunucu' => 'minecraft', '/haberler' => 'content', '/duyurular' => 'content',
     '/magaza' => 'store', '/uyeler' => 'auth',
@@ -208,7 +219,8 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
 <?php endif; ?>
 <?php
 $showGlobalPageHero = ($theme['key'] ?? '') === 'nameless-revamp'
-    && empty($showMemberSidebar);
+    && empty($showMemberSidebar)
+    && \Warext\MinecraftWeb\Support\StudioText::enabled($theme, 'global_hero.show');
 $globalHeroSettings = is_array($theme['studio_settings'] ?? null) ? $theme['studio_settings'] : [];
 $globalHeroDefaults = [
     1 => ['Yeni dünyalara bağlan', 'Warext topluluğunda sunucuları keşfet, haberleri takip et ve macerana katıl.', '/assets/illustrations/hero-modern.webp', 'Sunucuları keşfet', '/sunucu'],
@@ -243,19 +255,23 @@ $globalHeroServerAddress = is_array($serverStatus ?? null) && is_string($serverS
           <div class="global-page-hero__shade"></div>
           <div class="container global-page-hero__layout">
             <div class="global-page-hero__copy">
-              <span class="global-page-hero__eyebrow"><?= htmlspecialchars((string) ($siteName ?? 'Warext Minecraft'), ENT_QUOTES, 'UTF-8') ?></span>
+              <?php if (\Warext\MinecraftWeb\Support\StudioText::enabled($theme, 'global_hero.show_eyebrow')): ?>
+              <span class="global-page-hero__eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme, 'global_hero.eyebrow', (string) ($siteName ?? 'Warext Minecraft')), ENT_QUOTES, 'UTF-8') ?></span>
+              <?php endif; ?>
               <h1><?= htmlspecialchars($slide['title'], ENT_QUOTES, 'UTF-8') ?></h1>
               <p><?= htmlspecialchars($slide['subtitle'], ENT_QUOTES, 'UTF-8') ?></p>
               <?php if ($slide['cta_label'] !== '' && $slide['cta_url'] !== ''): ?><a class="ui-button ui-button--primary" href="<?= htmlspecialchars($slide['cta_url'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($slide['cta_label'], ENT_QUOTES, 'UTF-8') ?> <?= $this->render('components.ui.icon', ['name' => 'arrow-right']) ?></a><?php endif; ?>
             </div>
-            <aside class="global-page-hero__server" aria-label="Sunucu durumu">
+            <?php if (\Warext\MinecraftWeb\Support\StudioText::enabled($theme, 'global_hero.show_server')): ?>
+            <aside class="global-page-hero__server" aria-label="<?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme, 'global_hero.server_label', 'Sunucu durumu'), ENT_QUOTES, 'UTF-8') ?>">
               <img src="/assets/brand/warext-server-logo-v1.png" alt="Warext sunucu logosu" width="72" height="72" decoding="async">
               <div class="global-page-hero__server-info">
-                <span class="global-page-hero__server-label"><i class="global-page-hero__status-dot" data-state="<?= htmlspecialchars($globalHeroServerState, ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i>Sunucu durumu</span>
+                <span class="global-page-hero__server-label"><i class="global-page-hero__status-dot" data-state="<?= htmlspecialchars($globalHeroServerState, ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme, 'global_hero.server_label', 'Sunucu durumu'), ENT_QUOTES, 'UTF-8') ?></span>
                 <strong><?= htmlspecialchars((string) ($serverStatus['label'] ?? 'Henüz public sunucu tanımlanmadı'), ENT_QUOTES, 'UTF-8') ?></strong>
                 <?php if ($globalHeroServerAddress !== ''): ?><button type="button" data-copy-ip="<?= htmlspecialchars($globalHeroServerAddress, ENT_QUOTES, 'UTF-8') ?>" data-copy-label="Sunucu adresini kopyala"><span data-copy-text><?= htmlspecialchars($globalHeroServerAddress, ENT_QUOTES, 'UTF-8') ?></span> <?= $this->render('components.ui.icon', ['name' => 'copy']) ?></button><?php endif; ?>
               </div>
             </aside>
+            <?php endif; ?>
           </div>
         </article>
       <?php endforeach; ?>

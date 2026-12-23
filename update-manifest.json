@@ -2,26 +2,32 @@
     "package_type": "update",
     "product": "warext-minecraft-web-script-free",
     "manifest_version": 1,
-    "generated_at": "2026-12-23T10:49:20+00:00",
+    "generated_at": "2026-12-23T11:17:39+00:00",
     "delete": [],
-    "from": "1.0.28",
-    "to": "1.0.29",
+    "from": "1.0.29",
+    "to": "1.0.30",
     "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
     "migrations": [],
     "files": [
         "VERSION",
-        "docs/releases/1.0.29.md",
-        "public/assets/mobile-layout.css",
+        "app/Support/StudioText.php",
+        "docs/releases/1.0.30.md",
         "release-manifest.json",
-        "resources/views/components/member-app-header.php",
-        "resources/views/components/navbar.php"
+        "resources/views/components/footer.php",
+        "resources/views/homepage/sections/hero.php",
+        "resources/views/layouts/public.php",
+        "themes/default/settings.schema.json",
+        "themes/nameless-revamp/settings.schema.json"
     ],
     "checksums": {
-        "VERSION": "0e887dd135a865254dda6079a7ffdba2b348cb74831596702a01cde250a392f8",
-        "docs/releases/1.0.29.md": "c17d3280419c3c4fb92bca029801be2d9cc3c00394f2ec6748e7bbd8ce56014b",
-        "public/assets/mobile-layout.css": "4ee131fb24af7103bcdafc83afe2af0000603ee5cd4026d8edbb169cdddf75cc",
-        "release-manifest.json": "3b6f54904c6ad5577b415eccff8a04dd4a43c8b384b05e226a591af5b029a0e9",
-        "resources/views/components/member-app-header.php": "30998709323845ce381bef6c40ae47641cfd61aea213a6b6f69be67309c63428",
-        "resources/views/components/navbar.php": "448a1582ab5160ba954fdb099f840f396122e0537c57b034d6f132e4fef2360b"
+        "VERSION": "4006476ff21de4eb5cf3a149726bdf1f1d05b820cbeaa481800bcfa1a2c67a92",
+        "app/Support/StudioText.php": "a03ab109d0ff182f0dcbd00f7664189fb2aa6fc910eee32b8a6cf080b712741a",
+        "docs/releases/1.0.30.md": "04c79438c584d9ff86e43654ffdec23ff57921451498501fab32f86a3d65227d",
+        "release-manifest.json": "a4dc21549cd014863eddaccc7edbd765a8cdf84924a07a79d826ed027d0cd21d",
+        "resources/views/components/footer.php": "9b840e5ced6a1925b9441b963696f269664623876e99c7b10515ff1921b4cd07",
+        "resources/views/homepage/sections/hero.php": "4d57d00b7b6bb4970747534cfd4b5348a5e9e88e036c198ac16b3cec4ec67c03",
+        "resources/views/layouts/public.php": "835c1ad4f0e0665a2cc69838b2f3d8bc3cb10035565113a6793b4cad973ddfe1",
+        "themes/default/settings.schema.json": "1279effa20a15718d2486ae628f34a024153b6f06e8d876b00d8b50c88e29b3c",
+        "themes/nameless-revamp/settings.schema.json": "ff07201c6bc412e48d3e3ad3e3b33060a36914e8cc13ef58e2919272fdf0e1c4"
     }
 }

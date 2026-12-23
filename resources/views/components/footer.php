@@ -27,7 +27,7 @@ $footerSiteName = trim((string) ($siteName ?? ''));
             <?php if ($footerLogoDark !== ''): ?><img class="site-footer-v3__brand-image site-footer-v3__brand-image--dark" src="<?= htmlspecialchars($footerLogoDark, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/brand/warext-server-logo-v1.png';"><?php endif; ?>
           </span>
         <?php else: ?><span class="site-footer-v3__brand-logos" aria-hidden="true"><img class="site-footer-v3__brand-image" src="/assets/brand/warext-server-logo-v1.png" alt="" width="56" height="48" loading="lazy" decoding="async"></span><?php endif; ?>
-        <span><strong><?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></strong><small>Minecraft topluluğunun merkezi</small></span>
+        <span><strong><?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></strong><small><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'branding.tagline', 'Minecraft topluluğunun merkezi'), ENT_QUOTES, 'UTF-8') ?></small></span>
       </a>
       <?php if ($showServerFooter && is_array($serverStatus ?? null)): ?>
         <div class="site-footer-v3__server">
@@ -45,22 +45,22 @@ $footerSiteName = trim((string) ($siteName ?? ''));
 
     <?php if ($showNavigation): ?>
       <nav class="site-footer-v3__column" aria-label="Keşfet">
-        <h2>Keşfet</h2>
-        <a href="/magaza">Mağaza</a>
-        <a href="/sunucu">Sunucular</a>
-        <a href="/haberler">Haberler</a>
-        <a href="/duyurular">Duyurular</a>
+        <h2><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'footer.discover_label', 'Keşfet'), ENT_QUOTES, 'UTF-8') ?></h2>
+        <a href="/magaza"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'navigation.store_label', 'Mağaza'), ENT_QUOTES, 'UTF-8') ?></a>
+        <a href="/sunucu"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'navigation.servers_label', 'Sunucular'), ENT_QUOTES, 'UTF-8') ?></a>
+        <a href="/haberler"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'navigation.news_label', 'Haberler'), ENT_QUOTES, 'UTF-8') ?></a>
+        <a href="/duyurular"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'navigation.announcements_label', 'Duyurular'), ENT_QUOTES, 'UTF-8') ?></a>
       </nav>
       <nav class="site-footer-v3__column" aria-label="Topluluk">
-        <h2>Topluluk</h2>
-        <a href="/uyeler">Üyeler</a>
-        <?php if ($shellUser === null): ?><a href="/register">Aramıza Katıl</a><?php endif; ?>
+        <h2><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'footer.community_label', 'Topluluk'), ENT_QUOTES, 'UTF-8') ?></h2>
+        <a href="/uyeler"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'navigation.members_label', 'Üyeler'), ENT_QUOTES, 'UTF-8') ?></a>
+        <?php if ($shellUser === null): ?><a href="/register"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'footer.join_label', 'Aramıza Katıl'), ENT_QUOTES, 'UTF-8') ?></a><?php endif; ?>
       </nav>
     <?php endif; ?>
 
     <?php if ($socialLinks !== []): ?>
       <nav class="site-footer-v3__column site-footer-v3__social" aria-label="Sosyal medya">
-        <h2>Bizi Takip Et</h2>
+        <h2><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'footer.social_label', 'Bizi Takip Et'), ENT_QUOTES, 'UTF-8') ?></h2>
         <?php foreach ($socialLinks as $socialLink): ?>
           <?php if (is_array($socialLink) && isset($socialLink['label'], $socialLink['url'])): ?>
             <a href="<?= htmlspecialchars((string) $socialLink['url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars((string) $socialLink['label'], ENT_QUOTES, 'UTF-8') ?></a>
@@ -76,7 +76,7 @@ $footerSiteName = trim((string) ($siteName ?? ''));
 
     <?php if ($showLegalLinks && !empty($footerPages)): ?>
       <nav class="site-footer-v3__column site-footer-v3__legal" aria-label="Bilgi ve yasal sayfalar">
-        <h2>Bilgi</h2>
+        <h2><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'footer.legal_label', 'Bilgi'), ENT_QUOTES, 'UTF-8') ?></h2>
         <?php foreach ($footerPages as $footerPage): ?>
           <a href="/sayfa/<?= rawurlencode((string) ($footerPage['slug'] ?? '')) ?>"><?= htmlspecialchars((string) ($footerPage['title'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a>
         <?php endforeach; ?>

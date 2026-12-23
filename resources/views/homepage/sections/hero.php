@@ -106,7 +106,7 @@ if ($approvedDefaultHero && $hasServerAddress) {
   <?php endif; ?>
   <div class="container home-hero__grid">
     <div class="home-hero__copy">
-      <div class="eyebrow"><?= htmlspecialchars((string) ($config['eyebrow'] ?? ''), ENT_QUOTES, 'UTF-8') ?></div>
+      <div class="eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme, 'hero.eyebrow', (string) ($config['eyebrow'] ?? '')), ENT_QUOTES, 'UTF-8') ?></div>
       <h1><?php if ($highlightDefaultHeadline): ?><span class="home-hero__headline-firstline">Yeni dünyalara</span><strong>bağlan</strong><?php else: ?><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?><?php endif; ?></h1>
       <p><?= htmlspecialchars((string) ($config['subtitle'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
       <div class="ui-cluster">
