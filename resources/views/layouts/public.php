@@ -197,6 +197,7 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
   <?php endif; ?>
   <?php $showEditorialCss = in_array($cssRoute, ['home', 'commerce', 'community'], true); ?>
   <?php if (($theme['key'] ?? '') === 'default' && $showEditorialCss): $showcaseCssAsset = 'assets/public-showcase-' . $cssRoute . '.css'; ?><link rel="stylesheet" href="/<?= htmlspecialchars($showcaseCssAsset, ENT_QUOTES, 'UTF-8') ?>?v=<?= rawurlencode($coreAssetVersion($showcaseCssAsset)) ?>"><?php endif; ?>
+  <link rel="stylesheet" href="/assets/mobile-layout.css?v=<?= rawurlencode($coreAssetVersion('assets/mobile-layout.css')) ?>">
 </head>
 <body<?= $bodyClassAttribute ?>>
 <a class="skip-link" href="#main-content">İçeriğe geç</a>

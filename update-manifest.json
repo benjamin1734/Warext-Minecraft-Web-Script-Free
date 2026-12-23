@@ -1,29 +1,25 @@
 {
-  "package_type": "update",
-  "product": "warext-minecraft-web-script-free",
-  "manifest_version": 1,
-  "generated_at": "2026-12-13T15:29:19Z",
-  "delete": [],
-  "from": "1.0.25",
-  "to": "1.0.26",
-  "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
-  "migrations": [],
-  "files": [
-    "VERSION",
-    "app/Services/Localization/Translator.php",
-    "docs/audits/1.1.672-and-free-1.0.26-review.md",
-    "docs/releases/1.0.26.md",
-    "release-manifest.json",
-    "resources/lang/en-completion.php",
-    "tests/run.php"
-  ],
-  "checksums": {
-    "VERSION": "b355d874a16534088e84fbc6f520d01ebc6947671b699a56d68f3aadde56f6f5",
-    "app/Services/Localization/Translator.php": "4de1f342458a34805b0039d1f6be8809e0c48a813e5678d2394061e75cd51ff4",
-    "docs/audits/1.1.672-and-free-1.0.26-review.md": "315ac51b14655155e916e62ce8972f5fedaa292d09420618ad8a4df0afeed011",
-    "docs/releases/1.0.26.md": "f75ca3ad4f8a925074853f6f696401fa7899c08098f5098c641a7c6619331c59",
-    "release-manifest.json": "54b6cf2906db7419c402390127ea476000ce9bcf126f392f25abd02eab94ce75",
-    "resources/lang/en-completion.php": "61bb7d0c4a102bc7f53480dd2635dc55c22819317fcac3e07f5ed2b3717a11ab",
-    "tests/run.php": "c384b11a269ed99d18c7845f1030c4c82ff3c2cc3d2bdc1d91f9444a67c1d36a"
-  }
+    "package_type": "update",
+    "product": "warext-minecraft-web-script-free",
+    "manifest_version": 1,
+    "generated_at": "2026-12-23T08:33:13+00:00",
+    "delete": [],
+    "from": "1.0.26",
+    "to": "1.0.27",
+    "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
+    "migrations": [],
+    "files": [
+        "VERSION",
+        "docs/releases/1.0.27.md",
+        "public/assets/mobile-layout.css",
+        "release-manifest.json",
+        "resources/views/layouts/public.php"
+    ],
+    "checksums": {
+        "VERSION": "9f07c8557e8d6636d33aeec5959d505adc55ed870127069cee03be4ea0f63970",
+        "docs/releases/1.0.27.md": "e877f256ffeec18c318b7ba057cd5372a4a0d9f31611dda5f32246907a39d68a",
+        "public/assets/mobile-layout.css": "484d0d39f7afa9b6a2e0bc8789fe13c28a7e2ed60d1acbcbefb452893a454852",
+        "release-manifest.json": "303a6a2ef04b26ca4e7c476c121927456ee12a8c7a95b76ec13918fc11ea94cc",
+        "resources/views/layouts/public.php": "8800a5668b47f6dd4f459a91c00770ed6f95d9d293e0e551742c199780fb7fc3"
+    }
 }
