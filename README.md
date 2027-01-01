@@ -40,7 +40,7 @@ See the [installation documentation](docs/installation.md) for hosting setup and
 
 Use the FULL ZIP for a fresh installation. For an existing site, download the UPDATE ZIP matching your installed version. Read the release notes and back up your database and uploaded files before updating.
 
-The current Free release is **1.0.45**. The [latest release page](https://github.com/benjamin1734/Warext-Minecraft-Web-Script-Free/releases/latest) contains downloads, SHA-256 checksum files, and change notes.
+The current Free release is **1.0.46**. The [latest release page](https://github.com/benjamin1734/Warext-Minecraft-Web-Script-Free/releases/latest) contains downloads, SHA-256 checksum files, and change notes.
 
 ## Security
 

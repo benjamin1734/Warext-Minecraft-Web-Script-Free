@@ -58,7 +58,7 @@ return static function (string $basePath): bool {
         $perm = $pdo->prepare(
             'SELECT 1 FROM user_roles ur
              JOIN roles r ON r.id = ur.role_id
-             WHERE ur.user_id = ? AND (LOWER(r.slug) IN (\'administrator\',\'admin\') OR LOWER(r.name) IN (\'administrator\',\'admin\'))
+             WHERE ur.user_id = ? AND (LOWER(r.role_key) IN (\'administrator\',\'admin\') OR LOWER(r.name) IN (\'administrator\',\'admin\'))
              LIMIT 1'
         );
         $perm->execute([$userId]);

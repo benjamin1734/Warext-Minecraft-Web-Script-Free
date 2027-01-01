@@ -3,8 +3,8 @@
     "product": "warext-minecraft-web-script-free",
     "manifest_version": 1,
     "generated_at": "2027-01-01T09:00:00Z",
-    "from": "1.0.44",
-    "to": "1.0.45",
+    "from": "1.0.45",
+    "to": "1.0.46",
     "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
     "delete": [],
     "migrations": [],
@@ -22,10 +22,10 @@
         ".github/ISSUE_TEMPLATE/bug_report.yml": "780266986c0eb813e071023d179aa0614322d53c9a78befc7ae44f0b50bbac26",
         ".github/ISSUE_TEMPLATE/feature_request.yml": "5082e6477fc4018a674d5b9af62b29cfd38bd2900d287f2dbd3d355d76c0aeed",
         "CONTRIBUTING.md": "f3a2c4edbe46abeef9ca564a4cf4108b5eb0441b7ea93bb120e9db7cac47291b",
-        "README.md": "a7af1748a373ceaeb64feef9ab1b77156d7a8de69bf096f54da31bd01e99f496",
+        "README.md": "cc6e40f7ae3d3c7cd4d5b4079c8eb5f869df40ca6eb4ebbf846a8ef918a5da64",
         "docs/installation.md": "9740873e74a753389ab0264d3234cfa5b43baa3f74f0b11c09d51309b58eee05",
-        "docs/releases/1.0.45.md": "5e30c0834ee944dbdbec5845fd978dd01c95b92e1d1318e3bd532201ef164c72",
-        "release-manifest.json": "41cbbf27754c76a9bcf0d0b4f4473dd0ee6181bc95ce7628be5f2c59ddee8704",
+        "docs/releases/1.0.45.md": "bedd8cea0d2627d6f6d59669f97ec4454b1e33aa5e167ab46a5a87a2d1ba0396",
+        "release-manifest.json": "28dbfe851ae05c9ceeb53f6b2b8e2040be8977d2f0634b766dc866c0032e9978",
         "VERSION": "77ae45153446def3d17005feb211a20abbb150fd9f1e718b0ec2416449084237"
     }
 }
