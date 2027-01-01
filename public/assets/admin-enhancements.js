@@ -91,25 +91,50 @@
   });
   const search = document.querySelector('[data-admin-nav-search]');
   if (search) {
+    const emptyMsg = document.querySelector('[data-admin-nav-empty]');
+    const topGroups = [...document.querySelectorAll('.admin-v3-nav > [data-admin-nav-group]')];
+    const standalone = [...document.querySelectorAll('.admin-v3-nav > a[data-admin-nav-item]')];
+    const filterAcc = (acc, parentMatched, q) => {
+      const label = (acc.querySelector(':scope > .admin-nav-accordion__summary > .admin-nav-accordion__label')?.textContent || '').toLocaleLowerCase('tr-TR');
+      const selfMatch = parentMatched || label.includes(q);
+      let anyChildMatch = false;
+      const box = acc.querySelector(':scope > .admin-nav-accordion__items');
+      if (box) {
+        [...box.children].forEach((child) => {
+          if (child.matches('[data-admin-accordion]')) {
+            if (filterAcc(child, selfMatch, q)) anyChildMatch = true;
+          } else if (child.matches('[data-admin-nav-item]')) {
+            const hit = selfMatch || (child.textContent || '').toLocaleLowerCase('tr-TR').includes(q);
+            child.hidden = !hit;
+            if (hit) anyChildMatch = true;
+          }
+        });
+      }
+      const matched = selfMatch || anyChildMatch;
+      acc.hidden = !matched;
+      if (matched) acc.open = true;
+      return matched;
+    };
     search.addEventListener('input', () => {
       const q = search.value.trim().toLocaleLowerCase('tr-TR');
-      accordions.forEach((el) => {
-        if (!q) {
+      const currentSaved = new Set(readOpen());
+      if (!q) {
+        accordions.forEach((el) => {
           el.hidden = false;
-          el.querySelectorAll('[data-admin-nav-item]').forEach((a) => { a.hidden = false; });
-          el.open = el.dataset.hasActive === '1' || new Set(readOpen()).has(el.dataset.adminAccordion || '');
-          return;
-        }
-        const label = (el.querySelector('.admin-nav-accordion__label')?.textContent || '').toLocaleLowerCase('tr-TR');
-        let anyMatch = label.includes(q);
-        el.querySelectorAll('[data-admin-nav-item]').forEach((a) => {
-          const hit = anyMatch || (a.textContent || '').toLocaleLowerCase('tr-TR').includes(q);
-          a.hidden = !hit;
-          if (hit) anyMatch = true;
+          el.open = el.dataset.hasActive === '1' || currentSaved.has(el.dataset.adminAccordion || '');
         });
-        el.hidden = !anyMatch;
-        if (anyMatch) el.open = true;
+        document.querySelectorAll('.admin-v3-nav [data-admin-nav-item]').forEach((a) => { a.hidden = false; });
+        if (emptyMsg) emptyMsg.hidden = true;
+        return;
+      }
+      let anyVisible = false;
+      topGroups.forEach((el) => { if (filterAcc(el, false, q)) anyVisible = true; });
+      standalone.forEach((a) => {
+        const hit = (a.textContent || '').toLocaleLowerCase('tr-TR').includes(q);
+        a.hidden = !hit;
+        if (hit) anyVisible = true;
       });
+      if (emptyMsg) emptyMsg.hidden = anyVisible;
     });
   }
 })();

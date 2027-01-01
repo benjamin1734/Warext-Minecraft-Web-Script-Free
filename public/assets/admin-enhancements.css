@@ -251,6 +251,18 @@ html[data-admin-theme="dark"] .admin-nav-accordion__items { border-left-color: #
 html[data-admin-theme="dark"] .admin-nav-accordion__items a { color: #d3e1ec !important; }
 html[data-admin-theme="dark"] .admin-nav-accordion__items a:hover,
 html[data-admin-theme="dark"] .admin-nav-accordion__items a.is-active { background: rgba(98, 193, 251, .14) !important; color: #72c8ff !important; }
+.admin-nav-accordion--nested { margin: 2px 0 !important; border-radius: 8px; }
+.admin-nav-accordion--nested > .admin-nav-accordion__summary { min-height: 30px !important; padding: 4px 8px !important; margin: 0 0 2px 0 !important; font-size: .82rem !important; font-weight: 600; border-radius: 7px; }
+.admin-nav-accordion--nested > .admin-nav-accordion__summary .admin-nav-accordion__icon { width: 16px; height: 16px; }
+.admin-nav-accordion--nested > .admin-nav-accordion__summary .admin-nav-accordion__icon svg { width: 15px; height: 15px; }
+.admin-nav-accordion--nested > .admin-nav-accordion__summary .admin-nav-accordion__chevron svg { width: 13px; height: 13px; }
+.admin-nav-accordion__items--nested { margin: 2px 0 4px 10px !important; padding: 2px 0 2px 10px !important; border-left: 1px dashed #34485c !important; }
+.admin-nav-accordion__items--nested a { min-height: 27px !important; padding: 3px 8px !important; font-size: .81rem !important; }
+html[data-admin-theme="dark"] .admin-nav-accordion--nested[open] > .admin-nav-accordion__summary {
+  border-color: rgba(98, 193, 251, .35) !important;
+  background: rgba(98, 193, 251, .08) !important;
+  color: #8ad3ff !important;
+}
 
 /* Dark-only Sidebar Profile Card, Rank Banner, 3-Button Footer & Spacing Polish */
 .admin-v3-body .admin-v3-sidebar {

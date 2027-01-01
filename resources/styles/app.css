@@ -57,6 +57,8 @@
 .store-v2 .store-product-card__footer{flex-wrap:wrap;align-items:center;gap:.65rem}
 
 /* 1.1.731 / 1.0.60 stepper grid reset + hero play widget */
-.store-product-actions>.store-buy-box>.store-product-qty-stepper>button,.store-product-actions>.store-buy-box>.store-product-qty-stepper>input{grid-column:auto!important;grid-row:auto!important}
+.store-product-summary__purchase{display:grid;align-content:start;gap:14px}
+.store-delivery-help{border-color:var(--w-color-border)!important;background:var(--w-color-surface-alt)!important}
+.store-product-actions>.store-buy-box>.store-product-qty-stepper>button,.store-product-actions>.store-buy-box>.store-product-qty-stepper>input{grid-column:auto!important;grid-row:auto!important;line-height:1}
 .global-page-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .global-page-hero__play-widget{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}

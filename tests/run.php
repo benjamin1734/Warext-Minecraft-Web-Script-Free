@@ -251,6 +251,8 @@ $assert(!str_contains($prodCtrlSrc, '!str_contains($command, \'%player%\')'), 'F
 $opsSvcSrc = (string) file_get_contents($basePath . '/app/Services/Admin/AdminOperationsService.php');
 $publicLayoutSrc = (string) file_get_contents($basePath . '/resources/views/layouts/public.php');
 $assert(str_contains($opsSvcSrc, "'server_ip'") && str_contains($opsSvcSrc, "'server_version'") && str_contains($publicLayoutSrc, 'Hemen Oyna') && str_contains($publicLayoutSrc, 'global-page-hero__play-status'), 'Free system appearance settings expose server IP/version and hero renders Hemen Oyna status widget');
+$assert(str_contains($commerceCss, '.store-product-summary__purchase{display:grid'), 'Free product summary purchase stack uses display:grid gap');
+$assert(str_contains($adminLayoutSrc, 'admin-nav-accordion--nested') && str_contains($adminLayoutSrc, "'Başvuru Sistemi'") && str_contains($adminLayoutSrc, "'Oyun Sistemi'"), 'Free admin sidebar renders nested category-within-category accordions');
 
 printf("Tests: %d passed, %d failed\n", $passed, $failed);
 exit($failed === 0 ? 0 : 1);

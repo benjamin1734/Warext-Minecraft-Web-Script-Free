@@ -148,8 +148,11 @@ html[data-theme="default"][data-theme-mode="dark"] main>.store-product-page.cont
 html[data-theme="default"] main>.content-shell{padding-block:24px 36px}
 
 /* 1.1.731 / 1.0.60 stepper light/dark grid fix + hero controls & play bar */
+html[data-theme="default"] .store-product-summary__purchase{display:grid;align-content:start;gap:14px}
+html[data-theme="default"] .store-delivery-help{border-color:#dde4ec!important;background:#f8fafc!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-delivery-help{border-color:#46515d!important;background:#20252c!important;color:#eef3f7!important}
 html[data-theme="default"] .store-product-actions>.store-buy-box>.store-product-qty-stepper>button,
-html[data-theme="default"] .store-product-actions>.store-buy-box>.store-product-qty-stepper>input{grid-column:auto!important;grid-row:auto!important}
+html[data-theme="default"] .store-product-actions>.store-buy-box>.store-product-qty-stepper>input{grid-column:auto!important;grid-row:auto!important;line-height:1}
 html[data-theme="default"] .store-product-actions>.store-buy-box>.store-product-qty-stepper>button{background:#eef2f6;color:#1b1c1d}
 html[data-theme="default"] .global-page-hero__controls>button{display:grid!important;place-items:center!important;padding:0!important;line-height:1!important}
 html[data-theme="default"] .global-page-hero__controls>button svg{display:block;width:18px;height:18px;flex:none;pointer-events:none}
