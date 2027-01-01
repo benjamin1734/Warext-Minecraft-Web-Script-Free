@@ -2,8 +2,8 @@
 use Warext\MinecraftWeb\View\Media\Artwork;
 $useDefaultCompositionZones = ($useDefaultCompositionZones ?? false) === true;
 
-// Nameless renders the configurable global carousel as its sole hero.
-if (($theme['key'] ?? '') === 'nameless-revamp') {
+// Default/Moderna renders the configurable global carousel when home view is overridden.
+if (!empty($theme['manifest']['view_overrides']['home']) && in_array(($theme['key'] ?? ''), ['default', 'nameless-revamp'], true)) {
     return;
 }
 

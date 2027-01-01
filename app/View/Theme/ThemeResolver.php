@@ -30,9 +30,10 @@ final class ThemeResolver
             return $this->activeCache;
         }
 
-        $requested = $this->settings->get('appearance', 'theme', 'nameless-revamp') ?? 'nameless-revamp';
+        $requested = $this->settings->get('appearance', 'theme', 'default') ?? 'default';
         $manifest = $this->registry->get($requested)
             ?? $this->registry->get('default')
+            ?? $this->registry->get('nameless-revamp')
             ?? $this->registry->get('dark');
 
         if ($manifest === null) {

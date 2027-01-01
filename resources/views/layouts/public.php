@@ -126,12 +126,7 @@ $showMemberAppShell = $showMemberSidebar && $memberAppShellMode !== 'profile';
 $showCart = $showMemberAppShell
     ? ($memberAppShellMode === 'commerce' && (($headerConfig['show_cart'] ?? true) === true))
     : (($headerConfig['show_cart'] ?? true) === true);
-$useMemberAppHeader = $showMemberAppShell
-    || (
-        ($theme['key'] ?? '') === 'default'
-        && empty($theme['is_preview'])
-        && is_array($shellUser ?? null)
-    );
+$useMemberAppHeader = $showMemberAppShell;
 $primaryNav = [];
 $enabledModules = is_array($enabledModules ?? null) ? $enabledModules : [];
 $primaryNavItems = [
@@ -177,7 +172,7 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1e88d2">
   <link rel="manifest" href="/manifest/<?= rawurlencode((string) ($locale ?? 'tr')) ?>.webmanifest">
-  <?php if (($theme['key'] ?? '') === 'nameless-revamp' && empty($showMemberSidebar)): ?><link rel="preload" as="image" href="/assets/illustrations/hero-modern.webp" fetchpriority="high"><?php endif; ?>
+  <?php if (in_array(($theme['key'] ?? ''), ['default', 'nameless-revamp'], true) && empty($showMemberSidebar)): ?><link rel="preload" as="image" href="/assets/illustrations/hero-modern.webp" fetchpriority="high"><?php endif; ?>
   <link rel="icon" type="image/png" href="/assets/brand/warext-server-logo-v1.png">
   <link rel="apple-touch-icon" href="/assets/brand/warext-server-logo-v1.png">
   <title><?= htmlspecialchars((string) ($pageTitle ?? $siteName), ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></title>
@@ -195,19 +190,9 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
   <link rel="stylesheet" href="/<?= htmlspecialchars($appCssAsset, ENT_QUOTES, 'UTF-8') ?>?v=<?= rawurlencode($cssVersion) ?>">
   <?php if ($currentPath === '/oneriler'): ?><link rel="stylesheet" href="/assets/suggestions.css?v=<?= rawurlencode($coreAssetVersion('assets/suggestions.css')) ?>"><?php endif; ?>
   <?php foreach (($theme['styles'] ?? []) as $themeStyle): $sep = str_contains((string) $themeStyle, '?') ? '&' : '?'; ?><link rel="stylesheet" href="<?= htmlspecialchars((string) $themeStyle . $sep . 'v=' . rawurlencode((string) ($theme['version'] ?? '')), ENT_QUOTES, 'UTF-8') ?>"><?php endforeach; ?>
-  <?php if (($theme['key'] ?? '') === 'default'): ?><link rel="stylesheet" href="/assets/shell-identity.css?v=<?= rawurlencode($coreAssetVersion('assets/shell-identity.css')) ?>"><?php endif; ?>
-  <?php if (!empty($storeUi) && ($theme['key'] ?? '') === 'default'): ?><link rel="stylesheet" href="/assets/store-identity.css?v=<?= rawurlencode($coreAssetVersion('assets/store-identity.css')) ?>"><?php endif; ?>
-  <?php if (($theme['key'] ?? '') === 'default'): ?><link rel="stylesheet" href="/assets/modern-public.css?v=<?= rawurlencode($coreAssetVersion('assets/modern-public.css')) ?>"><?php endif; ?>
-  <?php if (($theme['key'] ?? '') === 'default'): ?>
-    <?php if ($showMemberAppShell): ?>
-      <link rel="stylesheet" href="/assets/member-design-system.css?v=<?= rawurlencode($coreAssetVersion('assets/member-design-system.css')) ?>">
-    <?php else: ?>
-      <link rel="stylesheet" href="/assets/member-design-system.css?v=<?= rawurlencode($coreAssetVersion('assets/member-design-system.css')) ?>" media="print" onload="this.media='all'">
-      <noscript><link rel="stylesheet" href="/assets/member-design-system.css?v=<?= rawurlencode($coreAssetVersion('assets/member-design-system.css')) ?>"></noscript>
-    <?php endif; ?>
+  <?php if ($showMemberAppShell): ?>
+    <link rel="stylesheet" href="/assets/member-design-system.css?v=<?= rawurlencode($coreAssetVersion('assets/member-design-system.css')) ?>">
   <?php endif; ?>
-  <?php $showEditorialCss = in_array($cssRoute, ['home', 'commerce', 'community'], true); ?>
-  <?php if (($theme['key'] ?? '') === 'default' && $showEditorialCss): $showcaseCssAsset = 'assets/public-showcase-' . $cssRoute . '.css'; ?><link rel="stylesheet" href="/<?= htmlspecialchars($showcaseCssAsset, ENT_QUOTES, 'UTF-8') ?>?v=<?= rawurlencode($coreAssetVersion($showcaseCssAsset)) ?>"><?php endif; ?>
   <link rel="stylesheet" href="/assets/mobile-layout.css?v=<?= rawurlencode($coreAssetVersion('assets/mobile-layout.css')) ?>">
 </head>
 <body<?= $bodyClassAttribute ?>>
@@ -218,7 +203,9 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
 <?= $this->render('components.navbar', get_defined_vars()) ?>
 <?php endif; ?>
 <?php
-$showGlobalPageHero = ($theme['key'] ?? '') === 'nameless-revamp'
+$hasThemeHomeOverride = is_array($theme['manifest']['view_overrides'] ?? null)
+    && isset($theme['manifest']['view_overrides']['home']);
+$showGlobalPageHero = ($hasThemeHomeOverride || ($theme['key'] ?? '') === 'nameless-revamp')
     && ($currentPath ?? '/') === '/'
     && empty($showMemberSidebar)
     && \Warext\MinecraftWeb\Support\StudioText::enabled($theme, 'global_hero.show');

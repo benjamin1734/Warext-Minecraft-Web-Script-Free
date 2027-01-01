@@ -4,7 +4,7 @@
         {
             "key": "general",
             "label": "Genel",
-            "description": "Genel yerleşim ve içerik genişliği.",
+            "description": "İçerik genişliği ve genel görünüm.",
             "settings": [
                 {
                     "key": "general.content_width",
@@ -21,7 +21,7 @@
         {
             "key": "branding",
             "label": "Marka",
-            "description": "Temaya özel logolar ve marka adları.",
+            "description": "Site logosu ve marka adları.",
             "settings": [
                 {
                     "key": "branding.brand_short",
@@ -80,79 +80,79 @@
         {
             "key": "colors",
             "label": "Renkler",
-            "description": "Ziyaretçilerin gördüğü tema renkleri.",
+            "description": "Açık topluluk teması renkleri.",
             "settings": [
                 {
                     "key": "colors.bg",
                     "type": "color",
-                    "label": "Arka plan",
-                    "default": "#f4f6f8"
+                    "label": "Sayfa zemini",
+                    "default": "#f3f6fa"
                 },
                 {
                     "key": "colors.surface",
                     "type": "color",
-                    "label": "Yüzey",
+                    "label": "Kart yüzeyi",
                     "default": "#ffffff"
                 },
                 {
                     "key": "colors.surface_alt",
                     "type": "color",
                     "label": "İkincil yüzey",
-                    "default": "#eef1f4"
+                    "default": "#f7f9fb"
                 },
                 {
                     "key": "colors.text",
                     "type": "color",
                     "label": "Metin",
-                    "default": "#171a20"
+                    "default": "#1b1c1d"
                 },
                 {
                     "key": "colors.muted",
                     "type": "color",
                     "label": "İkincil metin",
-                    "default": "#667085"
+                    "default": "#596b81"
                 },
                 {
                     "key": "colors.primary",
                     "type": "color",
-                    "label": "Ana renk",
-                    "default": "#ff5a36"
+                    "label": "Ana mavi",
+                    "default": "#2185d0"
                 },
                 {
                     "key": "colors.primary_contrast",
                     "type": "color",
-                    "label": "Ana renk kontrastı",
+                    "label": "Ana renk üzerindeki metin",
                     "default": "#ffffff"
                 },
                 {
                     "key": "colors.border",
                     "type": "color",
                     "label": "Kenarlık",
-                    "default": "#e3e7ec"
+                    "default": "#d4d4d5"
                 },
                 {
                     "key": "colors.success",
                     "type": "color",
-                    "label": "Başarı rengi",
-                    "default": "#16875d"
+                    "label": "Başarı",
+                    "default": "#21ba45"
                 },
                 {
                     "key": "colors.danger",
                     "type": "color",
-                    "label": "Hata rengi",
-                    "default": "#d74747"
+                    "label": "Hata",
+                    "default": "#db2828"
                 },
                 {
                     "key": "colors.shadow",
                     "type": "color",
                     "label": "Gölge",
-                    "default": "#171a20"
+                    "default": "#1b1c1d"
                 },
                 {
                     "key": "colors.accent_secondary",
                     "type": "color",
                     "label": "İkincil vurgu",
-                    "default": "#6d7df5"
+                    "default": "#1678c2"
                 },
                 {
                     "key": "colors.raised",
@@ -163,15 +163,15 @@
                 {
                     "key": "colors.warning",
                     "type": "color",
-                    "label": "Uyarı rengi",
-                    "default": "#a96312"
+                    "label": "Uyarı",
+                    "default": "#f2c037"
                 }
             ]
         },
         {
             "key": "typography",
             "label": "Tipografi",
-            "description": "Harici yazı tipi gerektirmeyen hazır yazı tipi ve boyut ayarları.",
+            "description": "Başlık ve metin yazı ayarları.",
             "settings": [
                 {
                     "key": "typography.heading_family",
@@ -180,14 +180,14 @@
                     "default": "system",
                     "options": {
                         "system": "Sistem",
-                        "display": "Başlık",
-                        "serif": "Serif"
+                        "display": "Görsel",
+                        "serif": "Tırnaklı"
                     }
                 },
                 {
                     "key": "typography.body_family",
                     "type": "select",
-                    "label": "Gövde yazı tipi",
+                    "label": "Metin yazı tipi",
                     "default": "system",
                     "options": {
                         "system": "Sistem",
@@ -198,7 +198,7 @@
                     "key": "typography.heading_weight",
                     "type": "range",
                     "label": "Başlık kalınlığı",
-                    "default": 800,
+                    "default": 700,
                     "min": 500,
                     "max": 900,
                     "step": 100
@@ -215,8 +215,8 @@
                 {
                     "key": "typography.body_weight",
                     "type": "range",
-                    "label": "Gövde metni kalınlığı",
-                    "default": 500,
+                    "label": "Metin kalınlığı",
+                    "default": 400,
                     "min": 400,
                     "max": 700,
                     "step": 100
@@ -225,34 +225,34 @@
                     "key": "typography.heading_scale",
                     "type": "range",
                     "label": "Başlık ölçeği",
-                    "default": 116,
+                    "default": 108,
                     "min": 100,
                     "max": 140,
                     "step": 2,
-                    "help": "Tema başlıklarına uygulanan yüzde ölçeği."
+                    "help": "Başlıkların ölçeğini yüzde olarak ayarlar."
                 }
             ]
         },
         {
             "key": "header",
             "label": "Üst menü",
-            "description": "Üst menü düzeni ve görünür hızlı erişim düğmeleri.",
+            "description": "Menü görünümü ve üst bölüm kontrolleri.",
             "settings": [
                 {
                     "key": "header.variant",
                     "type": "enum",
-                    "label": "Görünüm biçimi",
+                    "label": "Menü biçimi",
                     "default": "solid",
                     "options": {
-                        "sticky": "Sticky",
+                        "sticky": "Sabit",
                         "solid": "Düz",
-                        "transparent": "Transparent"
+                        "transparent": "Saydam"
                     }
                 },
                 {
                     "key": "header.density",
                     "type": "select",
-                    "label": "İçerik yoğunluğu",
+                    "label": "Menü yoğunluğu",
                     "default": "comfortable",
                     "options": {
                         "comfortable": "Rahat",
@@ -262,13 +262,13 @@
                 {
                     "key": "header.logo_variant",
                     "type": "select",
-                    "label": "Logo biçimi",
+                    "label": "Logo çeşidi",
                     "default": "auto",
                     "options": {
                         "auto": "Otomatik",
                         "light": "Açık",
                         "dark": "Koyu",
-                        "text": "Metin"
+                        "text": "Yalnızca metin"
                     }
                 },
                 {
@@ -280,7 +280,7 @@
                 {
                     "key": "header.sticky",
                     "type": "toggle",
-                    "label": "Menüyü sayfada sabitle",
+                    "label": "Sayfada sabit menü",
                     "default": true
                 },
                 {
@@ -292,7 +292,7 @@
                 {
                     "key": "header.show_discord",
                     "type": "toggle",
-                    "label": "Discord bağlantısını göster",
+                    "label": "Topluluk bağlantısını göster",
                     "default": true
                 },
                 {
@@ -318,27 +318,27 @@
         {
             "key": "hero",
             "label": "Karşılama alanı",
-            "description": "Ana sayfa karşılama alanının varsayılan görünümü.",
+            "description": "Ana sayfa sunucu ve karşılama alanı.",
             "settings": [
                 {
                     "key": "hero.variant",
                     "type": "enum",
-                    "label": "Görünüm biçimi",
+                    "label": "Karşılama alanı düzeni",
                     "default": "split",
                     "options": {
                         "split": "İki sütun",
                         "centered": "Ortalanmış",
-                        "artwork": "Görsel",
-                        "video-ready": "Video alanı hazır",
-                        "minimal": "En az",
-                        "server-hud": "Sunucu göstergesi"
+                        "artwork": "Görsel odaklı",
+                        "video-ready": "Video alanı",
+                        "minimal": "Sade",
+                        "server-hud": "Sunucu paneli"
                     }
                 },
                 {
                     "key": "hero.artwork",
                     "type": "image",
-                    "label": "Görsel",
-                    "default": ""
+                    "label": "Arka plan görseli",
+                    "default": "/assets/illustrations/hero-modern.webp"
                 },
                 {
                     "key": "hero.overlay",
@@ -347,42 +347,42 @@
                     "default": "soft",
                     "options": {
                         "none": "Yok",
-                        "soft": "Yumuşak",
+                        "soft": "Hafif",
                         "strong": "Belirgin"
                     }
                 },
                 {
                     "key": "hero.title",
                     "type": "text",
-                    "label": "Başlığı değiştir",
+                    "label": "Başlık",
                     "default": "",
                     "max_length": 160
                 },
                 {
                     "key": "hero.subtitle",
                     "type": "textarea",
-                    "label": "Alt başlığı değiştir",
+                    "label": "Açıklama",
                     "default": "",
                     "max_length": 500
                 },
                 {
                     "key": "hero.cta_label",
                     "type": "text",
-                    "label": "Ana çağrı düğmesi yazısı",
+                    "label": "Ana düğme yazısı",
                     "default": "",
                     "max_length": 80
                 },
                 {
                     "key": "hero.cta_url",
                     "type": "url",
-                    "label": "Ana çağrı düğmesi bağlantısı",
+                    "label": "Ana düğme bağlantısı",
                     "default": ""
                 },
                 {
                     "key": "hero.height",
                     "type": "range",
-                    "label": "En düşük yükseklik",
-                    "default": 500,
+                    "label": "Karşılama alanı yüksekliği",
+                    "default": 390,
                     "min": 320,
                     "max": 820,
                     "step": 20
@@ -390,7 +390,7 @@
                 {
                     "key": "hero.alignment",
                     "type": "select",
-                    "label": "Hizalama",
+                    "label": "Metin hizası",
                     "default": "left",
                     "options": {
                         "left": "Sol",
@@ -400,33 +400,174 @@
                 {
                     "key": "hero.show_server_status",
                     "type": "toggle",
-                    "label": "Sunucu durumu bileşeni",
+                    "label": "Sunucu durumunu göster",
                     "default": true
                 },
                 {
                     "key": "hero.focal_point",
                     "type": "select",
-                    "label": "Görsel odak noktası",
+                    "label": "Görsel odağı",
                     "default": "center",
                     "options": {
                         "left": "Sol",
                         "center": "Orta",
                         "right": "Sağ"
                     }
+                }
+            ]
+        },
+        {
+            "key": "global_hero",
+            "label": "Tüm sayfalar için slider",
+            "description": "Ana sayfa dahil tüm genel sayfalarda ortak kullanılan dönen slider. Slaytları buradan bir kez düzenle.",
+            "settings": [
+                {
+                    "key": "global_hero.show",
+                    "type": "toggle",
+                    "label": "Karşılama sliderını göster",
+                    "default": true
                 },
                 {
-                    "key": "hero.eyebrow",
+                    "key": "global_hero.eyebrow",
                     "type": "text",
                     "label": "Karşılama üst etiketi",
                     "default": "",
-                    "max_length": 100
+                    "max_length": 100,
+                    "help": "Boş bırakılırsa site adı kullanılır."
+                },
+                {
+                    "key": "global_hero.show_eyebrow",
+                    "type": "toggle",
+                    "label": "Üst etiketi göster",
+                    "default": true
+                },
+                {
+                    "key": "global_hero.show_server",
+                    "type": "toggle",
+                    "label": "Sunucu durum kartını göster",
+                    "default": true
+                },
+                {
+                    "key": "global_hero.server_label",
+                    "type": "text",
+                    "label": "Sunucu durum kartı başlığı",
+                    "default": "",
+                    "max_length": 80
+                },
+                {
+                    "key": "global_hero.slide_1_title",
+                    "type": "text",
+                    "label": "1. slayt başlığı",
+                    "default": "Yeni dünyalara bağlan",
+                    "max_length": 160
+                },
+                {
+                    "key": "global_hero.slide_1_subtitle",
+                    "type": "textarea",
+                    "label": "1. slayt açıklaması",
+                    "default": "Warext topluluğunda sunucuları keşfet, haberleri takip et ve macerana katıl.",
+                    "max_length": 500
+                },
+                {
+                    "key": "global_hero.slide_1_artwork",
+                    "type": "image",
+                    "label": "1. slayt arka planı",
+                    "default": "/assets/illustrations/hero-modern.webp"
+                },
+                {
+                    "key": "global_hero.slide_1_cta_label",
+                    "type": "text",
+                    "label": "1. slayt düğmesi",
+                    "default": "Sunucuları keşfet",
+                    "max_length": 80
+                },
+                {
+                    "key": "global_hero.slide_1_cta_url",
+                    "type": "url",
+                    "label": "1. slayt düğme bağlantısı",
+                    "default": "/sunucu"
+                },
+                {
+                    "key": "global_hero.slide_2_title",
+                    "type": "text",
+                    "label": "2. slayt başlığı",
+                    "default": "Topluluğa katıl",
+                    "max_length": 160
+                },
+                {
+                    "key": "global_hero.slide_2_subtitle",
+                    "type": "textarea",
+                    "label": "2. slayt açıklaması",
+                    "default": "Warext üyelerini keşfet ve topluluk haberlerinden haberdar ol.",
+                    "max_length": 500
+                },
+                {
+                    "key": "global_hero.slide_2_artwork",
+                    "type": "image",
+                    "label": "2. slayt arka planı",
+                    "default": "/assets/illustrations/announcement-community.webp"
+                },
+                {
+                    "key": "global_hero.slide_2_cta_label",
+                    "type": "text",
+                    "label": "2. slayt düğmesi",
+                    "default": "Üyeleri keşfet",
+                    "max_length": 80
+                },
+                {
+                    "key": "global_hero.slide_2_cta_url",
+                    "type": "url",
+                    "label": "2. slayt düğme bağlantısı",
+                    "default": "/uyeler"
+                },
+                {
+                    "key": "global_hero.slide_3_title",
+                    "type": "text",
+                    "label": "3. slayt başlığı",
+                    "default": "Maceranı seç",
+                    "max_length": 160
+                },
+                {
+                    "key": "global_hero.slide_3_subtitle",
+                    "type": "textarea",
+                    "label": "3. slayt açıklaması",
+                    "default": "Rütbeleri, kasaları ve topluluk için hazırlanan içerikleri incele.",
+                    "max_length": 500
+                },
+                {
+                    "key": "global_hero.slide_3_artwork",
+                    "type": "image",
+                    "label": "3. slayt arka planı",
+                    "default": "/assets/illustrations/news-season.webp"
+                },
+                {
+                    "key": "global_hero.slide_3_cta_label",
+                    "type": "text",
+                    "label": "3. slayt düğmesi",
+                    "default": "Mağazayı keşfet",
+                    "max_length": 80
+                },
+                {
+                    "key": "global_hero.slide_3_cta_url",
+                    "type": "url",
+                    "label": "3. slayt düğme bağlantısı",
+                    "default": "/magaza"
+                },
+                {
+                    "key": "global_hero.interval",
+                    "type": "range",
+                    "label": "Otomatik geçiş süresi (saniye)",
+                    "default": 7,
+                    "min": 4,
+                    "max": 15,
+                    "step": 1
                 }
             ]
         },
         {
             "key": "homepage",
             "label": "Ana sayfa",
-            "description": "Ana sayfa bölümlerinin varsayılan sırası ve içerik yoğunluğu.",
+            "description": "Ana sayfada gösterilecek bölümler.",
             "settings": [
                 {
                     "key": "homepage.section_order",
@@ -436,7 +577,6 @@
                         "announcement",
                         "hero",
                         "server_status",
-                        "server_ip",
                         "featured_news",
                         "featured_products",
                         "store_categories",
@@ -461,7 +601,7 @@
                         "custom": "Özel içerik",
                         "footer_cta": "Alt bilgi çağrısı"
                     },
-                    "help": "Bölümleri Tema Stüdyosu aracılığıyla sürükleyerek sıralayabilirsiniz; site sahibinin ana sayfa düzeni ayrıca korunur."
+                    "help": "Tema düzenleyicisinde ana sayfa bölümlerinin sırası değiştirilebilir."
                 },
                 {
                     "key": "homepage.item_count",
@@ -475,7 +615,7 @@
                 {
                     "key": "homepage.section_variant",
                     "type": "select",
-                    "label": "Varsayılan bölüm görünümü",
+                    "label": "Bölüm görünümü",
                     "default": "default",
                     "options": {
                         "default": "Varsayılan",
@@ -489,14 +629,14 @@
                     "label": "Öne çıkarılacak içerik",
                     "default": "",
                     "max_length": 190,
-                    "help": "Uyumlu ana sayfa bölümlerinde kullanılacak içerik anahtarı."
+                    "help": "Uyumlu ana sayfa bölümlerinde kullanılacak içerik seçimi."
                 }
             ]
         },
         {
             "key": "store",
             "label": "Mağaza",
-            "description": "Mağaza ızgarası, kategori menüsü ve ürün kartlarının görünümü.",
+            "description": "Mağaza kategori menüsü ve ürün kartları.",
             "settings": [
                 {
                     "key": "store.category_nav",
@@ -521,7 +661,7 @@
                 {
                     "key": "store.card_variant",
                     "type": "enum",
-                    "label": "Kart biçimi",
+                    "label": "Ürün kartı biçimi",
                     "default": "elevated",
                     "options": {
                         "outline": "Çerçeveli",
@@ -532,8 +672,8 @@
                 {
                     "key": "store.image_ratio",
                     "type": "select",
-                    "label": "Görsel oranı",
-                    "default": "1:1",
+                    "label": "Ürün görsel oranı",
+                    "default": "16:9",
                     "options": {
                         "4:3": "4:3",
                         "16:9": "16:9",
@@ -543,13 +683,13 @@
                 {
                     "key": "store.featured_category",
                     "type": "toggle",
-                    "label": "Öne çıkan kategori",
+                    "label": "Öne çıkan kategoriyi göster",
                     "default": false
                 },
                 {
                     "key": "store.show_category",
                     "type": "toggle",
-                    "label": "Kategoriyi göster",
+                    "label": "Kategori adını göster",
                     "default": true
                 },
                 {
@@ -569,16 +709,16 @@
         {
             "key": "profile",
             "label": "Profil",
-            "description": "Profil kapağı, avatar ve Minecraft kimliğinin görünümü.",
+            "description": "Üye profili ve Minecraft kimliği görünümü.",
             "settings": [
                 {
                     "key": "profile.hero_variant",
                     "type": "enum",
-                    "label": "Karşılama alanı biçimi",
-                    "default": "compact",
+                    "label": "Profil üst bölümü",
+                    "default": "banner",
                     "options": {
                         "compact": "Kompakt",
-                        "banner": "Afiş",
+                        "banner": "Kapak görseli",
                         "character": "Karakter"
                     }
                 },
@@ -589,7 +729,7 @@
                     "default": "grid",
                     "options": {
                         "grid": "Izgara",
-                        "inline": "Inline"
+                        "inline": "Yatay"
                     }
                 },
                 {
@@ -598,7 +738,7 @@
                     "label": "Avatar biçimi",
                     "default": "rounded",
                     "options": {
-                        "round": "Yuvarlak",
+                        "round": "Daire",
                         "rounded": "Yuvarlatılmış",
                         "square": "Kare"
                     }
@@ -606,7 +746,7 @@
                 {
                     "key": "profile.minecraft_visual",
                     "type": "toggle",
-                    "label": "Minecraft kimliği görünümü",
+                    "label": "Minecraft kimliğini göster",
                     "default": true
                 }
             ]
@@ -614,12 +754,12 @@
         {
             "key": "footer",
             "label": "Alt bilgi",
-            "description": "Alt bilgi yoğunluğu ve bağlantıların görünürlüğü.",
+            "description": "Alt bilgi düzeni ve bağlantıları.",
             "settings": [
                 {
                     "key": "footer.columns",
                     "type": "range",
-                    "label": "Sütun sayısı",
+                    "label": "Alt bilgi sütun sayısı",
                     "default": 4,
                     "min": 2,
                     "max": 5,
@@ -628,19 +768,19 @@
                 {
                     "key": "footer.social_links",
                     "type": "toggle",
-                    "label": "Sosyal bağlantılar",
+                    "label": "Sosyal bağlantıları göster",
                     "default": true
                 },
                 {
                     "key": "footer.server_status",
                     "type": "toggle",
-                    "label": "Sunucu durumu",
+                    "label": "Sunucu durumunu göster",
                     "default": true
                 },
                 {
                     "key": "footer.legal_links",
                     "type": "toggle",
-                    "label": "Yasal bağlantılar",
+                    "label": "Yasal bağlantıları göster",
                     "default": true
                 },
                 {
@@ -648,45 +788,45 @@
                     "type": "toggle",
                     "label": "Warext bilgisini göster",
                     "default": true,
-                    "help": "Kurulu ürünün lisans ve kaynak gösterme koşullarına bağlıdır."
+                    "help": "Yüklenen ürün ve lisans koşullarına bağlıdır."
                 },
                 {
                     "key": "footer.show_navigation",
                     "type": "toggle",
-                    "label": "Alt bilgi menüsü",
+                    "label": "Alt bilgi menüsünü göster",
                     "default": true
                 },
                 {
                     "key": "footer.cta_enabled",
                     "type": "toggle",
-                    "label": "Alt sayfa çağrı alanı",
+                    "label": "Sayfa sonu çağrısını göster",
                     "default": true
                 },
                 {
                     "key": "footer.cta_title",
                     "type": "text",
                     "label": "Çağrı başlığı",
-                    "default": "Sunucuda yerini al",
+                    "default": "Topluluğa katıl",
                     "max_length": 120
                 },
                 {
                     "key": "footer.cta_text",
                     "type": "textarea",
                     "label": "Çağrı açıklaması",
-                    "default": "Sunucular, haberler ve hesabın tek merkezde.",
+                    "default": "Sunucu, mağaza ve topluluk tek yerde.",
                     "max_length": 320
                 },
                 {
                     "key": "footer.cta_label",
                     "type": "text",
-                    "label": "Çağrı düğmesi yazısı",
-                    "default": "Hemen Katıl",
+                    "label": "Düğme yazısı",
+                    "default": "Kayıt Ol",
                     "max_length": 60
                 },
                 {
                     "key": "footer.cta_url",
                     "type": "url",
-                    "label": "Çağrı düğmesi bağlantısı",
+                    "label": "Düğme bağlantısı",
                     "default": "/register"
                 },
                 {
@@ -727,21 +867,61 @@
             ]
         },
         {
+            "key": "mode",
+            "label": "Açık / koyu görünüm",
+            "description": "Varsayılan Warext görünümünü ziyaretçinin seçmesine veya site genelinde sabitlemeye izin verir.",
+            "settings": [
+                {
+                    "key": "mode.policy",
+                    "type": "enum",
+                    "label": "Görünüm kuralı",
+                    "default": "user",
+                    "options": {
+                        "user": "Ziyaretçi seçebilsin",
+                        "light": "Açık görünümü kullan",
+                        "dark": "Koyu görünümü kullan",
+                        "system": "Cihaz ayarını izle"
+                    },
+                    "help": "Zorunlu görünüm seçeneği, ziyaretçinin kaydettiği tercihi geçersiz kılar."
+                },
+                {
+                    "key": "mode.default",
+                    "type": "enum",
+                    "label": "İlk ziyaret görünümü",
+                    "default": "light",
+                    "options": {
+                        "light": "Açık",
+                        "dark": "Koyu",
+                        "system": "Cihaz ayarını izle"
+                    },
+                    "help": "Kullanıcının daha önce kaydettiği tercih yoksa uygulanır."
+                },
+                {
+                    "key": "mode.user_choice",
+                    "type": "toggle",
+                    "label": "Görünüm değiştirme düğmesini göster",
+                    "default": true,
+                    "help": "Ziyaretçinin üst menüden açık veya koyu görünümü seçmesini sağlar."
+                }
+            ]
+        },
+        {
             "key": "cards",
             "label": "Kartlar",
-            "description": "Kartların köşe, kenarlık, gölge, bulanıklık, üzerine gelme ve görsel ayarları.",
+            "description": "Kart kenarlıkları, gölgeler ve görsel oranları.",
             "settings": [
                 {
                     "key": "cards.radius",
                     "type": "select",
                     "label": "Kart köşe yuvarlaklığı",
-                    "default": "18px",
+                    "default": "7px",
                     "options": {
-                        "12px": "12 px",
-                        "14px": "14 px",
-                        "18px": "18 px",
-                        "20px": "20 px",
-                        "24px": "24 px"
+                        "7px": "7 piksel",
+                        "12px": "12 piksel",
+                        "14px": "14 piksel",
+                        "18px": "18 piksel",
+                        "20px": "20 piksel",
+                        "24px": "24 piksel"
                     }
                 },
                 {
@@ -762,14 +942,14 @@
                     "default": "soft",
                     "options": {
                         "none": "Yok",
-                        "soft": "Yumuşak",
+                        "soft": "Hafif",
                         "strong": "Belirgin"
                     }
                 },
                 {
                     "key": "cards.blur",
                     "type": "range",
-                    "label": "Yüzey bulanıklığı",
+                    "label": "Bulanıklık",
                     "default": 0,
                     "min": 0,
                     "max": 24,
@@ -779,7 +959,7 @@
                     "key": "cards.hover",
                     "type": "enum",
                     "label": "Üzerine gelme efekti",
-                    "default": "lift",
+                    "default": "none",
                     "options": {
                         "none": "Yok",
                         "lift": "Yükselme",
@@ -789,8 +969,8 @@
                 {
                     "key": "cards.media_ratio",
                     "type": "select",
-                    "label": "Medya oranı",
-                    "default": "4:3",
+                    "label": "Görsel oranı",
+                    "default": "16:9",
                     "options": {
                         "16:9": "16:9",
                         "4:3": "4:3",
@@ -803,12 +983,12 @@
         {
             "key": "motion",
             "label": "Hareket",
-            "description": "Tema hareketlerinin yoğunluğu. Azaltılmış hareket tercihi her zaman önceliklidir.",
+            "description": "Hareket ve azaltılmış hareket tercihi.",
             "settings": [
                 {
                     "key": "motion.level",
                     "type": "enum",
-                    "label": "Hareket yoğunluğu",
+                    "label": "Hareket düzeyi",
                     "default": "subtle",
                     "options": {
                         "off": "Kapalı",
@@ -822,7 +1002,7 @@
         {
             "key": "advanced",
             "label": "Gelişmiş",
-            "description": "Doğrulanan gelişmiş görünüm ayarları ve güvenli görsel adresleri.",
+            "description": "Yasal sayfalar ve gelişmiş görünüm seçenekleri.",
             "settings": [
                 {
                     "key": "legal.layout",
@@ -837,7 +1017,7 @@
                 {
                     "key": "legal.max_width",
                     "type": "enum",
-                    "label": "Yasal içerik genişliği",
+                    "label": "Yasal metin genişliği",
                     "default": "readable",
                     "options": {
                         "readable": "Okunabilir",
@@ -847,7 +1027,7 @@
                 {
                     "key": "advanced.asset_base_url",
                     "type": "url",
-                    "label": "İsteğe bağlı görsel adresi kökü",
+                    "label": "İsteğe bağlı görsel sunucusu",
                     "default": "",
                     "placeholder": "https://cdn.example.com"
                 },
@@ -862,7 +1042,7 @@
         },
         {
             "key": "imagery",
-            "label": "Site Görselleri",
+            "label": "Görseller",
             "description": "Sayfa görsellerini, boş durum illüstrasyonlarını ve varsayılan avatarı düzenleyin.",
             "settings": [
                 {
@@ -890,7 +1070,7 @@
                     "key": "images.empty_store",
                     "type": "image",
                     "label": "Boş mağaza görseli",
-                    "default": "/assets/illustrations/crates.svg",
+                    "default": "/assets/illustrations/product-crates-v1.webp",
                     "placeholder": "/uploads/gorsel.webp veya HTTPS görsel adresi"
                 },
                 {

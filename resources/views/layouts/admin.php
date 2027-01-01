@@ -123,20 +123,33 @@ $displayName = trim((string) ($adminUser['display_name'] ?? ''));
 if ($displayName === '') {
     $displayName = (string) ($adminUser['username'] ?? 'Yönetici');
 }
+$mcName = trim((string) ($adminUser['minecraft_username'] ?? '')) ?: trim((string) ($adminUser['username'] ?? 'Steve'));
+$mcClean = preg_replace('/[^A-Za-z0-9_]/', '', $mcName) ?: 'Steve';
+$mcHeadPrimary = 'https://mc-heads.net/avatar/' . rawurlencode($mcClean) . '/96';
+$mcHeadFallback = 'https://minotar.net/helm/' . rawurlencode($mcClean) . '/96';
+$adminEmail = trim((string) ($adminUser['email'] ?? ''));
+$rankInfo = is_array($adminHighestRank ?? null) ? $adminHighestRank : ['label' => 'Yönetici', 'kind' => 'role'];
+if (empty($adminHighestRank) && !empty($adminUser['role_names'])) {
+    $roleList = array_values(array_filter(array_map('trim', explode('||', (string) $adminUser['role_names']))));
+    if ($roleList !== []) {
+        $rankInfo = ['label' => $roleList[0], 'kind' => 'role'];
+    }
+}
+$logoutCsrf = (string) ($csrf ?? (new \Warext\MinecraftWeb\Security\Csrf())->token());
 $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
 ?>
 <!doctype html>
-<html lang="<?= htmlspecialchars((string) ($locale ?? 'tr'), ENT_QUOTES, 'UTF-8') ?>" dir="<?= htmlspecialchars((string) (array_column($availableLocales ?? [], 'direction', 'code')[$locale ?? 'tr'] ?? 'ltr'), ENT_QUOTES, 'UTF-8') ?>" data-theme="<?= htmlspecialchars((string) ($theme['key'] ?? 'default'), ENT_QUOTES, 'UTF-8') ?>" style="<?= htmlspecialchars((string) ($theme['css_variables'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+<html lang="<?= htmlspecialchars((string) ($locale ?? 'tr'), ENT_QUOTES, 'UTF-8') ?>" dir="<?= htmlspecialchars((string) (array_column($availableLocales ?? [], 'direction', 'code')[$locale ?? 'tr'] ?? 'ltr'), ENT_QUOTES, 'UTF-8') ?>" data-theme="<?= htmlspecialchars((string) ($theme['key'] ?? 'default'), ENT_QUOTES, 'UTF-8') ?>" data-admin-theme="dark" style="<?= htmlspecialchars((string) ($theme['css_variables'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/png" href="<?= htmlspecialchars($adminFavicon, ENT_QUOTES, 'UTF-8') ?>">
   <link rel="apple-touch-icon" href="<?= htmlspecialchars($adminFavicon, ENT_QUOTES, 'UTF-8') ?>">
   <title><?= htmlspecialchars($pageTitleText, ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></title>
   <link rel="stylesheet" href="/assets/app-admin.css?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app-admin.css') ?: 0)) ?>">
   <link rel="stylesheet" href="/assets/admin-workspace-fixes.css?v=686">
-  <link rel="stylesheet" href="/assets/admin-enhancements.css?v=1.0.47">
+  <link rel="stylesheet" href="/assets/admin-enhancements.css?v=1.0.48">
 </head>
 <body class="admin-body admin-v3-body">
 <a class="skip-link" href="#admin-content">İçeriğe geç</a>
@@ -144,10 +157,19 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
   <aside id="admin-sidebar" class="admin-v3-sidebar" data-admin-sidebar aria-label="Yönetim navigasyonu">
     <div class="admin-v3-sidebar__brand">
       <a href="/admin" aria-label="<?= htmlspecialchars($adminBrandName, ENT_QUOTES, 'UTF-8') ?> yönetim paneli">
-        <?php if ($adminBrandLogo !== null): ?><img class="admin-v3-sidebar__brand-logo" src="<?= htmlspecialchars($adminBrandLogo, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($adminBrandName, ENT_QUOTES, 'UTF-8') ?>" width="150" height="40">
-        <?php else: ?><span class="admin-v3-brand-mark" aria-hidden="true"><img src="/assets/brand/warext-server-logo-v1.png" alt="" width="38" height="38"></span><span><strong><?= htmlspecialchars($adminBrandName, ENT_QUOTES, 'UTF-8') ?></strong><small>YÖNETİM MERKEZİ</small></span><?php endif; ?>
+        <span class="admin-v3-brand-mark" aria-hidden="true"><img src="<?= htmlspecialchars($adminBrandLogo ?? '/assets/brand/warext-server-logo-v1.png', ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($adminBrandName, ENT_QUOTES, 'UTF-8') ?>" width="38" height="38"></span>
+        <span><strong><?= htmlspecialchars($adminBrandName, ENT_QUOTES, 'UTF-8') ?></strong><small>YÖNETİM MERKEZİ</small></span>
       </a>
       <button class="admin-v3-sidebar__close" type="button" data-admin-toggle aria-label="Yönetim menüsünü kapat" aria-controls="admin-sidebar" aria-expanded="false"><?= $this->render('components.ui.icon',['name'=>'close']) ?></button>
+    </div>
+
+    <div class="admin-v3-profile-card">
+      <img class="admin-v3-profile-card__head" src="<?= htmlspecialchars($mcHeadPrimary, ENT_QUOTES, 'UTF-8') ?>" data-fallback-src="<?= htmlspecialchars($mcHeadFallback, ENT_QUOTES, 'UTF-8') ?>" onerror="if(this.dataset.fallbackUsed!=='1'){this.dataset.fallbackUsed='1';this.src=this.dataset.fallbackSrc;}else{this.onerror=null;this.src='/assets/illustrations/minecraft-avatar-default.svg';}" alt="<?= htmlspecialchars($mcClean, ENT_QUOTES, 'UTF-8') ?>" width="44" height="44" loading="eager">
+      <div class="admin-v3-profile-card__meta">
+        <strong><?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></strong>
+        <small><?= htmlspecialchars($adminEmail !== '' ? $adminEmail : 'Yönetici hesabı', ENT_QUOTES, 'UTF-8') ?></small>
+        <span class="admin-v3-rank-banner"><?= htmlspecialchars((string) ($rankInfo['label'] ?? 'Yönetici'), ENT_QUOTES, 'UTF-8') ?></span>
+      </div>
     </div>
 
     <div class="admin-nav-search">
@@ -188,11 +210,16 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
     </nav>
 
     <div class="admin-v3-sidebar__footer">
-      <div class="admin-v3-user">
-        <span class="admin-v3-user__avatar" aria-hidden="true"><?= htmlspecialchars($initial, ENT_QUOTES, 'UTF-8') ?></span>
-        <span><strong><?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></strong><small><?= htmlspecialchars((string)($adminUser['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?></small></span>
+      <div class="admin-v3-footer-actions">
+        <div class="admin-v3-footer-actions__row">
+          <a class="admin-v3-footer-btn admin-v3-footer-btn--site" href="/"><?= $this->render('components.ui.icon',['name'=>'external-link']) ?> Siteye Git</a>
+          <button class="admin-v3-footer-btn admin-v3-footer-btn--help" type="button" data-admin-help-placeholder title="Yardım bağlantısı yakında tanımlanacaktır"><?= $this->render('components.ui.icon',['name'=>'shield']) ?> Yardım Al</button>
+        </div>
+        <form method="post" action="/logout" class="admin-v3-footer-logout">
+          <input type="hidden" name="_csrf" value="<?= htmlspecialchars($logoutCsrf, ENT_QUOTES, 'UTF-8') ?>">
+          <button class="admin-v3-footer-btn admin-v3-footer-btn--logout" type="submit"><?= $this->render('components.ui.icon',['name'=>'close']) ?> Çıkış Yap</button>
+        </form>
       </div>
-      <a class="admin-v3-site-link" href="/"><?= $this->render('components.ui.icon',['name'=>'external-link']) ?> Siteyi Aç</a>
     </div>
   </aside>
   <button class="admin-v3-overlay" type="button" data-admin-overlay aria-label="Yönetim menüsünü kapat" tabindex="-1"></button>
@@ -208,7 +235,6 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
         </nav>
       </div>
       <div class="admin-v3-topbar__actions">
-        <button class="btn" type="button" data-admin-theme-toggle aria-pressed="false">Koyu görünüm</button>
         <details class="admin-locale-menu"><summary class="btn" aria-label="Dil seç">🌐 <?= htmlspecialchars(strtoupper((string) ($locale ?? 'tr')), ENT_QUOTES, 'UTF-8') ?></summary><div class="admin-locale-menu__items"><?php foreach (($availableLocales ?? []) as $availableLocale): if (!is_array($availableLocale)) continue; $code=(string)($availableLocale['code']??'tr'); ?><a lang="<?= htmlspecialchars($code, ENT_QUOTES, 'UTF-8') ?>" href="/dil/<?= rawurlencode($code) ?>?return_to=<?= rawurlencode((string) ($currentPath ?? '/admin')) ?>"><?= htmlspecialchars((string)($availableLocale['native_name']??$code), ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?></div></details>
         <?php foreach ($pageActions as $action):
           if (!is_array($action)) continue;
@@ -230,9 +256,9 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
 <script src="/assets/rich-editor-jodit.js?v=1" defer></script>
 <script src="/assets/app.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app.js') ?: 0)) ?>" defer></script>
 <script src="/assets/admin-auto-slug.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/admin-auto-slug.js') ?: 0)) ?>" defer></script>
-<script src="/assets/admin-toast.js?v=1.0.42" defer></script>
-<script src="/assets/admin-media-upload.js?v=1.0.42" defer></script>
-<script src="/assets/admin-product-editor.js?v=1.0.42" defer></script>
-<script src="/assets/admin-enhancements.js?v=1.0.47" defer></script>
+<script src="/assets/admin-toast.js?v=1.0.48" defer></script>
+<script src="/assets/admin-media-upload.js?v=1.0.48" defer></script>
+<script src="/assets/admin-product-editor.js?v=1.0.48" defer></script>
+<script src="/assets/admin-enhancements.js?v=1.0.48" defer></script>
 </body>
 </html>

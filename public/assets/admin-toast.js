@@ -61,9 +61,56 @@
       const txt = el.textContent?.trim();
       if (txt) showToast('success', txt);
     });
+    document.addEventListener('click', (event) => {
+      const helpBtn = event.target instanceof Element ? event.target.closest('[data-admin-help-placeholder]') : null;
+      if (helpBtn) {
+        event.preventDefault();
+        showToast('success', 'Yardım bağlantısı yakında tanımlanacaktır.');
+      }
+    });
   });
 
-  // Progressive AJAX save for admin forms explicitly marked with data-ajax-save (no full page reload).
+  const refreshLivePanels = async (form) => {
+    try {
+      const res = await fetch(window.location.href, {
+        credentials: 'same-origin',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      });
+      if (!res.ok) return false;
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      let updated = false;
+      const curPanels = [...document.querySelectorAll('.admin-crud-panel')];
+      const nextPanels = [...doc.querySelectorAll('.admin-crud-panel')];
+      curPanels.forEach((panel, idx) => {
+        if (nextPanels[idx]) {
+          panel.replaceWith(nextPanels[idx]);
+          updated = true;
+        }
+      });
+      document.querySelectorAll('[data-ajax-refresh]').forEach((zone) => {
+        const key = zone.getAttribute('data-ajax-refresh') || '';
+        const replacement = doc.querySelector(`[data-ajax-refresh="${key}"]`);
+        if (replacement) {
+          zone.replaceWith(replacement);
+          updated = true;
+        }
+      });
+      document.querySelectorAll('[data-sortable-list]').forEach(initSortable);
+      const idInput = form.querySelector('input[name="id"], input[name="product_id"]');
+      if (!idInput || !idInput.value || idInput.value.trim() === '') {
+        form.reset();
+        form.querySelectorAll('textarea').forEach((ta) => {
+          if (ta.jodit) ta.jodit.value = '';
+        });
+      }
+      return updated;
+    } catch (_) {
+      return false;
+    }
+  };
+
+  // Progressive AJAX save for admin forms explicitly marked with data-ajax-save (live DOM refresh without reload).
   document.addEventListener('submit', async (event) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-ajax-save')) return;
@@ -89,13 +136,22 @@
           if (data.redirect) {
             window.setTimeout(() => { window.location.href = data.redirect; }, 450);
           } else {
+            if (form.dataset.reloadOnSuccess === '1') {
+              const swapped = await refreshLivePanels(form);
+              if (!swapped) {
+                window.setTimeout(() => window.location.reload(), 350);
+              }
+            }
             form.dispatchEvent(new CustomEvent('warext:saved', { bubbles: true, detail: data }));
           }
         }
       } else if (res.ok) {
         showToast('success', 'İşlem kaydedildi.');
         if (form.dataset.reloadOnSuccess === '1') {
-          window.setTimeout(() => window.location.reload(), 350);
+          const swapped = await refreshLivePanels(form);
+          if (!swapped) {
+            window.setTimeout(() => window.location.reload(), 350);
+          }
         }
       } else {
         showToast('error', 'Sunucu isteği reddetti (HTTP ' + res.status + ').', 'HTTP-' + res.status);

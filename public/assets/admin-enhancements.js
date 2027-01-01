@@ -1,23 +1,7 @@
 (() => {
   const root = document.documentElement;
-  const key = 'warext-admin-theme';
-  const saved = localStorage.getItem(key);
-  if (saved === 'dark') root.dataset.adminTheme = 'dark';
-  document.querySelectorAll('[data-admin-theme-toggle]').forEach((button) => {
-    const update = () => {
-      const dark = root.dataset.adminTheme === 'dark';
-      button.setAttribute('aria-pressed', String(dark));
-      button.textContent = dark ? 'Açık görünüm' : 'Koyu görünüm';
-    };
-    update();
-    button.addEventListener('click', () => {
-      const dark = root.dataset.adminTheme !== 'dark';
-      if (dark) root.dataset.adminTheme = 'dark'; else delete root.dataset.adminTheme;
-      localStorage.setItem(key, dark ? 'dark' : 'light');
-      update();
-      document.dispatchEvent(new Event('warext:admin-theme-changed'));
-    });
-  });
+  root.dataset.adminTheme = 'dark';
+  try { localStorage.setItem('warext-admin-theme', 'dark'); } catch (_) {}
 
   document.querySelectorAll('[data-queue-placeholder-fields]').forEach((host) => {
     const form = host.closest('form');

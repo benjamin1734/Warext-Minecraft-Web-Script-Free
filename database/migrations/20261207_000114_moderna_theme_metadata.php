@@ -13,6 +13,7 @@ return new class implements MigrationInterface {
     {
         $root = dirname(__DIR__, 2);
         $manifestPath = $root . '/themes/nameless-revamp/theme.json';
+        if (!is_file($manifestPath)) { $manifestPath = $root . '/themes/default/theme.json'; }
         $manifestHash = is_file($manifestPath) ? hash_file('sha256', $manifestPath) : false;
         if (!is_string($manifestHash)) {
             throw new RuntimeException('Moderna theme manifest is missing or unreadable.');

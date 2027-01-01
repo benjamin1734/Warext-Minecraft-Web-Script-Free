@@ -13,22 +13,22 @@
     white-space: nowrap;
     line-height: 1;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero {
+  html[data-theme="default"] .global-page-hero {
     min-height: 0;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__slides {
+  html[data-theme="default"] .global-page-hero__slides {
     position: relative;
     inset: auto;
     display: grid;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__slide {
+  html[data-theme="default"] .global-page-hero__slide {
     position: relative;
     inset: auto;
     grid-area: 1 / 1;
     min-width: 0;
     align-items: start;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__layout {
+  html[data-theme="default"] .global-page-hero__layout {
     box-sizing: border-box;
     width: calc(100% - 32px);
     min-height: 0;
@@ -36,24 +36,24 @@
     gap: 16px;
     padding: 24px 0 64px;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__server {
+  html[data-theme="default"] .global-page-hero__server {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
     padding: 12px;
     gap: 10px;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__server > img {
+  html[data-theme="default"] .global-page-hero__server > img {
     flex: 0 0 46px;
     width: 46px;
     height: 46px;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__controls {
+  html[data-theme="default"] .global-page-hero__controls {
     right: 16px;
     bottom: 12px;
     gap: 8px;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__controls > button {
+  html[data-theme="default"] .global-page-hero__controls > button {
     width: 40px;
     height: 40px;
     min-width: 40px;
@@ -217,22 +217,22 @@ html .admin-v3-body td:last-child { min-width: 7.5rem; white-space: nowrap; }
     white-space: nowrap;
     line-height: 1;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero {
+  html[data-theme="default"] .global-page-hero {
     min-height: 0;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__slides {
+  html[data-theme="default"] .global-page-hero__slides {
     position: relative;
     inset: auto;
     display: grid;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__slide {
+  html[data-theme="default"] .global-page-hero__slide {
     position: relative;
     inset: auto;
     grid-area: 1 / 1;
     min-width: 0;
     align-items: start;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__layout {
+  html[data-theme="default"] .global-page-hero__layout {
     box-sizing: border-box;
     width: calc(100% - 32px);
     min-height: 0;
@@ -240,24 +240,24 @@ html .admin-v3-body td:last-child { min-width: 7.5rem; white-space: nowrap; }
     gap: 16px;
     padding: 24px 0 64px;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__server {
+  html[data-theme="default"] .global-page-hero__server {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
     padding: 12px;
     gap: 10px;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__server > img {
+  html[data-theme="default"] .global-page-hero__server > img {
     flex: 0 0 46px;
     width: 46px;
     height: 46px;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__controls {
+  html[data-theme="default"] .global-page-hero__controls {
     right: 16px;
     bottom: 12px;
     gap: 8px;
   }
-  html[data-theme="nameless-revamp"] .global-page-hero__controls > button {
+  html[data-theme="default"] .global-page-hero__controls > button {
     width: 40px;
     height: 40px;
     min-width: 40px;

@@ -1,7 +1,7 @@
 <?php
 $homepageSections = is_array($homepageSections ?? null) ? array_values($homepageSections) : [];
-$useDefaultNetworkRail = (string) ($theme['key'] ?? '') === 'default';
-$useDefaultCompositionZones = $useDefaultNetworkRail;
+$useDefaultNetworkRail = false;
+$useDefaultCompositionZones = false;
 $networkRailKeys = ['server_status', 'server_ip', 'discord'];
 $sectionCount = count($homepageSections);
 $showcaseIndexes = [];

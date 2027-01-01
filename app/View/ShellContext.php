@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Warext\MinecraftWeb\View;
 
 use Warext\MinecraftWeb\Auth\AuthService;
+use Warext\MinecraftWeb\Services\Admin\AdminRankResolver;
 use Warext\MinecraftWeb\Repositories\CartRepository;
 use Warext\MinecraftWeb\Repositories\MinecraftServerRepository;
 use Warext\MinecraftWeb\Repositories\NotificationRepository;
@@ -186,6 +187,7 @@ final class ShellContext
             'currentPath' => $currentPath,
             'theme' => $theme,
             'shellUser' => $user,
+            'adminHighestRank' => AdminRankResolver::forUser($this->pdo, $userId, $user),
             'shellCanAdmin' => $userId !== null && (
                 ($adminPermissions['admin.access'] ?? false)
                 || (!str_starts_with($currentPath, '/admin')

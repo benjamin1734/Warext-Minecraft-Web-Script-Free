@@ -1,30 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Warext Default preview">
-  <rect width="800" height="450" fill="#0b0f14"/>
-  <circle cx="120" cy="24" r="170" fill="#35d39a" opacity=".07"/>
-  <circle cx="760" cy="36" r="150" fill="#f2b96b" opacity=".05"/>
-  <rect x="42" y="34" width="716" height="60" rx="14" fill="#111821" stroke="#273442"/>
-  <rect x="64" y="51" width="112" height="26" rx="8" fill="#35d39a"/>
-  <rect x="476" y="55" width="62" height="18" rx="7" fill="#273442"/>
-  <rect x="552" y="55" width="62" height="18" rx="7" fill="#273442"/>
-  <rect x="628" y="49" width="108" height="30" rx="9" fill="#17212c" stroke="#273442"/>
-  <rect x="42" y="120" width="466" height="188" rx="20" fill="#111821" stroke="#273442"/>
-  <rect x="66" y="148" width="94" height="14" rx="7" fill="#35d39a" opacity=".86"/>
-  <rect x="66" y="181" width="310" height="28" rx="8" fill="#f4f7fb" opacity=".9"/>
-  <rect x="66" y="222" width="360" height="12" rx="6" fill="#9aa7b5" opacity=".58"/>
-  <rect x="66" y="244" width="286" height="12" rx="6" fill="#9aa7b5" opacity=".42"/>
-  <rect x="66" y="270" width="122" height="28" rx="9" fill="#35d39a"/>
-  <rect x="206" y="270" width="108" height="28" rx="9" fill="#17212c" stroke="#273442"/>
-  <rect x="530" y="120" width="228" height="188" rx="20" fill="#111821" stroke="#273442"/>
-  <rect x="552" y="144" width="184" height="104" rx="15" fill="#17212c"/>
-  <rect x="574" y="264" width="106" height="14" rx="7" fill="#f4f7fb" opacity=".78"/>
-  <circle cx="716" cy="271" r="8" fill="#35d39a"/>
-  <rect x="42" y="332" width="220" height="82" rx="17" fill="#111821" stroke="#273442"/>
-  <rect x="290" y="332" width="220" height="82" rx="17" fill="#111821" stroke="#273442"/>
-  <rect x="538" y="332" width="220" height="82" rx="17" fill="#111821" stroke="#273442"/>
-  <rect x="62" y="352" width="88" height="11" rx="5" fill="#f2b96b" opacity=".8"/>
-  <rect x="310" y="352" width="88" height="11" rx="5" fill="#35d39a" opacity=".76"/>
-  <rect x="558" y="352" width="88" height="11" rx="5" fill="#6ca8ff" opacity=".72"/>
-  <rect x="62" y="378" width="148" height="9" rx="4" fill="#9aa7b5" opacity=".42"/>
-  <rect x="310" y="378" width="148" height="9" rx="4" fill="#9aa7b5" opacity=".42"/>
-  <rect x="558" y="378" width="148" height="9" rx="4" fill="#9aa7b5" opacity=".42"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Default theme preview</title>
+  <desc id="desc">Light community layout with a blue masthead, server status and forum content.</desc>
+  <rect width="1200" height="720" fill="#f3f6fa"/>
+  <rect width="1200" height="58" fill="#fff"/>
+  <path d="M0 57.5h1200" stroke="#d4d4d5"/>
+  <rect x="52" y="18" width="114" height="22" rx="3" fill="#1b1c1d"/>
+  <g fill="#4b5b73"><rect x="330" y="25" width="54" height="8" rx="4"/><rect x="404" y="25" width="50" height="8" rx="4"/><rect x="474" y="25" width="64" height="8" rx="4"/><rect x="558" y="25" width="44" height="8" rx="4"/></g>
+  <rect y="58" width="1200" height="254" fill="#28577d"/>
+  <rect y="58" width="1200" height="254" fill="url(#sky)" opacity=".75"/>
+  <text x="94" y="174" fill="#fff" font-family="Arial,sans-serif" font-size="46" font-weight="700">Minecraft community</text>
+  <text x="96" y="207" fill="#eaf4fb" font-family="Arial,sans-serif" font-size="17">News, players and conversations in one place</text>
+  <rect x="812" y="130" width="294" height="104" rx="8" fill="#fff"/>
+  <circle cx="840" cy="162" r="6" fill="#21ba45"/>
+  <text x="858" y="167" fill="#1b1c1d" font-family="Arial,sans-serif" font-size="17" font-weight="700">Server online</text>
+  <rect x="838" y="187" width="122" height="12" rx="6" fill="#e8eef4"/>
+  <rect x="838" y="187" width="83" height="12" rx="6" fill="#2185d0"/>
+  <rect x="52" y="342" width="226" height="242" rx="7" fill="#fff" stroke="#d4d4d5"/>
+  <rect x="302" y="342" width="550" height="242" rx="7" fill="#fff" stroke="#d4d4d5"/>
+  <rect x="876" y="342" width="272" height="242" rx="7" fill="#fff" stroke="#d4d4d5"/>
+  <g fill="#dfe5eb"><rect x="72" y="370" width="158" height="13" rx="6"/><rect x="72" y="403" width="180" height="40" rx="5"/><rect x="72" y="455" width="180" height="40" rx="5"/><rect x="72" y="507" width="180" height="40" rx="5"/><rect x="324" y="370" width="188" height="16" rx="7"/><rect x="324" y="411" width="506" height="54" rx="5"/><rect x="324" y="479" width="506" height="54" rx="5"/><rect x="898" y="370" width="182" height="15" rx="7"/><rect x="898" y="408" width="228" height="42" rx="5"/><rect x="898" y="464" width="228" height="42" rx="5"/></g>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4d8bb3"/><stop offset="1" stop-color="#183a5b"/></linearGradient></defs>
 </svg>

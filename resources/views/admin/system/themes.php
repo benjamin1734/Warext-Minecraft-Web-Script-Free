@@ -55,7 +55,7 @@ $draftFieldCount = is_array($studio['draft'] ?? null) ? count($studio['draft']) 
   <?php if (!empty($message)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'success','title'=>'Tema Stüdyosu güncellendi','message'=>(string)$message]) ?><?php endif; ?>
   <?php if (!empty($error)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'danger','title'=>'Tema Stüdyosu işlemi başarısız','message'=>(string)$error]) ?><?php endif; ?>
 
-  <p class="notice">Ücretsiz sürüm Warext Default ve Moderna temalarını içerir. Yeni tema paketi ekleme bu sürümde kapalıdır.</p>
+  <p class="notice">Ücretsiz sürüm varsayılan Default temasını içerir. Yeni tema paketi ekleme bu sürümde kapalıdır.</p>
 
   <section aria-labelledby="installed-themes-title">
     <div class="theme-studio-section-head">

@@ -19,7 +19,7 @@ $themeDirs = array_map(
     glob($basePath . '/themes/*', GLOB_ONLYDIR) ?: []
 );
 sort($themeDirs);
-$assert($themeDirs === ['default', 'nameless-revamp'], 'Free edition ships only Default and Moderna themes');
+$assert($themeDirs === ['default'], 'Free edition ships only Default theme');
 $adminRoutes = file_get_contents($basePath . '/routes/admin.php') ?: '';
 $themePage = file_get_contents($basePath . '/resources/views/admin/system/themes.php') ?: '';
 $assert(!str_contains($adminRoutes, "'/themes/package/install'"), 'Free edition has no theme-install endpoint');
