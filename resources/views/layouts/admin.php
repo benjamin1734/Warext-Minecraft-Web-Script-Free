@@ -12,7 +12,8 @@ $can = static function (string|array $required) use ($permissions): bool {
 };
 $groupIcons = [
     'Genel' => 'circle',
-    'İçerik Yönetimi' => 'file-text',
+    'İçerik & Haberler' => 'file-text',
+    'Forum Sistemi' => 'message-square',
     'Topluluk' => 'users',
     'Mağaza Sistemi' => 'package',
     'VIP Sistemi' => 'trophy',
@@ -26,11 +27,22 @@ $groups = [
         ['label'=>'Genel Bakış','href'=>'/admin','icon'=>'circle','permission'=>'admin.access','exact'=>true],
         ['label'=>'Kullanıcılar','href'=>'/admin/users','icon'=>'users','permission'=>'users.view'],
     ],
-    'İçerik Yönetimi' => [
-        ['label'=>'İçerik & Haberler','href'=>'/admin/content','icon'=>'file-text','permission'=>'content.view'],
+    'İçerik & Haberler' => [
+        ['label'=>'Genel Bakış','href'=>'/admin/content','icon'=>'file-text','permission'=>'content.view','exact'=>true],
+        ['label'=>'Haberler','href'=>'/admin/content?area=posts','icon'=>'file-text','permission'=>'content.view','exactQuery'=>true],
+        ['label'=>'Haber Ekle','href'=>'/admin/content?area=posts&action=create','icon'=>'plus','permission'=>'content.view','exactQuery'=>true],
+        ['label'=>'Kategoriler','href'=>'/admin/content?area=categories','icon'=>'folder','permission'=>'content.view','exactQuery'=>true],
+        ['label'=>'Sayfalar','href'=>'/admin/content?area=pages','icon'=>'file-text','permission'=>'content.view','exactQuery'=>true],
+        ['label'=>'Duyurular','href'=>'/admin/content?area=announcements','icon'=>'sparkles','permission'=>'content.view','exactQuery'=>true],
+        ['label'=>'Etiketler & Yorumlar','href'=>'/admin/content?area=comments','icon'=>'message-square','permission'=>'content.view'],
+    ],
+    'Forum Sistemi' => [
+        ['label'=>'Forum Listesi','href'=>'/pro?feature=forum','pro'=>true,'icon'=>'message-square','permission'=>'admin.access'],
+        ['label'=>'Forum Ayarları','href'=>'/pro?feature=forum','pro'=>true,'icon'=>'edit-3','permission'=>'admin.access'],
+        ['label'=>'Forum Kategorileri','href'=>'/pro?feature=forum','pro'=>true,'icon'=>'folder','permission'=>'admin.access'],
+        ['label'=>'Konu & Rapor Moderasyonu','href'=>'/pro?feature=forum','pro'=>true,'icon'=>'shield','permission'=>'admin.access'],
     ],
     'Topluluk' => [
-        ['label'=>'Forum','href'=>'/pro?feature=forum','pro'=>true,'icon'=>'message-square','permission'=>'admin.access'],
         ['label'=>'Başvurular','href'=>'/pro?feature=applications','pro'=>true,'icon'=>'inbox','permission'=>'admin.access'],
         ['label'=>'Oy Sistemi','href'=>'/pro?feature=reward-definitions','pro'=>true,'icon'=>'trophy','permission'=>'admin.access'],
         ['label'=>'Destek','href'=>'/pro?feature=support','pro'=>true,'icon'=>'message-square','permission'=>'admin.access'],
@@ -57,13 +69,21 @@ $groups = [
         ['label'=>'VIP Teslimleri','href'=>'/pro?feature=vip-deliveries','pro'=>true,'icon'=>'send','permission'=>'admin.access'],
     ],
     'Minecraft' => [
-        ['label'=>'Sunucular','href'=>'/admin/minecraft/servers','icon'=>'server','permission'=>'minecraft.servers.view'],
-        ['label'=>'Oyun Grupları','href'=>'/admin/minecraft/groups','icon'=>'layers','permission'=>'minecraft.groups.view'],
+        ['label'=>'Sunucular','href'=>'/admin/minecraft/servers','icon'=>'server','permission'=>'minecraft.servers.view','exact'=>true],
+        ['label'=>'Sunucu Ekle','href'=>'/admin/minecraft/servers/new','icon'=>'plus','permission'=>'minecraft.servers.view','exact'=>true],
+        ['label'=>'Oyun Grupları','href'=>'/admin/minecraft/groups','icon'=>'layers','permission'=>'minecraft.groups.view','exact'=>true],
+        ['label'=>'Oyun Grubu Ekle','href'=>'/admin/minecraft/groups/new','icon'=>'plus','permission'=>'minecraft.groups.view','exact'=>true],
         ['label'=>'Komut Şablonları','href'=>'/pro?feature=command-templates','pro'=>true,'icon'=>'file-text','permission'=>'admin.access'],
         ['label'=>'Teslimat Kuyruğu','href'=>'/admin/minecraft/queue','icon'=>'inbox','permission'=>'minecraft.queue.process'],
     ],
     'Bağlantılar' => [
-        ['label'=>'Entegrasyonlar','href'=>'/admin/integrations','icon'=>'external-link','permission'=>'integrations.view'],
+        ['label'=>'Tüm Entegrasyonlar','href'=>'/admin/integrations','icon'=>'external-link','permission'=>'integrations.view','exact'=>true],
+        ['label'=>'Google ile Giriş','href'=>'/admin/integrations?section=social-google','icon'=>'globe','permission'=>'integrations.view','exactQuery'=>true],
+        ['label'=>'Discord ile Giriş','href'=>'/admin/integrations?section=social-discord','icon'=>'globe','permission'=>'integrations.view','exactQuery'=>true],
+        ['label'=>'GitHub ile Giriş','href'=>'/admin/integrations?section=social-github','icon'=>'globe','permission'=>'integrations.view','exactQuery'=>true],
+        ['label'=>'Discord Rol Eşitleme','href'=>'/admin/integrations?section=discord-bot','icon'=>'users','permission'=>'integrations.view','exactQuery'=>true],
+        ['label'=>'Webhook Teslimatı','href'=>'/admin/integrations?section=webhooks','icon'=>'send','permission'=>'integrations.view','exactQuery'=>true],
+        ['label'=>'Bildirim Şablonları','href'=>'/admin/integrations?section=notifications','icon'=>'file-text','permission'=>'integrations.view','exactQuery'=>true],
     ],
     'Güvenlik & Denetim' => [
         ['label'=>'Sistem Sağlığı','href'=>'/admin/system/health','icon'=>'shield','permission'=>'system.health.view'],
@@ -90,12 +110,46 @@ foreach ($groups as $groupLabel => $items) {
             continue;
         }
         $href = (string) $item['href'];
-        $active = !empty($item['exact'])
-            ? $currentAdminPath === $href
-            : ($currentAdminPath === $href || str_starts_with($currentAdminPath, $href . '/'));
+        $hrefNoHash = explode('#', $href, 2)[0];
+        $parsedHref = parse_url($hrefNoHash);
+        $hrefPath = is_array($parsedHref) ? (string) ($parsedHref['path'] ?? $hrefNoHash) : $hrefNoHash;
+        $hrefQuery = [];
+        if (is_array($parsedHref) && !empty($parsedHref['query'])) {
+            parse_str((string) $parsedHref['query'], $hrefQuery);
+        }
         if (!empty($item['pro'])) {
-            $feature=explode('feature=', $href, 2)[1]??'';
-            $active=$currentAdminPath==='/pro' && ($_GET['feature']??'')===$feature;
+            $feature = explode('feature=', $href, 2)[1] ?? '';
+            $active = $currentAdminPath === '/pro' && ($_GET['feature'] ?? '') === $feature;
+        } elseif ($hrefQuery !== []) {
+            $active = $currentAdminPath === $hrefPath;
+            if ($active) {
+                foreach ($hrefQuery as $qk => $qv) {
+                    if ((string) ($_GET[$qk] ?? '') !== (string) $qv) {
+                        $active = false;
+                        break;
+                    }
+                }
+                if ($active && !empty($item['exactQuery'])) {
+                    foreach (['area', 'action', 'section', 'network_page', 'new', 'edit_type'] as $guardKey) {
+                        if (!array_key_exists($guardKey, $hrefQuery) && trim((string) ($_GET[$guardKey] ?? '')) !== '') {
+                            $active = false;
+                            break;
+                        }
+                    }
+                }
+            }
+        } elseif (!empty($item['exact'])) {
+            $active = $currentAdminPath === $hrefPath;
+            if ($active) {
+                foreach (['area', 'action', 'section', 'network_page', 'new', 'edit', 'edit_type', 'form'] as $guardKey) {
+                    if (trim((string) ($_GET[$guardKey] ?? '')) !== '') {
+                        $active = false;
+                        break;
+                    }
+                }
+            }
+        } else {
+            $active = $currentAdminPath === $hrefPath || str_starts_with($currentAdminPath, $hrefPath . '/');
         }
         $item['active'] = $active;
         $visibleGroups[$groupLabel][] = $item;

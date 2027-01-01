@@ -230,5 +230,13 @@ $assert(str_contains($contentRoutesSrc, 'admin.content.posts.delete') && str_con
 $assert(str_contains($contentViewSrc, '$showPosts') && str_contains($contentViewSrc, 'data-auto-slug-form') && str_contains($contentViewSrc, '/delete'), 'Content admin overview renders CRUD lists, delete actions, and auto-slug create forms');
 $assert(str_contains($adminEnhCss, 'input[type="file"]::file-selector-button') && str_contains($adminEnhCss, '.theme-editor__nav::-webkit-scrollbar') && str_contains($adminEnhCss, 'select:not([multiple])') && str_contains($adminEnhCss, '.admin-content-record-accordion'), 'Admin enhancements CSS styles dark selects, file inputs, nav scrollbars, and accordion spacing');
 
+$adminLayoutSrc = (string) file_get_contents($basePath . '/resources/views/layouts/admin.php');
+$assert(str_contains($adminLayoutSrc, "'İçerik & Haberler' => [") && str_contains($adminLayoutSrc, "'href'=>'/admin/content?area=posts'"), 'Free admin sidebar expands İçerik & Haberler sub-pages');
+$assert(str_contains($adminLayoutSrc, "'Forum Sistemi' => [") && str_contains($adminLayoutSrc, "'label'=>'Forum Ayarları'"), 'Free admin sidebar exposes Forum Sistemi entries with Pro badges');
+$assert(str_contains($adminLayoutSrc, "'href'=>'/admin/integrations?section=social-google'"), 'Free admin sidebar lists individual integration pages');
+$assert(str_contains($adminLayoutSrc, "'exactQuery'=>true"), 'Free admin sidebar supports query-aware active menu matching');
+$freeIntSrc = (string) file_get_contents($basePath . '/resources/views/admin/integrations/index.php');
+$assert(str_contains($freeIntSrc, 'admin-integration-directory') && str_contains($freeIntSrc, "section=social-google"), 'Free integrations admin splits providers and webhooks into dedicated pages');
+
 printf("Tests: %d passed, %d failed\n", $passed, $failed);
 exit($failed === 0 ? 0 : 1);

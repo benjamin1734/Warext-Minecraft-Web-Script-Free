@@ -805,3 +805,10 @@ html[data-admin-theme="dark"] .admin-v3-main input[type="file"]::-webkit-file-up
   font-size: 0.9rem;
   color: #7dd3fc;
 }
+
+.admin-content-hub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}

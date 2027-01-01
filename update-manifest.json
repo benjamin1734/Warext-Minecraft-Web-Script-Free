@@ -2,48 +2,34 @@
     "package_type":  "update",
     "product":  "warext-minecraft-web-script-free",
     "manifest_version":  1,
-    "generated_at":  "2027-01-01T13:11:23Z",
+    "generated_at":  "2027-01-01T13:59:52Z",
     "delete":  [
 
                ],
-    "from":  "1.0.56",
-    "to":  "1.0.57",
+    "from":  "1.0.57",
+    "to":  "1.0.58",
     "requires_php":  "\u003e=8.4.26 \u003c8.5.0 || \u003e=8.5.11",
     "migrations":  [
 
                    ],
     "files":  [
-                  "app/Controllers/Admin/ContentController.php",
-                  "app/Repositories/ContentRepository.php",
-                  "app/Services/Content/ContentService.php",
-                  "app/Services/Minecraft/MinecraftServerService.php",
-                  "docs/releases/1.0.57.md",
-                  "public/assets/admin-auto-slug.js",
+                  "docs/releases/1.0.58.md",
                   "public/assets/admin-enhancements.css",
                   "release-manifest.json",
-                  "resources/views/admin/content/index.php",
-                  "resources/views/admin/minecraft/servers.php",
-                  "resources/views/components/admin/data-table.php",
-                  "routes/content.php",
+                  "resources/views/admin/integrations/index.php",
+                  "resources/views/layouts/admin.php",
                   "storage/logs/app.log",
                   "tests/run.php",
                   "VERSION"
               ],
     "checksums":  {
-                      "app/Controllers/Admin/ContentController.php":  "3d7ee3769403b6be72ec4ba0b2b06c32c82380ed26f8923d83437c9c6f41e80a",
-                      "app/Repositories/ContentRepository.php":  "e9e7ff33238b666364e39d4a3043cdf679db1068f409642201fb8919a9340e0e",
-                      "app/Services/Content/ContentService.php":  "3bfc86fb92e93fd36d7bbeac2d9f146fd92979da3c5b14fd3b0b0d6e11d0e1aa",
-                      "app/Services/Minecraft/MinecraftServerService.php":  "7a7d4f7a1e8e4d1b0417992a239f3980330ac9bbedf9c9c6b5432d955749f0eb",
-                      "docs/releases/1.0.57.md":  "5df5d9e4c0e9edd9c4cc3be65b8e3ad7e6fa00271aa64202f6f9e65bec0d9921",
-                      "public/assets/admin-auto-slug.js":  "4974ac4edca064590c050a4e638d5df7e2f5cbd83e6cd515b324a09eaba10943",
-                      "public/assets/admin-enhancements.css":  "60d794ec179286fe1b09a6251ca979b6d3adbe3cc678e2dd100482c29eccb482",
-                      "release-manifest.json":  "09be32ed41ff333d50a171ff4072fb6ea93e0c72dd451161376e95a9d016e98a",
-                      "resources/views/admin/content/index.php":  "dc3ab43c9aa9ca2eb5cd12a817860f63e48a8f220849da6c0fdec072ca951c40",
-                      "resources/views/admin/minecraft/servers.php":  "19f238e1611699b8e9fd1fc7d032d3ba358a2d10f5ea821765c7448678b63661",
-                      "resources/views/components/admin/data-table.php":  "504045f83fa12378e80e179b0f353313b10afa8e7df8f2d8e83099a03d7d460d",
-                      "routes/content.php":  "8998b1273d21817b63857b04755039d41af21f8fc0e811e385b07f46f75125ae",
-                      "storage/logs/app.log":  "e95ae0c83cf95cf39da4d8606500cd992d97a15ec4eff0a83574cd97b7577e67",
-                      "tests/run.php":  "a9071d60cf1234adce2fa20a304edbaae7e0f9623ea433f7ab8f8f2bb3d4e98e",
-                      "VERSION":  "936444f78a73525053954bbb81f540d6aeaa0b7fe3017bed0bcad71bd817c25f"
+                      "docs/releases/1.0.58.md":  "807efea6a6513ec81386085bdc0e0da7680e5bf05d1f18b05480e37a4d65a927",
+                      "public/assets/admin-enhancements.css":  "c6f5d9eecb4b891f9e675c7f182fea74d57b19b8b3c0fd07588067050d9bc938",
+                      "release-manifest.json":  "40368fec08badf35cc0749ceaaf2923202f0c8c63124b20534fddf502cf50ba1",
+                      "resources/views/admin/integrations/index.php":  "699afb4d3eedf747918d783b5dda42ffb6223dc00693a19c9d4e0e9f00b5347f",
+                      "resources/views/layouts/admin.php":  "e22772f2943775ee66e08d59e95491c391d32d03721d93a90b43d5b925a2041a",
+                      "storage/logs/app.log":  "0edc42ed8a0103f15b8068c1282cb3507fc8bcce33c2a88dbc19acd0826334bd",
+                      "tests/run.php":  "f00c12492ac5e6185d78317d935e3eee8b59c3a36d2da4178d6030769fe914cb",
+                      "VERSION":  "2b4d4ed3c00ad2cb76aeaf75bdcea18be094ddbf1a5336aa8414cc98f26f586b"
                   }
 }
