@@ -46,7 +46,19 @@ return static function (
     AuthService $authService,
     PermissionService $permissions,
     LanguageController $languages
-): void {
+): void {    // Focused create screens run before the generic numeric detail routes.
+    // Dedicated create and edit routes share the existing permission checks.
+    $routeNewAdmin = new PermissionMiddleware($authService, $permissions, 'admin.access');
+    $routeNewStore = new PermissionMiddleware($authService, $permissions, 'store.catalog.manage');
+    $routeNewServers = new PermissionMiddleware($authService, $permissions, 'minecraft.servers.manage');
+    $routeNewDelivery = new PermissionMiddleware($authService, $permissions, 'delivery.manage');
+    $router->get('/admin/store/categories/new', static fn ($request, $params) => $storeCategories->index($request, $params), 'admin.store.categories.create', [$auth, $routeNewAdmin, $routeNewStore]);
+    $router->get('/admin/store/products/new', static fn ($request, $params) => $storeProducts->index($request, $params), 'admin.store.products.create', [$auth, $routeNewAdmin, $routeNewStore]);
+    $router->get('/admin/store/campaigns/new', static fn ($request, $params) => $storeCampaigns->index($request, $params), 'admin.store.campaigns.create', [$auth, $routeNewAdmin, $routeNewStore]);
+    $router->get('/admin/minecraft/servers/new', static fn ($request, $params) => $minecraftServers->index($request, $params), 'admin.minecraft.servers.create', [$auth, $routeNewAdmin, $routeNewServers]);
+    $router->get('/admin/minecraft/groups/new', static fn ($request, $params) => $minecraftServers->groups($request, $params), 'admin.minecraft.groups.create', [$auth, $routeNewAdmin, $routeNewServers]);
+    $router->get('/admin/minecraft/groups/{id}/edit', static fn ($request, $params) => $minecraftServers->groups($request, $params), 'admin.minecraft.groups.edit', [$auth, $routeNewAdmin, $routeNewServers]);
+    $router->get('/admin/minecraft/queue/new', static fn ($request, $params) => $minecraftQueue->index($request, $params), 'admin.minecraft.queue.create', [$auth, $routeNewAdmin, $routeNewDelivery]);
     $admin = new PermissionMiddleware($authService, $permissions, 'admin.access');
     $view = new PermissionMiddleware($authService, $permissions, 'users.view');
     $edit = new PermissionMiddleware($authService, $permissions, 'users.edit');
@@ -125,7 +137,7 @@ $storeManage = new PermissionMiddleware(
             $backupsManage,
             $languages,
             $languageManage
-        ): void {
+        ): void {    // Focused create screens run before the generic numeric detail routes.
             $router->get('', [$dashboard, 'index'], 'admin.dashboard');
             $router->get('/audit', [$system, 'audit'], 'admin.audit', [$auditView]);
             $router->get('/logs', [$system, 'logs'], 'admin.logs', [$systemManage]);

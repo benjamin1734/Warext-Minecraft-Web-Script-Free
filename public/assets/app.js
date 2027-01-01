@@ -285,6 +285,7 @@ if (event.key === 'Escape') { adminSettingsSearch.value = ''; adminSettingsSearc
 });
 }
 document.querySelectorAll('textarea[data-rich-editor]').forEach((textarea) => {
+if (window.WarextUseJodit) return;
 const shell = document.createElement('div');
 shell.className = 'rich-editor-shell';
 const toolbar = document.createElement('div');
@@ -817,6 +818,7 @@ const body = option?.dataset.body || '';
 const form = select.closest('form');
 const textarea = form?.querySelector('textarea[data-support-reply]');
 if (!textarea || !body) return;
+if (textarea._warextJodit) { textarea._warextJodit.value = body; return; }
 textarea.value = body;
 const shell = textarea.nextElementSibling;
 const area = shell?.querySelector('.rich-editor-area');
@@ -1271,6 +1273,12 @@ const postId = quote.getAttribute('data-post') || '';
 const raw = (post.querySelector('.forum-post-v2__content')?.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 1200);
 const safeAuthor = author.replace(/[\[\]]/g, '').slice(0, 80);
 const fragment = '[QUOTE=@' + safeAuthor + ' #' + postId.replace(/[^\d]/g, '') + ']' + raw + '[/QUOTE]\n\n';
+if (textarea._warextJodit) {
+const escapeQuote = (value) => String(value).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+textarea._warextJodit.s.insertHTML('<blockquote><strong>' + escapeQuote(author) + '</strong><br>' + escapeQuote(raw) + '</blockquote><p></p>');
+document.getElementById('forum-reply')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+return;
+}
 const shell = textarea.nextElementSibling;
 const area = shell?.querySelector('.rich-editor-area');
 if (area) {

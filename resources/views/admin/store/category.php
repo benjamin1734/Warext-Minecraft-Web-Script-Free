@@ -1,6 +1,5 @@
 <?php
-$parentOptions=['0'=>'Yok'];
-foreach($categories as $cat){if((int)$cat['id']===(int)$category['id'])continue;$parentOptions[(string)$cat['id']]=(string)$cat['name'];}
+$serverOptions=['0'=>'Eski genel kategori'];foreach(($servers??[]) as $server){$serverOptions[(string)$server['id']]=(string)$server['name'];}
 $active=(int)$category['is_active']===1;
 ?>
 <section class="admin-section admin-ops-v3">
@@ -11,9 +10,9 @@ $active=(int)$category['is_active']===1;
     <form method="post" action="/admin/store/categories/<?= (int)$category['id'] ?>" data-admin-form>
       <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>">
       <div class="admin-form-grid">
+        <?= $this->render('components.admin.form-field',['name'=>'server_id','label'=>'Sunucu','type'=>'select','options'=>$serverOptions,'value'=>(string)($category['server_id']??0),'required'=>true]) ?>
         <?= $this->render('components.admin.form-field',['name'=>'name','label'=>'Ad','value'=>(string)$category['name'],'maxlength'=>160,'required'=>true]) ?>
         <?= $this->render('components.admin.form-field',['name'=>'slug','label'=>'Slug','value'=>(string)$category['slug'],'maxlength'=>160,'required'=>true]) ?>
-        <?= $this->render('components.admin.form-field',['name'=>'parent_id','label'=>'Üst kategori','type'=>'select','options'=>$parentOptions,'value'=>(string)($category['parent_id']??0)]) ?>
         <?= $this->render('components.admin.form-field',['name'=>'sort_order','label'=>'Sıra','type'=>'number','value'=>(string)$category['sort_order']]) ?>
       </div>
       <?= $this->render('components.admin.form-field',['name'=>'description','label'=>'Açıklama','type'=>'textarea','rows'=>4,'maxlength'=>1000,'value'=>(string)($category['description']??'')]) ?>

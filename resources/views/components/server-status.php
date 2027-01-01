@@ -7,7 +7,7 @@ $maxPlayers = isset($serverStatus['max_players']) && is_numeric($serverStatus['m
     : null;
 ?>
 <aside class="ui-surface ui-surface--card server-status-card" aria-label="Minecraft sunucu durumu">
-  <div class="ui-surface__eyebrow">Sunucu Durumu</div>
+  <div class="ui-surface__eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t1236ddd68538', 'Sunucu Durumu'), ENT_QUOTES, 'UTF-8') ?></div>
   <h2 class="ui-surface__title ui-long-text"><?= htmlspecialchars((string) ($serverStatus['name'] ?? 'Minecraft'), ENT_QUOTES, 'UTF-8') ?></h2>
   <div class="server-status-card__badges">
     <?= $this->render('components.ui.server-badge', ['state' => (($serverStatus['state'] ?? '') === 'online') ? 'online' : (($serverStatus['state'] ?? '') === 'offline' ? 'offline' : 'unknown'), 'label' => (string) ($serverStatus['label'] ?? 'Durum bilinmiyor')]) ?>
@@ -18,5 +18,5 @@ $maxPlayers = isset($serverStatus['max_players']) && is_numeric($serverStatus['m
       </span>
     <?php endif; ?>
   </div>
-  <?php if (($serverStatus['latency_ms'] ?? null) !== null): ?><p class="ui-text-muted"><?= (int) $serverStatus['latency_ms'] ?> ms · son kontrol <?= htmlspecialchars((string) ($serverStatus['checked_at'] ?? ''), ENT_QUOTES, 'UTF-8') ?> UTC</p><?php else: ?><p class="ui-text-muted">Canlı bağlantı ölçümü henüz alınmadı.</p><?php endif; ?>
+  <?php if (($serverStatus['latency_ms'] ?? null) !== null): ?><p class="ui-text-muted"><?= (int) $serverStatus['latency_ms'] ?> ms · son kontrol <?= htmlspecialchars((string) ($serverStatus['checked_at'] ?? ''), ENT_QUOTES, 'UTF-8') ?> UTC</p><?php else: ?><p class="ui-text-muted"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.td49af3d41595', 'Canlı bağlantı ölçümü henüz alınmadı.'), ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
 </aside>

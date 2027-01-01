@@ -22,8 +22,10 @@ final class ContentSanitizer
             return '';
         }
 
-        if (preg_match('/^\s*<(?:p|div|h[1-6]|ul|ol|blockquote|pre|details)\b/i', $html) !== 1) {
-            $html = $this->bbcodeToHtml($html);
+        $hasHtml = preg_match('/<\/?(?:p|div|br|strong|b|em|i|u|s|h[1-6]|ul|ol|li|blockquote|pre|code|details|summary|a|img)\b/i', $html) === 1;
+        $hasBbcode = preg_match('/\[(?:b|i|u|s|heading|list|quote|code|url|img|spoiler)(?:=|\])/i', $html) === 1;
+        if ($hasBbcode) {
+            $html = $hasHtml ? $this->convertMixedBbcode($html) : $this->bbcodeToHtml($html);
         }
         $document = new \DOMDocument('1.0', 'UTF-8');
         $previous = libxml_use_internal_errors(true);
@@ -90,6 +92,49 @@ final class ContentSanitizer
             return $html === '' ? '' : (str_starts_with(strtoupper($m[0]), '[LIST=') ? '<ol>' : '<ul>') . $html . (str_starts_with(strtoupper($m[0]), '[LIST=') ? '</ol>' : '</ul>');
         }, $value) ?? $value;
         $value = nl2br($value, false);
+        return preg_replace_callback('/\x1A(\d+)\x1A/', static fn(array $m): string => $stash[(int) $m[1]] ?? '', $value) ?? $value;
+    }
+
+    private function convertMixedBbcode(string $value): string
+    {
+        $stash = [];
+        $hold = static function (string $html) use (&$stash): string {
+            $key = "\x1A" . count($stash) . "\x1A";
+            $stash[] = $html;
+            return $key;
+        };
+        $value = preg_replace_callback('/\[CODE\]([\s\S]*?)\[\/CODE\]/i', static fn(array $m): string => $hold('<pre><code>' . htmlspecialchars($m[1], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</code></pre>'), $value) ?? $value;
+        $value = preg_replace_callback('/\[SPOILER\]([\s\S]*?)\[\/SPOILER\]/i', function (array $m) use ($hold): string {
+            return $hold('<details><summary>Spoiler</summary><div>' . $this->convertMixedBbcode(trim($m[1])) . '</div></details>');
+        }, $value) ?? $value;
+        $value = preg_replace_callback('/\[QUOTE(?:=([^\]]{1,120}))?\]([\s\S]*?)\[\/QUOTE\]/i', static function (array $m) use ($hold): string {
+            $author = trim((string) ($m[1] ?? ''));
+            $heading = $author === '' ? '' : '<p><strong>' . htmlspecialchars($author, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</strong></p>';
+            return $hold('<blockquote>' . $heading . $m[2] . '</blockquote>');
+        }, $value) ?? $value;
+        $value = preg_replace_callback('/\[URL=(https?:\/\/[^\]\s]{1,2048})\]([\s\S]*?)\[\/URL\]/i', static function (array $m) use ($hold): string {
+            $url = htmlspecialchars($m[1], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            return $hold('<a href="' . $url . '">' . htmlspecialchars($m[2], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>');
+        }, $value) ?? $value;
+        $value = preg_replace_callback('/\[IMG\]((?:https:\/\/[^\s\[\]]{1,2048}|\/uploads\/editor-media\/[a-f0-9]{40}\.(?:jpg|png|gif|webp)))\[\/IMG\]/i', static function (array $m) use ($hold): string {
+            $src = htmlspecialchars($m[1], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            return $hold('<img src="' . $src . '" alt="İçerik görseli" loading="lazy">');
+        }, $value) ?? $value;
+        foreach (['B' => 'strong', 'I' => 'em', 'U' => 'u', 'S' => 's'] as $bb => $tag) {
+            $value = preg_replace('/\[' . $bb . '\]([\s\S]*?)\[\/' . $bb . '\]/i', '<' . $tag . '>$1</' . $tag . '>', $value) ?? $value;
+        }
+        $value = preg_replace('/\[HEADING\]([\s\S]*?)\[\/HEADING\]/i', '<h2>$1</h2>', $value) ?? $value;
+        $value = preg_replace_callback('/\[LIST(?:=1)?\]([\s\S]*?)\[\/LIST\]/i', static function (array $m): string {
+            $items = preg_split('/\[\*\]/', $m[1]) ?: [];
+            $html = '';
+            foreach ($items as $item) {
+                $item = trim($item);
+                if ($item !== '') {
+                    $html .= '<li>' . $item . '</li>';
+                }
+            }
+            return $html === '' ? '' : (str_starts_with(strtoupper($m[0]), '[LIST=') ? '<ol>' : '<ul>') . $html . (str_starts_with(strtoupper($m[0]), '[LIST=') ? '</ol>' : '</ul>');
+        }, $value) ?? $value;
         return preg_replace_callback('/\x1A(\d+)\x1A/', static fn(array $m): string => $stash[(int) $m[1]] ?? '', $value) ?? $value;
     }
 

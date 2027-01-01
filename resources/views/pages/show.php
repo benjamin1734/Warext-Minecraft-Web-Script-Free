@@ -26,7 +26,7 @@ $icon=$isRules?'shield':($isAbout?'users':($isLegal?'file-text':'info'));
 
     <footer class="public-document-v3__footer">
       <a class="btn" href="/"><?= $this->render('components.ui.icon',['name'=>'arrow-left']) ?> Ana Sayfa</a>
-      <a class="btn" href="/pro?feature=support">Warext Pro</a>
+      <a class="btn" href="/pro?feature=support"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.tc90515d95450', 'Warext Pro'), ENT_QUOTES, 'UTF-8') ?></a>
     </footer>
   </article>
 </section>

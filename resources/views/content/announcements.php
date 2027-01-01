@@ -12,12 +12,12 @@ foreach($announcements as $item){$key=(string)($item['category']??'server');if(a
   <?= $this->render('components.ui.breadcrumbs', ['items' => [['label' => 'Ana Sayfa', 'href' => '/'], ['label' => 'Duyurular']]]) ?>
   <header class="announcements-v3__header">
     <div class="announcements-v3__heading">
-      <h1>Duyurular</h1>
-      <p>Bakım, etkinlik ve topluluk için önemli bildirimler.</p>
+      <h1><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.ta7229717cff4', 'Duyurular'), ENT_QUOTES, 'UTF-8') ?></h1>
+      <p><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.t30744155b767', 'Bakım, etkinlik ve topluluk için önemli bildirimler.'), ENT_QUOTES, 'UTF-8') ?></p>
     </div>
     <?php if (!empty($announcements)): ?>
       <nav class="member-filter-tabs announcement-filter-tabs" aria-label="Duyuru türüne göre filtrele" data-member-filter="announcements">
-        <button type="button" class="is-active" aria-pressed="true" data-filter-value="all">Tümü</button>
+        <button type="button" class="is-active" aria-pressed="true" data-filter-value="all"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.tf43a65ad8268', 'Tümü'), ENT_QUOTES, 'UTF-8') ?></button>
         <?php foreach($announcementCategories as $key=>$label): ?><button type="button" aria-pressed="false" data-filter-value="<?= htmlspecialchars($key,ENT_QUOTES,'UTF-8') ?>"><?= htmlspecialchars($label,ENT_QUOTES,'UTF-8') ?></button><?php endforeach; ?>
       </nav>
     <?php endif; ?>

@@ -30,11 +30,11 @@ $memberServerState = is_array($serverStatus ?? null) ? (string) ($serverStatus['
   </a>
   <div class="member-sidebar__identity">
     <?= $this->render('components.ui.avatar', ['name' => $memberName, 'src' => $shellUser['avatar_url'] ?? '', 'minecraftUsername' => $shellUser['minecraft_username'] ?? '', 'className' => 'member-sidebar__avatar']) ?>
-    <span><strong><?= htmlspecialchars($memberName, ENT_QUOTES, 'UTF-8') ?></strong><small>Üye</small></span>
+    <span><strong><?= htmlspecialchars($memberName, ENT_QUOTES, 'UTF-8') ?></strong><small><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.t87a76d3a2f52', 'Üye'), ENT_QUOTES, 'UTF-8') ?></small></span>
   </div>
   <section class="member-sidebar__community-server" aria-label="Minecraft sunucusu">
     <div class="member-sidebar__community-server-state"><span class="member-sidebar__server-dot member-sidebar__server-dot--<?= htmlspecialchars(in_array($memberServerState, ['online','offline'], true) ? $memberServerState : 'unknown', ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></span><span><?= htmlspecialchars($memberServerAddress !== '' ? (string) ($serverStatus['label'] ?? 'Durum bekleniyor') : 'Sunucu ayarlanmadı', ENT_QUOTES, 'UTF-8') ?></span></div>
-    <?php if ($memberServerAddress !== ''): ?><?= $this->render('components.ui.copy-ip-button', ['ip' => $memberServerAddress, 'label' => 'Sunucuya Katıl']) ?><?php else: ?><a class="member-sidebar__community-server-link" href="/sunucu">Sunucu bilgileri</a><?php endif; ?>
+    <?php if ($memberServerAddress !== ''): ?><?= $this->render('components.ui.copy-ip-button', ['ip' => $memberServerAddress, 'label' => 'Sunucuya Katıl']) ?><?php else: ?><a class="member-sidebar__community-server-link" href="/sunucu"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra4.tf0c09f250f75', 'Sunucu bilgileri'), ENT_QUOTES, 'UTF-8') ?></a><?php endif; ?>
     <?php if (is_numeric($serverStatus['online_players'] ?? null)): ?><small><?= number_format((int) $serverStatus['online_players'], 0, ',', '.') ?> çevrimiçi oyuncu</small><?php endif; ?>
     <small><?= number_format(max(0, (int) ($communityMemberCount ?? 0)), 0, ',', '.') ?> toplam üye</small>
   </section>
@@ -67,7 +67,7 @@ $memberServerState = is_array($serverStatus ?? null) ? (string) ($serverStatus['
   </nav>
   <form class="member-sidebar__logout" method="post" action="/logout">
     <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) ($csrf ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-    <?= $this->render('components.ui.icon', ['name' => 'arrow-left']) ?><button type="submit">Çıkış Yap</button>
+    <?= $this->render('components.ui.icon', ['name' => 'arrow-left']) ?><button type="submit"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t283092d12a56', 'Çıkış Yap'), ENT_QUOTES, 'UTF-8') ?></button>
   </form>
 </aside>
 

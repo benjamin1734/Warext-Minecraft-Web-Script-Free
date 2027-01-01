@@ -106,8 +106,8 @@ if ($approvedDefaultHero && $hasServerAddress) {
   <?php endif; ?>
   <div class="container home-hero__grid">
     <div class="home-hero__copy">
-      <div class="eyebrow"><?= htmlspecialchars((string) ($config['eyebrow'] ?? ''), ENT_QUOTES, 'UTF-8') ?></div>
-      <h1><?php if ($highlightDefaultHeadline): ?><span class="home-hero__headline-firstline">Yeni dünyalara</span><strong>bağlan</strong><?php else: ?><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?><?php endif; ?></h1>
+      <div class="eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme, 'hero.eyebrow', (string) ($config['eyebrow'] ?? '')), ENT_QUOTES, 'UTF-8') ?></div>
+      <h1><?php if ($highlightDefaultHeadline): ?><span class="home-hero__headline-firstline"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.tf565fba94ac8', 'Yeni dünyalara'), ENT_QUOTES, 'UTF-8') ?></span><strong>bağlan</strong><?php else: ?><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?><?php endif; ?></h1>
       <p><?= htmlspecialchars((string) ($config['subtitle'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
       <div class="ui-cluster">
         <?php if ($defaultServerCta || (!empty($config['cta1_label']) && !empty($config['cta1_url']))): ?>
@@ -123,11 +123,6 @@ if ($approvedDefaultHero && $hasServerAddress) {
         <?php endif; ?>
         <?php if ($useDefaultCompositionZones && $hasServerAddress): ?>
           <?= $this->render('components.ui.copy-ip-button', ['ip' => (string) $server['address'], 'label' => 'IP Adresini Kopyala']) ?>
-        <?php elseif ($approvedDefaultHero): ?>
-          <div class="home-hero__ip-placeholder" role="status">
-            <?= $this->render('components.ui.icon', ['name' => 'copy']) ?>
-            <span><small>Sunucu IP Adresi</small><strong>Henüz ayarlanmadı</strong></span>
-          </div>
         <?php elseif (!empty($config['cta2_label']) && !empty($config['cta2_url'])): ?>
           <?= $this->render('components.ui.button', ['label' => (string) $config['cta2_label'], 'href' => (string) $config['cta2_url'], 'variant' => 'secondary']) ?>
         <?php endif; ?>

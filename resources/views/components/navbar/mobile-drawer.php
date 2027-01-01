@@ -17,7 +17,7 @@ $username = (string) ($shellUser['username'] ?? 'Hesap');
     <div class="header-mobile-head">
       <div>
         <div class="ui-surface__eyebrow">Navigasyon</div>
-        <h2 id="mobile-navigation-title">Menü</h2>
+        <h2 id="mobile-navigation-title"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra4.ta314bd0b56a3', 'Menü'), ENT_QUOTES, 'UTF-8') ?></h2>
       </div>
       <button class="ui-icon-button" type="button" data-ui-close aria-label="Menüyü kapat"><?= $this->render('components.ui.icon', ['name' => 'close']) ?></button>
     </div>
@@ -41,7 +41,7 @@ $username = (string) ($shellUser['username'] ?? 'Hesap');
         <?php endif; ?>
         <?php if (($showDiscord ?? true) && is_string($discordUrl ?? null) && $discordUrl !== ''): ?>
           <a class="mobile-network-card__community" href="<?= htmlspecialchars($discordUrl, ENT_QUOTES, 'UTF-8') ?>" rel="noopener noreferrer">
-            <?= $this->render('components.ui.icon', ['name' => 'users']) ?><span>Topluluğa Katıl</span><?= $this->render('components.ui.icon', ['name' => 'external-link']) ?>
+            <?= $this->render('components.ui.icon', ['name' => 'users']) ?><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t3f89322b7f65', 'Topluluğa Katıl'), ENT_QUOTES, 'UTF-8') ?></span><?= $this->render('components.ui.icon', ['name' => 'external-link']) ?>
           </a>
         <?php endif; ?>
       </section>
@@ -49,31 +49,35 @@ $username = (string) ($shellUser['username'] ?? 'Hesap');
 
     <nav class="mobile-nav-groups" aria-label="Mobil navigasyon">
       <section class="mobile-nav-group">
-        <h3>Keşfet</h3>
+        <h3><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t45d0d89ac964', 'Keşfet'), ENT_QUOTES, 'UTF-8') ?></h3>
         <?php foreach ($primaryNav as $item): $active = $isMobileActive($currentPath, $item); ?><a class="<?= $active ? 'is-active' : '' ?>" href="<?= htmlspecialchars((string) $item['href'], ENT_QUOTES, 'UTF-8') ?>"<?= $active ? ' aria-current="page"' : '' ?>><?= htmlspecialchars((string) $item['label'], ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?>
       </section>
+      <?php if ($moreNav !== []): ?>
       <section class="mobile-nav-group">
-        <h3>Topluluk</h3>
+        <h3><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t03e105ea36a7', 'Topluluk'), ENT_QUOTES, 'UTF-8') ?></h3>
         <?php foreach ($moreNav as $item): $active = $isMobileActive($currentPath, $item); ?><a class="<?= $active ? 'is-active' : '' ?>" href="<?= htmlspecialchars((string) $item['href'], ENT_QUOTES, 'UTF-8') ?>"<?= $active ? ' aria-current="page"' : '' ?>><?= htmlspecialchars((string) $item['label'], ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?>
       </section>
+      <?php endif; ?>
       <?php if ($shellUser !== null): ?>
         <section class="mobile-nav-group">
-          <h3>Hesabım</h3>
+          <h3><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra3.tc9948748960a', 'Hesabım'), ENT_QUOTES, 'UTF-8') ?></h3>
           <?php foreach ($accountNav as $item): $active = $isMobileActive($currentPath, (string) $item['href']); ?><a class="<?= $active ? 'is-active' : '' ?>" href="<?= htmlspecialchars((string) $item['href'], ENT_QUOTES, 'UTF-8') ?>"<?= $active ? ' aria-current="page"' : '' ?>><?= htmlspecialchars((string) $item['label'], ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?>
           <?php if (($showCart ?? true) === true): ?><a href="/sepet">Sepet<?php if ((int) ($shellCartQuantity ?? 0) > 0): ?> <span class="ui-badge"><?= (int) $shellCartQuantity ?></span><?php endif; ?></a><?php endif; ?>
-          <?php if (!empty($shellCanAdmin)): ?><a href="/admin">Yönetim Paneli</a><?php endif; ?>
+          <?php if (!empty($shellCanAdmin)): ?><a href="/admin"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t7693f46dc930', 'Yönetim Paneli'), ENT_QUOTES, 'UTF-8') ?></a><?php endif; ?>
           <form method="post" action="/logout">
             <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) ($csrf ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-            <button type="submit">Çıkış Yap</button>
+            <button type="submit"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t283092d12a56', 'Çıkış Yap'), ENT_QUOTES, 'UTF-8') ?></button>
           </form>
         </section>
       <?php else: ?>
         <section class="mobile-nav-group mobile-auth-group">
-          <h3>Hesap</h3>
-          <a href="/login">Giriş Yap</a>
-          <a class="is-primary" href="/register">Kayıt Ol</a>
+          <h3><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra3.t1c56ac8f2dc6', 'Hesap'), ENT_QUOTES, 'UTF-8') ?></h3>
+          <a href="/login"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t93f4dcc5424f', 'Giriş Yap'), ENT_QUOTES, 'UTF-8') ?></a>
+          <a class="is-primary" href="/register"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.tf2c0c4779e9d', 'Kayıt Ol'), ENT_QUOTES, 'UTF-8') ?></a>
         </section>
       <?php endif; ?>
     </nav>
   </aside>
 </div>
+
+

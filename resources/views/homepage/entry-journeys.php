@@ -11,7 +11,7 @@ $journeys = [
 ?>
 <section class="home-entry" aria-label="Hızlı erişim">
   <div class="container">
-    <div class="home-entry__label"><span class="home-entry__line" aria-hidden="true"></span><strong>SUNUCUDA YOLCULUĞUN</strong><span>Bir sonraki adımını seç</span></div>
+    <div class="home-entry__label"><span class="home-entry__line" aria-hidden="true"></span><strong>SUNUCUDA YOLCULUĞUN</strong><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.tabb991e4f0ef', 'Bir sonraki adımını seç'), ENT_QUOTES, 'UTF-8') ?></span></div>
     <nav class="home-entry__grid" aria-label="Popüler bölümler">
       <?php foreach ($journeys as $journey): ?>
         <a class="home-entry__item" href="<?= htmlspecialchars($journey['href'], ENT_QUOTES, 'UTF-8') ?>">

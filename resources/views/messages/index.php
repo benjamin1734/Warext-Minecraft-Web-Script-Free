@@ -6,16 +6,16 @@ $escape = static fn(mixed $value): string => htmlspecialchars((string) $value, E
 <section class="content-shell member-messages-v3">
   <?= $this->render('components.ui.breadcrumbs', ['items' => [['label' => 'Ana Sayfa', 'href' => '/'], ['label' => 'Mesajlar']]]) ?>
   <header class="member-messages-v3__hero">
-    <div><span>TOPLULUK</span><h1>Mesajlar</h1><p>Üyelerle yaptığın özel konuşmalar.</p></div>
+    <div><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t1c1e05251805', 'TOPLULUK'), ENT_QUOTES, 'UTF-8') ?></span><h1><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra4.tf882c465c847', 'Mesajlar'), ENT_QUOTES, 'UTF-8') ?></h1><p><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.t5f9b6ae59e24', 'Üyelerle yaptığın özel konuşmalar.'), ENT_QUOTES, 'UTF-8') ?></p></div>
   </header>
   <div class="ui-container member-messages-v3__content">
     <?php if ($error !== null): ?><div class="member-messages-v3__error" role="alert"><?= $escape($error) ?></div><?php endif; ?>
     <form class="member-messages-v3__new" method="post" action="/mesajlar/yeni">
       <input type="hidden" name="_csrf" value="<?= $escape($csrf ?? '') ?>">
-      <div class="member-messages-v3__new-heading"><div><strong>Yeni konuşma</strong><span>Bir üyeye mesaj gönder</span></div></div>
+      <div class="member-messages-v3__new-heading"><div><strong>Yeni konuşma</strong><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.tf3ed4658702c', 'Bir üyeye mesaj gönder'), ENT_QUOTES, 'UTF-8') ?></span></div></div>
       <div class="member-messages-v3__new-fields">
-        <label><span>Kullanıcı adı</span><input name="recipient_username" maxlength="64" autocomplete="off" placeholder="Örn. OyuncuAdi" required></label>
-        <label class="member-messages-v3__new-body"><span>Mesajın</span><textarea name="body" rows="2" maxlength="3000" placeholder="Mesajını yaz..." required></textarea></label>
+        <label><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t50ba9df0032c', 'Kullanıcı adı'), ENT_QUOTES, 'UTF-8') ?></span><input name="recipient_username" maxlength="64" autocomplete="off" placeholder="Örn. OyuncuAdi" required></label>
+        <label class="member-messages-v3__new-body"><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra4.t020e90a0f3bd', 'Mesajın'), ENT_QUOTES, 'UTF-8') ?></span><textarea name="body" rows="2" maxlength="3000" placeholder="Mesajını yaz..." required></textarea></label>
         <button class="btn btn-primary" type="submit">Gönder <?= $this->render('components.ui.icon', ['name' => 'arrow-right']) ?></button>
       </div>
     </form>
@@ -24,8 +24,8 @@ $escape = static fn(mixed $value): string => htmlspecialchars((string) $value, E
     <?php if ($conversations === []): ?>
       <section class="member-messages-v3__empty" aria-labelledby="messages-empty-title">
         <span class="member-messages-v3__icon" aria-hidden="true"><?= $this->render('components.ui.icon', ['name' => 'mail']) ?></span>
-        <h2 id="messages-empty-title">Gelen kutun boş</h2>
-        <p>Üstteki formdan bir üyeye ilk mesajını gönderebilirsin. Yanıtlar bu listede görünür.</p>
+        <h2 id="messages-empty-title"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra2.t80754abed902', 'Gelen kutun boş'), ENT_QUOTES, 'UTF-8') ?></h2>
+        <p><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.t7d157ba3c7b6', 'Üstteki formdan bir üyeye ilk mesajını gönderebilirsin. Yanıtlar bu listede görünür.'), ENT_QUOTES, 'UTF-8') ?></p>
       </section>
     <?php else: ?>
       <div class="member-messages-v3__list">

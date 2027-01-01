@@ -14,13 +14,13 @@ $endPage = min($memberTotalPages, $startPage + 4);
 <section class="members-directory">
   <header class="members-directory__hero">
     <div>
-      <span class="eyebrow">WAREXT TOPLULUĞU</span>
-      <h1>Üyeleri keşfet</h1>
-      <p>Topluluğa katılan oyuncuları bul, profillerini incele ve birlikte oynamaya başla.</p>
+      <span class="eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t34d2cc5657bb', 'WAREXT TOPLULUĞU'), ENT_QUOTES, 'UTF-8') ?></span>
+      <h1><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.t278217253691', 'Üyeleri keşfet'), ENT_QUOTES, 'UTF-8') ?></h1>
+      <p><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.tbb46fe2bf505', 'Topluluğa katılan oyuncuları bul, profillerini incele ve birlikte oynamaya başla.'), ENT_QUOTES, 'UTF-8') ?></p>
     </div>
     <div class="members-directory__count" aria-live="polite">
       <strong><?= number_format($memberCount, 0, ',', '.') ?></strong>
-      <span>üye</span>
+      <span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.t1053ad872373', 'üye'), ENT_QUOTES, 'UTF-8') ?></span>
     </div>
   </header>
 
@@ -40,7 +40,7 @@ $endPage = min($memberTotalPages, $startPage + 4);
     <?php if ($memberGroup !== ''): ?><input type="hidden" name="group" value="<?= htmlspecialchars($memberGroup, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
     <div class="members-directory__search-row">
       <input id="members-query" type="search" name="q" maxlength="80" value="<?= htmlspecialchars($memberQuery, ENT_QUOTES, 'UTF-8') ?>" placeholder="Minecraft kullanıcı adı">
-      <button class="ui-button ui-button--primary" type="submit">Ara</button>
+      <button class="ui-button ui-button--primary" type="submit"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.t17233932ffda', 'Ara'), ENT_QUOTES, 'UTF-8') ?></button>
     </div>
   </form>
 
@@ -77,7 +77,7 @@ $endPage = min($memberTotalPages, $startPage + 4);
             </div>
           <?php endif; ?>
           <div class="members-directory-card__footer">
-            <span>Katılım tarihi</span>
+            <span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra3.t3a803068c25d', 'Katılım tarihi'), ENT_QUOTES, 'UTF-8') ?></span>
             <time datetime="<?= htmlspecialchars($this->dateTimeAttribute($member['created_at'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($this->formatDateTime($member['created_at'] ?? '', true), ENT_QUOTES, 'UTF-8') ?></time>
           </div>
           <a class="members-directory-card__profile" href="/oyuncu/<?= rawurlencode($username) ?>">Profili görüntüle <span aria-hidden="true">→</span></a>

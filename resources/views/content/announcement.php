@@ -12,7 +12,7 @@ $commentCount = (int) ($announcement['comment_count'] ?? count($comments));
 <section class="content-shell article-v3 announcement-detail-v3">
   <div class="ui-container article-v3__frame">
     <nav class="article-v3__breadcrumbs" aria-label="İçerik yolu">
-      <a href="/duyurular">Duyurular</a><span aria-hidden="true">/</span><span><?= htmlspecialchars($categoryLabels[$category], ENT_QUOTES, 'UTF-8') ?></span>
+      <a href="/duyurular"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.ta7229717cff4', 'Duyurular'), ENT_QUOTES, 'UTF-8') ?></a><span aria-hidden="true">/</span><span><?= htmlspecialchars($categoryLabels[$category], ENT_QUOTES, 'UTF-8') ?></span>
     </nav>
 
     <header class="announcement-detail-v3__hero">
@@ -33,12 +33,12 @@ $commentCount = (int) ($announcement['comment_count'] ?? count($comments));
     <article class="article-v3__content announcement-detail-v3__content"><div class="article-v3__body rich-output"><?= $announcement['body_html'] ?></div></article>
 
     <section id="comments" class="article-v3__panel article-comments announcement-detail-v3__comments">
-      <header><div><div class="ui-surface__eyebrow">TOPLULUK</div><h2>Yorumlar <span><?= $commentCount ?></span></h2></div></header>
+      <header><div><div class="ui-surface__eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t1c1e05251805', 'TOPLULUK'), ENT_QUOTES, 'UTF-8') ?></div><h2>Yorumlar <span><?= $commentCount ?></span></h2></div></header>
       <?php if ($shellUser !== null): ?>
         <form class="article-comment-form" method="post" action="/duyuru/<?= rawurlencode((string) $announcement['slug']) ?>/yorum">
           <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
           <label>Yorum<textarea name="body_html" rows="5" data-rich-editor required maxlength="10000"></textarea></label>
-          <button class="btn btn-primary" type="submit">Yorum Yap</button>
+          <button class="btn btn-primary" type="submit"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t5fb9bf07eb2d', 'Yorum Yap'), ENT_QUOTES, 'UTF-8') ?></button>
         </form>
       <?php else: ?>
         <?= $this->render('components.ui.context-callout', ['variant'=>'info','title'=>'Yorumlara katıl','message'=>'Yorum yazmak için giriş yapmalısın.','actionLabel'=>'Giriş Yap','actionUrl'=>'/login']) ?>

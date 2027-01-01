@@ -1,0 +1,94 @@
+.jodit-container {
+  font: inherit;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--w-border, #cfd9e4);
+  background: var(--w-surface, #ffffff);
+  color: var(--w-text, #162230);
+}
+.jodit-container:focus-within {
+  border-color: var(--w-primary, #1b87d6);
+  box-shadow: 0 0 0 3px rgba(27, 135, 214, 0.16);
+}
+.jodit-container .jodit-toolbar__box {
+  background: var(--w-surface-alt, #f3f6fa);
+  border-bottom: 1px solid var(--w-border, #d8e1eb);
+}
+.jodit-container .jodit-wysiwyg {
+  color: var(--w-text, #182434);
+  background: var(--w-surface, #ffffff);
+  line-height: 1.65;
+  padding: 14px 16px;
+}
+.jodit-container .jodit-status-bar {
+  background: var(--w-surface-alt, #f3f6fa);
+  color: var(--w-muted, #52677e);
+  border-top: 1px solid var(--w-border, #d8e1eb);
+}
+.jodit-container.is-dragover {
+  outline: 3px dashed #2183d3;
+  outline-offset: 2px;
+}
+.warext-jodit-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0 16px;
+}
+.warext-jodit-tools small { color: var(--w-muted, #52677e); }
+.warext-jodit-tools .btn { min-height: 36px; }
+
+/* Admin Dark Mode */
+html[data-admin-theme="dark"] .jodit-container,
+html[data-admin-theme="dark"] .jodit-container .jodit-workplace,
+html[data-admin-theme="dark"] .jodit-container .jodit-wysiwyg,
+html[data-admin-theme="dark"] .jodit-popup__content {
+  background: #17232e !important;
+  color: #edf4fa !important;
+  border-color: #344656 !important;
+}
+html[data-admin-theme="dark"] .jodit-container .jodit-toolbar__box,
+html[data-admin-theme="dark"] .jodit-container .jodit-status-bar {
+  background: #1d2c3a !important;
+  color: #b8d0e5 !important;
+  border-color: #344656 !important;
+}
+html[data-admin-theme="dark"] .jodit-toolbar-button__button,
+html[data-admin-theme="dark"] .jodit-toolbar-button__text,
+html[data-admin-theme="dark"] .jodit-icon {
+  color: #edf4fa !important;
+  fill: #edf4fa !important;
+}
+html[data-admin-theme="dark"] .jodit-toolbar-button__button:hover {
+  background: #273b4d !important;
+}
+html[data-admin-theme="dark"] .warext-jodit-tools small { color: #b8d0e5; }
+
+/* Public Site Dark Mode */
+html[data-theme-mode="dark"] .jodit-container,
+html[data-theme-mode="dark"] .jodit-container .jodit-workplace,
+html[data-theme-mode="dark"] .jodit-container .jodit-wysiwyg,
+html[data-theme-mode="dark"] .jodit-popup__content {
+  background: var(--w-surface, #161d27) !important;
+  color: var(--w-text, #eef4fb) !important;
+  border-color: var(--w-border, #2e3b4e) !important;
+}
+html[data-theme-mode="dark"] .jodit-container .jodit-toolbar__box,
+html[data-theme-mode="dark"] .jodit-container .jodit-status-bar {
+  background: var(--w-surface-alt, #1c2633) !important;
+  color: var(--w-muted, #adc0d4) !important;
+  border-color: var(--w-border, #2e3b4e) !important;
+}
+html[data-theme-mode="dark"] .jodit-toolbar-button__button,
+html[data-theme-mode="dark"] .jodit-icon {
+  color: var(--w-text, #eef4fb) !important;
+  fill: var(--w-text, #eef4fb) !important;
+}
+html[data-theme-mode="dark"] .jodit-toolbar-button__button:hover {
+  background: rgba(98, 193, 251, 0.16) !important;
+}
+@media (max-width: 640px) {
+  .jodit-container { width: 100% !important; }
+  .warext-jodit-tools { align-items: stretch; }
+}

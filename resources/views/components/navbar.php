@@ -99,19 +99,13 @@ foreach ($accountNav as $accountItem) {
           <?= $this->render('components.ui.icon', ['name' => 'copy']) ?>
         </button>
       <?php endif; ?>
-      <?php if ($serverAddress === ''): ?>
-        <span class="header-server-pill header-server-pill--unknown" role="status">
-          <span class="header-server-pill__dot" data-state="unknown" aria-hidden="true"></span>
-          <span class="header-server-pill__copy"><small>Sunucu durumu</small><strong>Henüz ayarlanmadı</strong></span>
-        </span>
-      <?php endif; ?>
       <?php if ($showDiscord && $discordUrl !== null): ?>
         <a class="header-community-action" href="<?= htmlspecialchars($discordUrl, ENT_QUOTES, 'UTF-8') ?>" aria-label="Topluluğa katıl" title="Topluluğa katıl" rel="noopener noreferrer">
           <?= $this->render('components.ui.icon', ['name' => 'users']) ?>
-          <span class="header-action-label">Topluluk</span>
+          <span class="header-action-label"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t03e105ea36a7', 'Topluluk'), ENT_QUOTES, 'UTF-8') ?></span>
         </a>
       <?php endif; ?>
-      <details class="header-locale-menu"><summary class="header-icon-action header-language-action" aria-label="Dil seç">🌐 <?= htmlspecialchars(strtoupper((string) ($locale ?? 'tr')), ENT_QUOTES, 'UTF-8') ?></summary><div class="header-locale-menu__items"><?php foreach (($availableLocales ?? []) as $availableLocale): if (!is_array($availableLocale)) continue; $code=(string)($availableLocale['code']??'tr'); ?><a lang="<?= htmlspecialchars($code, ENT_QUOTES, 'UTF-8') ?>" href="/dil/<?= rawurlencode($code) ?>?return_to=<?= rawurlencode((string) ($currentPath ?? '/')) ?>"><?= htmlspecialchars((string)($availableLocale['native_name']??$code), ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?></div></details>
+      <details class="header-locale-menu"><summary class="header-icon-action header-language-action" aria-label="Dil seç"><span class="header-language-action__icon" aria-hidden="true">🌐</span><span class="header-language-action__code"><?= htmlspecialchars(strtoupper((string) ($locale ?? 'tr')), ENT_QUOTES, 'UTF-8') ?></span></summary><div class="header-locale-menu__items"><?php foreach (($availableLocales ?? []) as $availableLocale): if (!is_array($availableLocale)) continue; $code=(string)($availableLocale['code']??'tr'); ?><a lang="<?= htmlspecialchars($code, ENT_QUOTES, 'UTF-8') ?>" href="/dil/<?= rawurlencode($code) ?>?return_to=<?= rawurlencode((string) ($currentPath ?? '/')) ?>"><?= htmlspecialchars((string)($availableLocale['native_name']??$code), ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?></div></details>
       <?php if ($showModeToggle): ?>
         <button class="header-icon-action theme-mode-toggle" type="button" data-theme-mode-toggle aria-label="Tema modunu değiştir" title="Tema modunu değiştir">
           <span class="theme-mode-icon theme-mode-icon--light" aria-hidden="true"><?= $this->render('components.ui.icon', ['name' => 'sun']) ?></span>

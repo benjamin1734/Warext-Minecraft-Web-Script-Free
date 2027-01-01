@@ -19,7 +19,7 @@ foreach($deliveries as $delivery){
 ?>
 <section class="admin-section admin-integrations-v3">
   <header class="admin-crud-page__head">
-    <div><div class="eyebrow">OUTBOUND TESLİMAT</div><h1>Bildirim ve Entegrasyonlar</h1><p>E-posta, Discord ve generic webhook teslimatları retry kuyruğu üzerinden yönetilir. Webhook secret değerleri şifreli saklanır.</p></div>
+    <div><div class="eyebrow">OUTBOUND TESLİMAT</div><h1>Bildirim ve Entegrasyonlar</h1><p>E-posta, Discord ve webhook bildirimlerini yönet. Başarısız teslimatlar yeniden denenir; webhook sırları şifreli saklanır.</p></div>
     <span><?= count($webhooks) ?> webhook · <?= count($templates) ?> şablon</span>
   </header>
   <?php if(!empty($error)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'danger','title'=>'Entegrasyon işlemi başarısız','message'=>(string)$error]) ?><?php endif; ?>
@@ -47,8 +47,8 @@ foreach($deliveries as $delivery){
     <a class="admin-security-shortcut" href="/admin/security"><span aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'shield']) ?></span><span><strong>Bot koruması ayarları Güvenlik bölümünde</strong><small>Cloudflare Turnstile ayarlarını aç ve giriş/kayıt korumasını yönet.</small></span><span aria-hidden="true">→</span></a>
     <?php if (!defined('WAREXT_FREE_EDITION')): ?>
     <?php else: ?>
-    <a class="admin-security-shortcut" href="/pro?feature=authme"><span><strong>Minecraft AuthMe · Warext Pro</strong><small>AuthMe hesap bağlantısı ücretsiz sürümde bulunmaz.</small></span><span aria-hidden="true">→</span></a>
-    <a class="admin-security-shortcut" href="/pro?feature=luckperms"><span><strong>LuckPerms eşitlemesi · Warext Pro</strong><small>Rol eşlemesi ve otomatik eşitleme Pro sürümündedir.</small></span><span aria-hidden="true">→</span></a>
+    <a class="admin-security-shortcut" href="/pro?feature=authme"><span aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'external-link']) ?></span><span><strong>Minecraft AuthMe · Warext Pro</strong><small>AuthMe hesap bağlantısı ücretsiz sürümde bulunmaz.</small></span><span aria-hidden="true">→</span></a>
+    <a class="admin-security-shortcut" href="/pro?feature=luckperms"><span aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'external-link']) ?></span><span><strong>LuckPerms eşitlemesi · Warext Pro</strong><small>Rol eşlemesi ve otomatik eşitleme Pro sürümündedir.</small></span><span aria-hidden="true">→</span></a>
     <?php endif; ?>
     <details id="discord-role-sync" class="admin-workspace-disclosure admin-integration-editor">
       <summary class="admin-workspace-disclosure__summary"><span><strong>Discord rol eşitleme</strong><small>Warext rollerini Discord sunucu rollerine bağla</small></span><span class="admin-workspace-disclosure__meta">Ayarları Aç</span></summary>
@@ -87,7 +87,7 @@ foreach($deliveries as $delivery){
       </section></div>
     </details>
     <details id="integration-webhook-editor" class="admin-workspace-disclosure admin-integration-editor"<?= $editingWebhook||!empty($error)?' open':'' ?>>
-      <summary class="admin-workspace-disclosure__summary"><span><strong><?= $editingWebhook?'Webhook Düzenle':'Webhook Oluştur' ?></strong><small>URL, olay filtreleri ve retry ayarları</small></span><span class="admin-workspace-disclosure__meta">Ayarları Aç</span></summary>
+      <summary class="admin-workspace-disclosure__summary"><span><strong><?= $editingWebhook?'Webhook Düzenle':'Webhook Oluştur' ?></strong><small>Adres, olay filtreleri ve yeniden deneme ayarları</small></span><span class="admin-workspace-disclosure__meta">Ayarları Aç</span></summary>
       <div class="admin-workspace-disclosure__body"><section class="admin-v3-panel">
       <header class="admin-v3-panel__head"><div><div class="eyebrow">WEBHOOK</div><h2>Webhook Kaydet</h2></div></header>
       <form method="post" action="/admin/integrations/webhooks/save" class="admin-detail-v3__form" data-admin-form>
@@ -113,10 +113,10 @@ foreach($deliveries as $delivery){
       <form method="post" action="/admin/integrations/templates/save" class="admin-detail-v3__form" data-admin-form>
         <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>">
         <?php if($editingTemplate): ?><input type="hidden" name="id" value="<?= (int)$editRecord['id'] ?>"><a class="admin-editor-reset" href="/admin/integrations#integration-template-editor">Yeni şablon oluştur</a><?php endif; ?>
-        <?= $this->render('components.admin.form-field',['name'=>'event_type','label'=>'Olay','value'=>$editingTemplate?(string)($editRecord['event_type']??'*'):'*','maxlength'=>96,'required'=>true]) ?>
+        <?= $this->render('components.admin.form-field',['name'=>'event_type','label'=>'Olay türü','help'=>'Tüm olaylar için * kullan. Belirli bir olay için olay anahtarını yaz.','value'=>$editingTemplate?(string)($editRecord['event_type']??'*'):'*','maxlength'=>96,'required'=>true]) ?>
         <?= $this->render('components.admin.form-field',['name'=>'channel','label'=>'Kanal','value'=>$editingTemplate?(string)($editRecord['channel']??'email'):'email','type'=>'select','options'=>['email'=>'E-posta','discord'=>'Discord','webhook'=>'Webhook'],'required'=>true]) ?>
         <?= $this->render('components.admin.form-field',['name'=>'subject','label'=>'Konu','value'=>$editingTemplate?(string)($editRecord['subject']??''):'','maxlength'=>190]) ?>
-        <?= $this->render('components.admin.form-field',['name'=>'body_text','label'=>'Gövde','type'=>'textarea','rows'=>6,'maxlength'=>10000,'value'=>$editingTemplate?(string)($editRecord['body_text']??''):'{message}','required'=>true,'help'=>'Değişkenler: {event_type}, {title}, {message} ve payload scalar anahtarları.']) ?>
+        <?= $this->render('components.admin.form-field',['name'=>'body_text','label'=>'Mesaj metni','type'=>'textarea','rows'=>6,'maxlength'=>10000,'value'=>$editingTemplate?(string)($editRecord['body_text']??''):'{message}','required'=>true,'help'=>'Mesajda {title}, {message} ve {event_type} kullanabilirsin. Olay verisindeki basit alanlar da süslü parantezle eklenebilir.']) ?>
         <label class="admin-toggle-row"><span><strong>Aktif</strong><small>Bu şablon teslimat üretiminde kullanılabilir.</small></span><input type="checkbox" name="is_active" value="1"<?= !$editingTemplate||(int)($editRecord['is_active']??0)===1?' checked':'' ?>></label>
         <button class="btn btn-primary" type="submit">Şablonu Kaydet</button>
       </form>

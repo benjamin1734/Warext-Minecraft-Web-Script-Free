@@ -6,6 +6,7 @@ namespace Warext\MinecraftWeb\Services\Store;
 use Warext\MinecraftWeb\Repositories\MinecraftServerRepository;
 use Warext\MinecraftWeb\Repositories\StoreCategoryRepository;
 use Warext\MinecraftWeb\Repositories\StoreProductRepository;
+use Warext\MinecraftWeb\Services\Content\ContentSanitizer;
 
 final class StoreProductService
 {
@@ -125,7 +126,7 @@ final class StoreProductService
         $slug = strtolower(trim((string) ($input['slug'] ?? '')));
         $sku = trim((string) ($input['sku'] ?? ''));
         $short = trim((string) ($input['short_description'] ?? ''));
-        $description = trim((string) ($input['description'] ?? ''));
+        $description = (new ContentSanitizer())->sanitize(trim((string) ($input['description'] ?? '')));
         $currency = strtoupper(trim((string) ($input['currency'] ?? 'TRY')));
         $stockMode = (string) ($input['stock_mode'] ?? 'unlimited');
         $deliveryMode = (string) ($input['delivery_mode'] ?? 'minecraft');

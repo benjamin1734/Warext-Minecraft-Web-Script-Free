@@ -15,17 +15,17 @@ $socialError = is_string($socialError ?? null) ? $socialError : null;
         <span class="auth-v2__brand-art" aria-hidden="true"><img src="<?= htmlspecialchars((string) (($manifest['site_images']['auth_brand'] ?? null) ?: '/assets/illustrations/news-season.webp'), ENT_QUOTES, 'UTF-8') ?>" alt="" decoding="async"></span>
         <span class="auth-v2__brand-mark" aria-hidden="true">W</span>
         <div class="eyebrow"><?= htmlspecialchars((string) ($brandShort ?? 'WAREXT'), ENT_QUOTES, 'UTF-8') ?></div>
-        <h2>Daha büyük bir oyun topluluğu.</h2>
-        <p>Minecraft tutkusunu paylaşan binlerce oyuncuyla bir araya gel.</p>
+        <h2><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra2.t5fe1ebbe4b7a', 'Daha büyük bir oyun topluluğu.'), ENT_QUOTES, 'UTF-8') ?></h2>
+        <p><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra4.tad7af3796c2a', 'Minecraft tutkusunu paylaşan binlerce oyuncuyla bir araya gel.'), ENT_QUOTES, 'UTF-8') ?></p>
         <ul class="auth-v2__trust-points" aria-label="Warext üyelik avantajları">
-          <li><?= $this->render('components.ui.icon',['name'=>'users']) ?><span>Aktif topluluk</span></li>
-          <li><?= $this->render('components.ui.icon',['name'=>'shield']) ?><span>Güvenli ortam</span></li>
-          <li><?= $this->render('components.ui.icon',['name'=>'heart']) ?><span>Kalıcı dostluklar</span></li>
+          <li><?= $this->render('components.ui.icon',['name'=>'users']) ?><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.td19f9908289d', 'Aktif topluluk'), ENT_QUOTES, 'UTF-8') ?></span></li>
+          <li><?= $this->render('components.ui.icon',['name'=>'shield']) ?><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra2.te505d59ed0f4', 'Güvenli ortam'), ENT_QUOTES, 'UTF-8') ?></span></li>
+          <li><?= $this->render('components.ui.icon',['name'=>'heart']) ?><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra3.t7d5b16a7e43b', 'Kalıcı dostluklar'), ENT_QUOTES, 'UTF-8') ?></span></li>
         </ul>
       </aside>
     <?php endif; ?>
     <div class="auth-v2__panel">
-      <header class="auth-v2__head"><div class="eyebrow">Hoş geldin</div><h1>Hesabına giriş yap</h1><p>Warext topluluğuna kaldığın yerden devam et.</p></header>
+      <header class="auth-v2__head"><div class="eyebrow">Hoş geldin</div><h1><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra3.tb761ba6ec8ed', 'Hesabına giriş yap'), ENT_QUOTES, 'UTF-8') ?></h1><p><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.tbcfeb13627e4', 'Warext topluluğuna kaldığın yerden devam et.'), ENT_QUOTES, 'UTF-8') ?></p></header>
       <?php if ($error !== null): ?><div id="login-error"><?= $this->render('components.ui.feedback', ['kind'=>'alert','variant'=>'danger','title'=>'Giriş yapılamadı','message'=>(string)$error]) ?></div><?php endif; ?>
       <?php if ($socialError !== null): ?><div><?= $this->render('components.ui.feedback', ['kind'=>'alert','variant'=>'info','title'=>'Sosyal giriş','message'=>$socialError]) ?></div><?php endif; ?>
       <?php if (($mfaMessage ?? null) !== null): ?><div><?= $this->render('components.ui.feedback', ['kind'=>'alert','variant'=>'info','title'=>'Güvenlik doğrulaması','message'=>(string) $mfaMessage]) ?></div><?php endif; ?>
@@ -35,13 +35,13 @@ $socialError = is_string($socialError ?? null) ? $socialError : null;
         <?php if (is_array($turnstile ?? null) && isset($turnstile['site_key'])): ?><div class="cf-turnstile" data-sitekey="<?= htmlspecialchars((string) $turnstile['site_key'], ENT_QUOTES, 'UTF-8') ?>"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
         <label for="login-identity">E-posta adresi veya kullanıcı adı</label>
         <div class="auth-v2__input-field"><span class="auth-v2__field-icon"><?= $this->render('components.ui.icon',['name'=>'mail']) ?></span><input id="login-identity" name="identity" autocomplete="username" placeholder="ornek@eposta.com" required></div>
-        <div class="auth-v2__field-head"><label for="login-password">Şifre</label></div>
+        <div class="auth-v2__field-head"><label for="login-password"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.te1ac97fff826', 'Şifre'), ENT_QUOTES, 'UTF-8') ?></label></div>
         <div class="auth-v2__password-field"><span class="auth-v2__field-icon"><?= $this->render('components.ui.icon',['name'=>'lock']) ?></span><input id="login-password" type="password" name="password" autocomplete="current-password" placeholder="Şifrenizi girin" required><button class="auth-v2__password-toggle" type="button" data-password-toggle aria-controls="login-password" aria-label="Parolayı göster" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="auth-v2__eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path><circle class="auth-v2__eye-open" cx="12" cy="12" r="3"></circle><path class="auth-v2__eye-closed" d="m3 3 18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 4.2M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1 0 2-.2 2.9-.5"></path></svg></button></div>
-        <div class="auth-v2__login-options"><label class="inline auth-v2__check"><input type="checkbox" name="remember" value="1"> Beni hatırla</label><a href="/password/forgot">Şifremi unuttum?</a></div>
+        <div class="auth-v2__login-options"><label class="inline auth-v2__check"><input type="checkbox" name="remember" value="1"> Beni hatırla</label><a href="/password/forgot"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t1250ac70cd16', 'Şifremi unuttum?'), ENT_QUOTES, 'UTF-8') ?></a></div>
         <button class="btn btn-primary auth-v2__submit" type="submit">Giriş Yap <?= $this->render('components.ui.icon',['name'=>'arrow-right']) ?></button>
       </form>
       <?php if ($socialProviders !== []): ?>
-        <div class="auth-v2__social-divider" aria-hidden="true"><span>veya</span></div>
+        <div class="auth-v2__social-divider" aria-hidden="true"><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.tb4f539ac447c', 'veya'), ENT_QUOTES, 'UTF-8') ?></span></div>
         <div class="auth-v2__social-actions" aria-label="Sosyal hesapla giriş">
           <?php foreach ($socialProviders as $provider): ?>
             <a class="auth-v2__social-link" href="/auth/<?= rawurlencode($provider) ?>/start">
@@ -59,7 +59,7 @@ $socialError = is_string($socialError ?? null) ? $socialError : null;
           <?php endforeach; ?>
         </div>
       <?php endif; ?>
-      <p class="auth-v2__switch">Hesabın yok mu? <a href="/register">Kayıt ol</a></p>
+      <p class="auth-v2__switch">Hesabın yok mu? <a href="/register"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra3.tb815d7892dd4', 'Kayıt ol'), ENT_QUOTES, 'UTF-8') ?></a></p>
     </div>
   </div>
 </section>

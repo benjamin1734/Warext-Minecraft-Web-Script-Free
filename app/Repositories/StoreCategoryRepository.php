@@ -50,16 +50,31 @@ final class StoreCategoryRepository
         return is_array($row) ? $row : null;
     }
 
+    public function serverExists(int $serverId): bool
+    {
+        $statement = $this->pdo->prepare('SELECT 1 FROM minecraft_servers WHERE id = ? LIMIT 1');
+        $statement->execute([$serverId]);
+        return $statement->fetchColumn() !== false;
+    }
+
+    /** @return list<array<string,mixed>> */
+    public function servers(): array
+    {
+        $rows = $this->pdo->query('SELECT id, name, slug FROM minecraft_servers ORDER BY name, id')->fetchAll();
+        return array_values(array_filter($rows, 'is_array'));
+    }
+
     /** @param array<string,mixed> $data */
     public function create(array $data): int
     {
         $statement = $this->pdo->prepare(
             'INSERT INTO store_categories
-                (parent_id, name, slug, description, image_url, is_active,
+                (server_id, parent_id, name, slug, description, image_url, is_active,
                  sort_order, seo_title, seo_description)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $statement->execute([
+            $data['server_id'] ?? null,
             $data['parent_id'],
             $data['name'],
             $data['slug'],
@@ -79,11 +94,12 @@ final class StoreCategoryRepository
     {
         $this->pdo->prepare(
             'UPDATE store_categories
-             SET parent_id = ?, name = ?, slug = ?, description = ?,
+             SET server_id = ?, parent_id = ?, name = ?, slug = ?, description = ?,
                  image_url = ?, is_active = ?, sort_order = ?,
                  seo_title = ?, seo_description = ?, updated_at = UTC_TIMESTAMP()
              WHERE id = ?'
         )->execute([
+            $data['server_id'] ?? null,
             $data['parent_id'],
             $data['name'],
             $data['slug'],

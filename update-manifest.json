@@ -1,29 +1,31 @@
 {
-  "package_type": "update",
-  "product": "warext-minecraft-web-script-free",
-  "manifest_version": 1,
-  "generated_at": "2026-12-13T15:29:19Z",
-  "delete": [],
-  "from": "1.0.25",
-  "to": "1.0.26",
-  "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
-  "migrations": [],
-  "files": [
-    "VERSION",
-    "app/Services/Localization/Translator.php",
-    "docs/audits/1.1.672-and-free-1.0.26-review.md",
-    "docs/releases/1.0.26.md",
-    "release-manifest.json",
-    "resources/lang/en-completion.php",
-    "tests/run.php"
-  ],
-  "checksums": {
-    "VERSION": "b355d874a16534088e84fbc6f520d01ebc6947671b699a56d68f3aadde56f6f5",
-    "app/Services/Localization/Translator.php": "4de1f342458a34805b0039d1f6be8809e0c48a813e5678d2394061e75cd51ff4",
-    "docs/audits/1.1.672-and-free-1.0.26-review.md": "315ac51b14655155e916e62ce8972f5fedaa292d09420618ad8a4df0afeed011",
-    "docs/releases/1.0.26.md": "f75ca3ad4f8a925074853f6f696401fa7899c08098f5098c641a7c6619331c59",
-    "release-manifest.json": "54b6cf2906db7419c402390127ea476000ce9bcf126f392f25abd02eab94ce75",
-    "resources/lang/en-completion.php": "61bb7d0c4a102bc7f53480dd2635dc55c22819317fcac3e07f5ed2b3717a11ab",
-    "tests/run.php": "c384b11a269ed99d18c7845f1030c4c82ff3c2cc3d2bdc1d91f9444a67c1d36a"
-  }
+    "package_type": "update",
+    "product": "warext-minecraft-web-script-free",
+    "manifest_version": 1,
+    "generated_at": "2027-01-01T09:00:00Z",
+    "from": "1.0.44",
+    "to": "1.0.45",
+    "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
+    "delete": [],
+    "migrations": [],
+    "files": [
+        ".github/ISSUE_TEMPLATE/bug_report.yml",
+        ".github/ISSUE_TEMPLATE/feature_request.yml",
+        "CONTRIBUTING.md",
+        "README.md",
+        "docs/installation.md",
+        "docs/releases/1.0.45.md",
+        "release-manifest.json",
+        "VERSION"
+    ],
+    "checksums": {
+        ".github/ISSUE_TEMPLATE/bug_report.yml": "780266986c0eb813e071023d179aa0614322d53c9a78befc7ae44f0b50bbac26",
+        ".github/ISSUE_TEMPLATE/feature_request.yml": "5082e6477fc4018a674d5b9af62b29cfd38bd2900d287f2dbd3d355d76c0aeed",
+        "CONTRIBUTING.md": "f3a2c4edbe46abeef9ca564a4cf4108b5eb0441b7ea93bb120e9db7cac47291b",
+        "README.md": "a7af1748a373ceaeb64feef9ab1b77156d7a8de69bf096f54da31bd01e99f496",
+        "docs/installation.md": "9740873e74a753389ab0264d3234cfa5b43baa3f74f0b11c09d51309b58eee05",
+        "docs/releases/1.0.45.md": "5e30c0834ee944dbdbec5845fd978dd01c95b92e1d1318e3bd532201ef164c72",
+        "release-manifest.json": "41cbbf27754c76a9bcf0d0b4f4473dd0ee6181bc95ce7628be5f2c59ddee8704",
+        "VERSION": "77ae45153446def3d17005feb211a20abbb150fd9f1e718b0ec2416449084237"
+    }
 }

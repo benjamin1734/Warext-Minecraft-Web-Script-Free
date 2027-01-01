@@ -1,0 +1,365 @@
+/* Mobile layout adjustments shared by Default and Moderna. */
+@media (max-width: 767px) {
+  html .site-header-v2 .header-locale-menu { flex: 0 0 auto; }
+  html .site-header-v2 .header-locale-menu > summary {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    width: auto !important;
+    min-width: 52px;
+    padding-inline: .45rem;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero {
+    min-height: 0;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__slides {
+    position: relative;
+    inset: auto;
+    display: grid;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__slide {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    min-width: 0;
+    align-items: start;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__layout {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px 0 64px;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__server {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    gap: 10px;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__server > img {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__controls {
+    right: 16px;
+    bottom: 12px;
+    gap: 8px;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__controls > button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    flex-basis: 40px;
+  }
+  html .site-footer-v3 .site-footer-v3__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 16px !important;
+    padding-block: 24px !important;
+  }
+  html .site-footer-v3 .site-footer-v3__brand {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  html .site-footer-v3 .site-footer-v3__column { min-width: 0; }
+  html .site-footer-v3 .site-footer-v3__column a { overflow-wrap: anywhere; }
+  html .site-footer-v3 .site-footer-v3__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem 1rem;
+  }
+  html main .auth-v2 {
+    min-height: 0 !important;
+    align-items: start;
+    padding-block: 20px !important;
+  }
+  html main .auth-v2 .auth-v2__shell {
+    box-sizing: border-box;
+    min-height: 0 !important;
+    width: min(100%, 620px);
+  }
+  html main .auth-v2 .auth-v2__panel {
+    min-height: 0 !important;
+    padding: 20px !important;
+  }
+}
+html[data-theme-mode="dark"] .site-footer-v3 .site-footer-v3__server {
+  background: #282f38;
+  border-color: #46515d;
+  color: #e7edf4;
+}
+html[data-theme-mode="dark"] .site-footer-v3 .site-footer-v3__server small,
+html[data-theme-mode="dark"] .site-footer-v3 .site-footer-v3__server button {
+  color: #d3deea;
+}
+html[data-theme-mode="dark"] main .auth-v2 :is(.auth-v2__input-field, .auth-v2__password-field) input {
+  background: #202831 !important;
+  color: #edf3fa !important;
+  border-color: #526172 !important;
+  color-scheme: dark;
+}
+html[data-theme-mode="dark"] main .auth-v2 :is(.auth-v2__input-field, .auth-v2__password-field) input:-webkit-autofill {
+  -webkit-text-fill-color: #edf3fa !important;
+  box-shadow: 0 0 0 1000px #202831 inset !important;
+}
+html[data-theme-mode="dark"] main .auth-v2 .auth-v2__password-toggle,
+html[data-theme-mode="dark"] main .auth-v2 .auth-v2__field-icon { color: #b8c8d8; }
+html[data-theme-mode="dark"] main .auth-v2 :is(.auth-v2__login-options a, .auth-v2__switch a) { color: #80c7ff; }
+
+/* Keep language controls and status labels aligned in both header variants. */
+html .header-locale-menu > summary.header-language-action {
+  display: inline-flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: 60px !important;
+  min-width: 60px !important;
+  max-width: 60px !important;
+  height: 44px;
+  padding: 0 5px !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+.header-language-action__icon, .header-language-action__code {
+  display: block;
+  flex: 0 0 auto;
+  line-height: 1;
+}
+.header-language-action__icon { font-size: 17px; }
+.header-language-action__code { font-size: 13px; font-weight: 700; }
+.ui-server-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: .55rem;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+  padding: .45rem .75rem;
+}
+.ui-server-badge > .ui-server-dot { flex: 0 0 .62rem; }
+.ui-server-badge > strong {
+  display: block;
+  min-width: 0;
+  font-size: .9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .ui-server-badge { padding: .4rem .65rem; }
+}
+
+/* Keep the drawer reachable throughout the tablet and compact desktop range. */
+@media (min-width: 1261px) and (max-width: 1440px) {
+  html .site-header-v2 .header-desktop-nav,
+  html .site-header-v2 .header-auth-actions,
+  html .site-header-v2 .header-user-menu,
+  html .site-header-v2 .header-admin-shortcut { display: none !important; }
+  html .site-header-v2 .header-mobile-toggle { display: inline-grid !important; }
+}
+@media (min-width: 981px) and (max-width: 1440px) {
+  html .header-mobile-overlay[data-open="true"] { display: grid !important; }
+}
+html .header-mobile-drawer { max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+html:has(.header-mobile-overlay[data-open="true"]),
+html:has(.header-mobile-overlay[data-open="true"]) body { overflow: hidden; }
+@media (max-width: 480px) {
+  html .site-header-v2 .header-shell { gap: .4rem; }
+  html .site-header-v2 .site-brand { flex: 0 1 auto; min-width: 0; }
+  html .site-header-v2 .site-brand__text { max-width: clamp(76px, 24vw, 120px); overflow: hidden; text-overflow: ellipsis; }
+  html .site-header-v2 .header-tools { flex: 0 0 auto; min-width: 0; gap: .12rem; }
+  html .site-header-v2 .header-tools .header-cart-action,
+  html .site-header-v2 .header-tools .header-notification-action,
+  html .site-header-v2 .header-tools .header-server-pill,
+  html .site-header-v2 .header-tools .header-community-action,
+  html .site-header-v2 .header-tools .member-header-search,
+  html .site-header-v2 .header-tools .header-search { display: none !important; }
+  html .site-header-v2 .header-tools .header-locale-menu > summary,
+  html .site-header-v2 .header-tools .header-icon-action { min-width: 38px !important; width: 38px !important; }
+}
+html .site-header-v2 .header-search, html .site-header-v2 .member-header-search {
+  flex: 1 1 14rem; min-width: 0; max-width: 24rem;
+}
+html .site-header-v2 .header-search input, html .site-header-v2 .member-header-search input {
+  box-sizing: border-box; width: 100%; min-width: 0;
+}
+/* Prevent wide management data from stretching the page; keep actions reachable. */
+html .admin-v3-body .admin-data-table-wrap,
+html .admin-v3-body .table-responsive,
+html .admin-v3-body .admin-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+html .admin-v3-body table { max-width: 100%; }
+html .admin-v3-body td, html .admin-v3-body th { overflow-wrap: anywhere; }
+html .admin-v3-body td:last-child { min-width: 7.5rem; white-space: nowrap; }
+@media (max-width: 760px) {
+  html .admin-v3-body td:last-child { white-space: normal; }
+}
+@media (max-width: 767px) {
+  html .site-header-v2 .header-locale-menu { flex: 0 0 auto; }
+  html .site-header-v2 .header-locale-menu > summary {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    width: auto !important;
+    min-width: 52px;
+    padding-inline: .45rem;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero {
+    min-height: 0;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__slides {
+    position: relative;
+    inset: auto;
+    display: grid;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__slide {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    min-width: 0;
+    align-items: start;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__layout {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px 0 64px;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__server {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    gap: 10px;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__server > img {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__controls {
+    right: 16px;
+    bottom: 12px;
+    gap: 8px;
+  }
+  html[data-theme="nameless-revamp"] .global-page-hero__controls > button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    flex-basis: 40px;
+  }
+  html .site-footer-v3 .site-footer-v3__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 16px !important;
+    padding-block: 24px !important;
+  }
+  html .site-footer-v3 .site-footer-v3__brand {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  html .site-footer-v3 .site-footer-v3__column { min-width: 0; }
+  html .site-footer-v3 .site-footer-v3__column a { overflow-wrap: anywhere; }
+  html .site-footer-v3 .site-footer-v3__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem 1rem;
+  }
+  html main .auth-v2 {
+    min-height: 0 !important;
+    align-items: start;
+    padding-block: 20px !important;
+  }
+  html main .auth-v2 .auth-v2__shell {
+    box-sizing: border-box;
+    min-height: 0 !important;
+    width: min(100%, 620px);
+  }
+  html main .auth-v2 .auth-v2__panel {
+    min-height: 0 !important;
+    padding: 20px !important;
+  }
+}
+html[data-theme-mode="dark"] .site-footer-v3 .site-footer-v3__server {
+  background: #282f38;
+  border-color: #46515d;
+  color: #e7edf4;
+}
+html[data-theme-mode="dark"] .site-footer-v3 .site-footer-v3__server small,
+html[data-theme-mode="dark"] .site-footer-v3 .site-footer-v3__server button {
+  color: #d3deea;
+}
+html[data-theme-mode="dark"] main .auth-v2 :is(.auth-v2__input-field, .auth-v2__password-field) input {
+  background: #202831 !important;
+  color: #edf3fa !important;
+  border-color: #526172 !important;
+  color-scheme: dark;
+}
+html[data-theme-mode="dark"] main .auth-v2 :is(.auth-v2__input-field, .auth-v2__password-field) input:-webkit-autofill {
+  -webkit-text-fill-color: #edf3fa !important;
+  box-shadow: 0 0 0 1000px #202831 inset !important;
+}
+html[data-theme-mode="dark"] main .auth-v2 .auth-v2__password-toggle,
+html[data-theme-mode="dark"] main .auth-v2 .auth-v2__field-icon { color: #b8c8d8; }
+html[data-theme-mode="dark"] main .auth-v2 :is(.auth-v2__login-options a, .auth-v2__switch a) { color: #80c7ff; }
+
+/* Keep language controls and status labels aligned in both header variants. */
+html .header-locale-menu > summary.header-language-action {
+  display: inline-flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: 60px !important;
+  min-width: 60px !important;
+  max-width: 60px !important;
+  height: 44px;
+  padding: 0 5px !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+.header-language-action__icon, .header-language-action__code {
+  display: block;
+  flex: 0 0 auto;
+  line-height: 1;
+}
+.header-language-action__icon { font-size: 17px; }
+.header-language-action__code { font-size: 13px; font-weight: 700; }
+.ui-server-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: .55rem;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+  padding: .45rem .75rem;
+}
+.ui-server-badge > .ui-server-dot { flex: 0 0 .62rem; }
+.ui-server-badge > strong {
+  display: block;
+  min-width: 0;
+  font-size: .9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .ui-server-badge { padding: .4rem .65rem; }
+}
+

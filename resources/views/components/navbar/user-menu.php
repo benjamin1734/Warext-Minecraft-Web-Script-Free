@@ -12,10 +12,10 @@ $walletText = is_array($shellWallet ?? null) && is_string($shellWallet['formatte
   </summary>
   <div class="header-popover-panel user-menu-panel" role="menu">
     <?php foreach ($accountNav as $item): ?><a role="menuitem" href="<?= htmlspecialchars((string) $item['href'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $item['label'], ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?>
-    <?php if (!empty($shellCanAdmin)): ?><a role="menuitem" href="/admin">Yönetim Paneli</a><?php endif; ?>
+    <?php if (!empty($shellCanAdmin)): ?><a role="menuitem" href="/admin"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t7693f46dc930', 'Yönetim Paneli'), ENT_QUOTES, 'UTF-8') ?></a><?php endif; ?>
     <form method="post" action="/logout">
       <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) ($csrf ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-      <button type="submit">Çıkış Yap</button>
+      <button type="submit"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t283092d12a56', 'Çıkış Yap'), ENT_QUOTES, 'UTF-8') ?></button>
     </form>
   </div>
 </details>

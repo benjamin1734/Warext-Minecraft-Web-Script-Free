@@ -9,8 +9,8 @@ $coverImage = Artwork::post($post,(string)($theme['key']??''));
 <section class="content-shell article-v3">
   <div class="ui-container article-v3__frame">
     <nav class="article-v3__breadcrumbs" aria-label="İçerik yolu">
-      <a href="/haberler">Haberler</a><span aria-hidden="true">/</span>
-      <?php if (!empty($post['category_slug'])): ?><a href="/haberler/kategori/<?= rawurlencode((string)$post['category_slug']) ?>"><?= htmlspecialchars((string)$post['category_name'], ENT_QUOTES, 'UTF-8') ?></a><?php else: ?><span>Genel</span><?php endif; ?>
+      <a href="/haberler"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t3ee26ad8acd9', 'Haberler'), ENT_QUOTES, 'UTF-8') ?></a><span aria-hidden="true">/</span>
+      <?php if (!empty($post['category_slug'])): ?><a href="/haberler/kategori/<?= rawurlencode((string)$post['category_slug']) ?>"><?= htmlspecialchars((string)$post['category_name'], ENT_QUOTES, 'UTF-8') ?></a><?php else: ?><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra2.t0f1322006dc9', 'Genel'), ENT_QUOTES, 'UTF-8') ?></span><?php endif; ?>
     </nav>
 
     <header class="article-v3__hero">
@@ -41,7 +41,7 @@ $coverImage = Artwork::post($post,(string)($theme['key']??''));
 
     <div class="article-v3__discussion">
       <section id="reactions" class="article-v3__panel">
-        <header><div class="ui-surface__eyebrow">TEPKİLER</div><h2>Bu haberi nasıl buldun?</h2></header>
+        <header><div class="ui-surface__eyebrow">TEPKİLER</div><h2><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.tfc9f5a098177', 'Bu haberi nasıl buldun?'), ENT_QUOTES, 'UTF-8') ?></h2></header>
         <div class="article-reactions">
           <?php foreach (['like'=>['Beğen','♡'],'love'=>['Sevdim','♥'],'fire'=>['Harika','✦']] as $type=>$item): ?>
             <?php [$label,$icon]=$item; if ($shellUser !== null): ?>
@@ -57,12 +57,12 @@ $coverImage = Artwork::post($post,(string)($theme['key']??''));
       </section>
 
       <section id="comments" class="article-v3__panel article-comments">
-        <header><div><div class="ui-surface__eyebrow">TOPLULUK</div><h2>Yorumlar <span><?= count($comments) ?></span></h2></div></header>
+        <header><div><div class="ui-surface__eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t1c1e05251805', 'TOPLULUK'), ENT_QUOTES, 'UTF-8') ?></div><h2>Yorumlar <span><?= count($comments) ?></span></h2></div></header>
         <?php if ((int)$post['allow_comments'] === 1 && $shellUser !== null): ?>
           <form class="article-comment-form" method="post" action="/haber/<?= (int)$post['id'] ?>/yorum">
             <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf, ENT_QUOTES, 'UTF-8') ?>">
             <label>Yorum<textarea name="body_html" rows="5" data-rich-editor required></textarea></label>
-            <button class="btn btn-primary" type="submit">Yorum Yap</button>
+            <button class="btn btn-primary" type="submit"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t5fb9bf07eb2d', 'Yorum Yap'), ENT_QUOTES, 'UTF-8') ?></button>
           </form>
         <?php elseif ((int)$post['allow_comments'] === 1): ?>
           <?= $this->render('components.ui.context-callout', ['variant'=>'info','title'=>'Yorumlara katıl','message'=>'Yorum yapmak için giriş yapmalısın.','actionLabel'=>'Giriş Yap','actionUrl'=>'/login']) ?>

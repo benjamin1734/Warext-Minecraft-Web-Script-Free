@@ -1,6 +1,9 @@
 AddDefaultCharset UTF-8
 Options -Indexes
 RewriteEngine On
+# Turkish authentication aliases.
+RewriteRule ^giris/?$ /login [R=302,L,NE]
+RewriteRule ^kayit/?$ /register [R=302,L,NE]
 
 
 <IfModule mod_deflate.c>
@@ -18,3 +21,4 @@ RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
 RewriteRule ^ index.php [QSA,L]
+

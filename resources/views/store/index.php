@@ -65,12 +65,13 @@ $isDefaultStoreTheme = (string) ($theme['key'] ?? '') === 'default';
     'secondaryLabel' => !$isDefaultStoreTheme && ($shellUser ?? null) !== null ? 'Siparişlerim' : '',
     'secondaryUrl' => !$isDefaultStoreTheme && ($shellUser ?? null) !== null ? '/siparisler' : '',
   ]) ?>
+  <?php if (is_array($currentCategory ?? null)): ?><div class="container" style="margin-top:-1rem;margin-bottom:1.25rem"><a class="btn" href="/magaza/karsilastir/<?= rawurlencode((string)$currentCategory['slug']) ?>">Paketleri karşılaştır</a></div><?php endif; ?>
   <div class="container store-v3__body">
 
     <?php if ($showFeaturedCategory && $currentCategory === null && is_array($featuredCategory ?? null)): ?>
       <a class="store-featured-category" href="/magaza/kategori/<?= rawurlencode((string) $featuredCategory['slug']) ?>">
         <div class="store-featured-category__copy">
-          <span class="eyebrow">ÖNE ÇIKAN KATEGORİ</span>
+          <span class="eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra8.t4558fe739388', 'ÖNE ÇIKAN KATEGORİ'), ENT_QUOTES, 'UTF-8') ?></span>
           <strong><?= htmlspecialchars((string) $featuredCategory['name'], ENT_QUOTES, 'UTF-8') ?></strong>
           <span><?= htmlspecialchars((string) (($featuredCategory['description'] ?? '') ?: 'Öne çıkan ürünleri tek yerde incele.'), ENT_QUOTES, 'UTF-8') ?></span>
         </div>
@@ -103,16 +104,16 @@ $isDefaultStoreTheme = (string) ($theme['key'] ?? '') === 'default';
     <div class="store-catalog-layout">
       <form class="store-filter-bar store-filter-panel" method="get" action="<?= htmlspecialchars($baseCatalogPath, ENT_QUOTES, 'UTF-8') ?>">
       <?php if ($filters['server'] !== ''): ?><input type="hidden" name="server" value="<?= htmlspecialchars($filters['server'], ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
-      <label class="store-filter-search"><span>Ara</span><input type="search" name="q" value="<?= htmlspecialchars($filters['q'], ENT_QUOTES, 'UTF-8') ?>" maxlength="80" placeholder="Ürün adı veya SKU"></label>
+      <label class="store-filter-search"><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.t17233932ffda', 'Ara'), ENT_QUOTES, 'UTF-8') ?></span><input type="search" name="q" value="<?= htmlspecialchars($filters['q'], ENT_QUOTES, 'UTF-8') ?>" maxlength="80" placeholder="Ürün adı veya SKU"></label>
       <details class="store-filter-advanced" data-store-filter-details<?= $hasCatalogFilters ? ' open' : '' ?>>
-        <summary class="store-filter-advanced__summary"><span>Filtreler ve sıralama</span><span class="store-filter-advanced__chevron" aria-hidden="true">⌄</span></summary>
+        <summary class="store-filter-advanced__summary"><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra3.tb109d3add9b1', 'Filtreler ve sıralama'), ENT_QUOTES, 'UTF-8') ?></span><span class="store-filter-advanced__chevron" aria-hidden="true">⌄</span></summary>
         <div class="store-filter-advanced__content">
       <nav class="store-category-nav store-category-nav--<?= htmlspecialchars($categoryNav, ENT_QUOTES, 'UTF-8') ?>" aria-label="Mağaza kategorileri">
         <a class="store-category-link<?= $activeCategoryId === 0 ? ' is-active' : '' ?>" href="<?= htmlspecialchars($catalogLink('/magaza'), ENT_QUOTES, 'UTF-8') ?>"<?= $activeCategoryId === 0 ? ' aria-current="page"' : '' ?>>
           <span class="store-category-link__art store-category-link__all" aria-hidden="true"><?= $this->render('components.ui.icon', ['name' => 'package']) ?></span>
           <span class="store-category-link__name"><strong>Tüm Ürünler</strong><small>Kataloğa göz at</small></span>
         </a>
-        <?php foreach ($categories as $category): $active=(int)$category['id']===$activeCategoryId; $categoryArtwork=Artwork::category($category,(string)($theme['key']??'')); ?>
+        <?php foreach ($categories as $category): $active=(int)$category['id']===$activeCategoryId; $categoryArtwork=Artwork::category($category,(string)($theme['key']??'')); if(empty($category['image_url'])&&str_contains(mb_strtolower((string)($category['name']??''),'UTF-8'),'anahtar'))$categoryArtwork='/assets/illustrations/key-legendary-v3.webp'; ?>
           <a class="store-category-link<?= $active ? ' is-active' : '' ?>" href="<?= htmlspecialchars($catalogLink('/magaza/kategori/' . rawurlencode((string)$category['slug'])), ENT_QUOTES, 'UTF-8') ?>"<?= $active ? ' aria-current="page"' : '' ?>>
             <?php if ($categoryArtwork !== ''): ?><span class="store-category-link__art"><img src="<?= htmlspecialchars($categoryArtwork, ENT_QUOTES, 'UTF-8') ?>" alt="" loading="eager" decoding="sync"></span><?php endif; ?>
             <span class="store-category-link__name"><strong><?= htmlspecialchars((string)$category['name'], ENT_QUOTES, 'UTF-8') ?></strong></span>
@@ -123,23 +124,23 @@ $isDefaultStoreTheme = (string) ($theme['key'] ?? '') === 'default';
       <fieldset class="store-price-range">
         <legend>Fiyat aralığı</legend>
         <div class="store-price-range__readout" data-price-range-readout aria-live="polite">
-          <span data-price-range-low>0,00 ₺</span><span aria-hidden="true">–</span><span data-price-range-high>Sınır yok</span>
+          <span data-price-range-low>0,00 ₺</span><span aria-hidden="true">–</span><span data-price-range-high><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.ta74fae789b27', 'Sınır yok'), ENT_QUOTES, 'UTF-8') ?></span>
         </div>
         <div class="store-price-range__sliders" data-price-range-sliders aria-label="Fiyat aralığını ayarla">
           <input type="range" min="0" max="10000" step="1" value="0" aria-label="En düşük fiyat kaydırıcısı" data-price-range-min>
           <input type="range" min="0" max="10000" step="1" value="10000" aria-label="En yüksek fiyat kaydırıcısı" data-price-range-max>
         </div>
         <div class="store-price-range__fields">
-          <label><span>En az</span><input type="number" name="price_min" min="0" max="9999999" step="0.01" inputmode="decimal" value="<?= htmlspecialchars($filters['price_min'], ENT_QUOTES, 'UTF-8') ?>" placeholder="0,00" aria-label="En düşük fiyat"></label>
+          <label><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra2.tb1985ead2b12', 'En az'), ENT_QUOTES, 'UTF-8') ?></span><input type="number" name="price_min" min="0" max="9999999" step="0.01" inputmode="decimal" value="<?= htmlspecialchars($filters['price_min'], ENT_QUOTES, 'UTF-8') ?>" placeholder="0,00" aria-label="En düşük fiyat"></label>
           <span class="store-price-range__separator" aria-hidden="true">–</span>
-          <label><span>En çok</span><input type="number" name="price_max" min="0" max="9999999" step="0.01" inputmode="decimal" value="<?= htmlspecialchars($filters['price_max'], ENT_QUOTES, 'UTF-8') ?>" placeholder="Sınır yok" aria-label="En yüksek fiyat"></label>
+          <label><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra2.t9a9ce03ce221', 'En çok'), ENT_QUOTES, 'UTF-8') ?></span><input type="number" name="price_max" min="0" max="9999999" step="0.01" inputmode="decimal" value="<?= htmlspecialchars($filters['price_max'], ENT_QUOTES, 'UTF-8') ?>" placeholder="Sınır yok" aria-label="En yüksek fiyat"></label>
         </div>
       </fieldset>
 
-        <label><span>Stok</span><select name="stock"><option value="all"<?= $filters['stock']==='all'?' selected':'' ?>>Tümü</option><option value="in_stock"<?= $filters['stock']==='in_stock'?' selected':'' ?>>Stokta olanlar</option></select></label>
-        <label><span>Vitrin</span><select name="featured"><option value="all"<?= $filters['featured']==='all'?' selected':'' ?>>Tümü</option><option value="1"<?= $filters['featured']==='1'?' selected':'' ?>>Öne çıkanlar</option></select></label>
-        <label><span>Sırala</span><select name="sort"><option value="featured"<?= $filters['sort']==='featured'?' selected':'' ?>>Önerilen</option><option value="newest"<?= $filters['sort']==='newest'?' selected':'' ?>>En yeni</option><option value="price_asc"<?= $filters['sort']==='price_asc'?' selected':'' ?>>Fiyat: düşükten</option><option value="price_desc"<?= $filters['sort']==='price_desc'?' selected':'' ?>>Fiyat: yüksekten</option><option value="name"<?= $filters['sort']==='name'?' selected':'' ?>>Ada göre</option></select></label>
-        <div class="store-filter-actions"><button class="btn btn-primary" type="submit">Uygula</button><?php if($hasCatalogFilters): ?><a class="btn" href="<?= htmlspecialchars($baseCatalogPath, ENT_QUOTES, 'UTF-8') ?>">Temizle</a><?php endif; ?></div>
+        <label><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.t7b12fdf06945', 'Stok'), ENT_QUOTES, 'UTF-8') ?></span><select name="stock"><option value="all"<?= $filters['stock']==='all'?' selected':'' ?>>Tümü</option><option value="in_stock"<?= $filters['stock']==='in_stock'?' selected':'' ?>>Stokta olanlar</option></select></label>
+        <label><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra7.tf649aeb14f35', 'Vitrin'), ENT_QUOTES, 'UTF-8') ?></span><select name="featured"><option value="all"<?= $filters['featured']==='all'?' selected':'' ?>>Tümü</option><option value="1"<?= $filters['featured']==='1'?' selected':'' ?>>Öne çıkanlar</option></select></label>
+        <label><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.t4437eca4af60', 'Sırala'), ENT_QUOTES, 'UTF-8') ?></span><select name="sort"><option value="featured"<?= $filters['sort']==='featured'?' selected':'' ?>>Önerilen</option><option value="newest"<?= $filters['sort']==='newest'?' selected':'' ?>>En yeni</option><option value="price_asc"<?= $filters['sort']==='price_asc'?' selected':'' ?>>Fiyat: düşükten</option><option value="price_desc"<?= $filters['sort']==='price_desc'?' selected':'' ?>>Fiyat: yüksekten</option><option value="name"<?= $filters['sort']==='name'?' selected':'' ?>>Ada göre</option></select></label>
+        <div class="store-filter-actions"><button class="btn btn-primary" type="submit"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra7.t08a24723d591', 'Uygula'), ENT_QUOTES, 'UTF-8') ?></button><?php if($hasCatalogFilters): ?><a class="btn" href="<?= htmlspecialchars($baseCatalogPath, ENT_QUOTES, 'UTF-8') ?>">Temizle</a><?php endif; ?></div>
         </div>
       </details>
       </form>
@@ -147,14 +148,14 @@ $isDefaultStoreTheme = (string) ($theme['key'] ?? '') === 'default';
       <div class="store-catalog-main">
         <?php if ($hasCatalogFilters): ?>
           <nav class="store-active-filters" aria-label="Aktif katalog filtreleri">
-            <span class="store-active-filters__label">AKTİF FİLTRELER</span>
+            <span class="store-active-filters__label"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.t6cfe8de4c577', 'AKTİF FİLTRELER'), ENT_QUOTES, 'UTF-8') ?></span>
             <?php if ($filters['q'] !== ''): ?><a class="store-filter-chip" href="<?= htmlspecialchars($catalogLink($baseCatalogPath, ['q'=>'']), ENT_QUOTES, 'UTF-8') ?>" aria-label="Arama filtresini kaldır"><span>Arama: <?= htmlspecialchars($filters['q'], ENT_QUOTES, 'UTF-8') ?></span><b aria-hidden="true">×</b></a><?php endif; ?>
             <?php if ($filters['server'] !== ''): ?>
               <?php $selectedServerName=$filters['server'];foreach($storeServers as $server){if((string)($server['slug']??'')===$filters['server']){$selectedServerName=(string)($server['name']??$selectedServerName);break;}} ?>
               <a class="store-filter-chip" href="<?= htmlspecialchars($catalogLink($baseCatalogPath, ['server'=>'']), ENT_QUOTES, 'UTF-8') ?>" aria-label="Sunucu filtresini kaldır"><span>Sunucu: <?= htmlspecialchars($selectedServerName, ENT_QUOTES, 'UTF-8') ?></span><b aria-hidden="true">×</b></a>
             <?php endif; ?>
-            <?php if ($filters['stock'] !== 'all'): ?><a class="store-filter-chip" href="<?= htmlspecialchars($catalogLink($baseCatalogPath, ['stock'=>'all']), ENT_QUOTES, 'UTF-8') ?>" aria-label="Stok filtresini kaldır"><span>Stokta olanlar</span><b aria-hidden="true">×</b></a><?php endif; ?>
-            <?php if ($filters['featured'] !== 'all'): ?><a class="store-filter-chip" href="<?= htmlspecialchars($catalogLink($baseCatalogPath, ['featured'=>'all']), ENT_QUOTES, 'UTF-8') ?>" aria-label="Vitrin filtresini kaldır"><span>Öne çıkanlar</span><b aria-hidden="true">×</b></a><?php endif; ?>
+            <?php if ($filters['stock'] !== 'all'): ?><a class="store-filter-chip" href="<?= htmlspecialchars($catalogLink($baseCatalogPath, ['stock'=>'all']), ENT_QUOTES, 'UTF-8') ?>" aria-label="Stok filtresini kaldır"><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.t1be9ace807bb', 'Stokta olanlar'), ENT_QUOTES, 'UTF-8') ?></span><b aria-hidden="true">×</b></a><?php endif; ?>
+            <?php if ($filters['featured'] !== 'all'): ?><a class="store-filter-chip" href="<?= htmlspecialchars($catalogLink($baseCatalogPath, ['featured'=>'all']), ENT_QUOTES, 'UTF-8') ?>" aria-label="Vitrin filtresini kaldır"><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra8.t0f39403b0c93', 'Öne çıkanlar'), ENT_QUOTES, 'UTF-8') ?></span><b aria-hidden="true">×</b></a><?php endif; ?>
             <?php if ($filters['price_min'] !== '' || $filters['price_max'] !== ''): ?><a class="store-filter-chip" href="<?= htmlspecialchars($catalogLink($baseCatalogPath, ['price_min'=>'','price_max'=>'']), ENT_QUOTES, 'UTF-8') ?>" aria-label="Fiyat filtresini kaldır"><span>Fiyat: <?= htmlspecialchars($filters['price_min'] !== '' ? $filters['price_min'] : '0', ENT_QUOTES, 'UTF-8') ?> – <?= htmlspecialchars($filters['price_max'] !== '' ? $filters['price_max'] : '∞', ENT_QUOTES, 'UTF-8') ?></span><b aria-hidden="true">×</b></a><?php endif; ?>
             <?php if ($filters['sort'] !== 'featured'): ?>
               <?php $sortDescriptions=['newest'=>'En yeni','price_asc'=>'Fiyat: düşükten','price_desc'=>'Fiyat: yüksekten','name'=>'Ada göre']; ?>
@@ -166,7 +167,7 @@ $isDefaultStoreTheme = (string) ($theme['key'] ?? '') === 'default';
         <?php if (!($isDefaultStoreTheme && $currentCategory === null && !$hasCatalogFilters)): ?>
         <div class="store-catalog-toolbar">
           <div>
-            <span class="eyebrow">KATALOG</span>
+            <span class="eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra4.t5a1e8f39e54f', 'KATALOG'), ENT_QUOTES, 'UTF-8') ?></span>
             <strong><?= (int) $catalogPagination['total'] ?> ürün</strong>
             <?php if ((int) $catalogPagination['pages'] > 1): ?><small><?= (int) $catalogPagination['start'] ?>–<?= (int) $catalogPagination['end'] ?> gösteriliyor</small><?php endif; ?>
             <?php if ($filters['q'] !== ''): ?><small>“<?= htmlspecialchars($filters['q'], ENT_QUOTES, 'UTF-8') ?>” araması</small><?php endif; ?>
@@ -196,9 +197,9 @@ $isDefaultStoreTheme = (string) ($theme['key'] ?? '') === 'default';
                 <a class="store-product-card__media" href="/magaza/urun/<?= rawurlencode((string)$item['slug']) ?>">
                   <?php $productArt=Artwork::product($item,(string)($theme['key']??'')); if ($productArt!==''): ?><?= Artwork::responsiveImage($productArt,(string)$item['name'],['loading'=>$productIndex < 6 ? 'eager' : 'lazy','fetchpriority'=>$productIndex < 2 ? 'high' : 'auto','decoding'=>$productIndex < 6 ? 'sync' : 'async','width'=>960,'height'=>720]) ?><?php else: ?><span class="store-product-card__placeholder" aria-hidden="true"><?= htmlspecialchars(mb_strtoupper(mb_substr((string) $item['name'], 0, 1, 'UTF-8'), 'UTF-8'), ENT_QUOTES, 'UTF-8') ?></span><?php endif; ?>
                   <span class="store-product-card__badges">
-                    <?php if (!empty($item['is_featured'])): ?><span class="store-badge store-badge--featured">Öne Çıkan</span><?php endif; ?>
+                    <?php if (!empty($item['is_featured'])): ?><span class="store-badge store-badge--featured"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra8.td477fce7c3ed', 'Öne Çıkan'), ENT_QUOTES, 'UTF-8') ?></span><?php endif; ?>
                     <?php if ($discount>0): ?><span class="store-badge store-badge--discount">-%<?= $discount ?></span><?php endif; ?>
-                    <?php if ($showStock && empty($item['in_stock'])): ?><span class="store-badge store-badge--danger">Tükendi</span><?php endif; ?>
+                    <?php if ($showStock && empty($item['in_stock'])): ?><span class="store-badge store-badge--danger"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra7.tbc9e036c86f3', 'Tükendi'), ENT_QUOTES, 'UTF-8') ?></span><?php endif; ?>
                   </span>
                   <span class="store-product-card__quick">Hızlı detay <b aria-hidden="true"><?= $this->render('components.ui.icon', ['name' => 'arrow-right']) ?></b></span>
                 </a>
@@ -224,7 +225,7 @@ $isDefaultStoreTheme = (string) ($theme['key'] ?? '') === 'default';
                       <form method="post" action="/sepet/ekle" class="store-card-cart-form">
                         <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)($csrf ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                         <input type="hidden" name="product_id" value="<?= (int)$item['id'] ?>"><input type="hidden" name="quantity" value="1">
-                        <button class="store-card-cart-button" type="submit" aria-label="<?= htmlspecialchars((string)$item['name'].' ürününü sepete ekle', ENT_QUOTES, 'UTF-8') ?>"><?= $this->render('components.ui.icon', ['name' => 'plus']) ?><span>Sepete Ekle</span></button>
+                        <button class="store-card-cart-button" type="submit" aria-label="<?= htmlspecialchars((string)$item['name'].' ürününü sepete ekle', ENT_QUOTES, 'UTF-8') ?>"><?= $this->render('components.ui.icon', ['name' => 'plus']) ?><span><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copy.t6c940cddabed', 'Sepete Ekle'), ENT_QUOTES, 'UTF-8') ?></span></button>
                       </form>
                     <?php else: ?><a class="store-card-details" href="/magaza/urun/<?= rawurlencode((string)$item['slug']) ?>" aria-label="<?= htmlspecialchars((string)$item['name'].' ürününün detayını aç', ENT_QUOTES, 'UTF-8') ?>"><span><?= !empty($item['in_stock']) && empty($item['delivery_ready']) ? 'Detaylar' : 'İncele' ?></span><?= $this->render('components.ui.icon', ['name' => 'arrow-right']) ?></a><?php endif; ?>
                   </div>

@@ -108,7 +108,7 @@ $expandBuilderItems = !empty($error);
               <?php elseif ($type === 'textarea' || $type === 'rich_html'): ?>
                 <label class="homepage-builder-wide">
                   <?= htmlspecialchars((string) ($schema['label'] ?? $configKey), ENT_QUOTES, 'UTF-8') ?>
-                  <textarea name="<?= htmlspecialchars($fieldName, ENT_QUOTES, 'UTF-8') ?>" rows="<?= $type === 'rich_html' ? '7' : '3' ?>"><?= htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8') ?></textarea>
+                  <textarea name="<?= htmlspecialchars($fieldName, ENT_QUOTES, 'UTF-8') ?>" rows="<?= $type === 'rich_html' ? '7' : '3' ?>"<?= $type === 'rich_html' ? ' data-rich-editor data-rich-editor-max="20000"' : '' ?>><?= htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8') ?></textarea>
                 </label>
               <?php else: ?>
                 <label>

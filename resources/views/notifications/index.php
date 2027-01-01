@@ -32,12 +32,12 @@ foreach ($notifications as $notification) {
 <section class="content-shell notifications-v2 notifications-v3" data-notification-layout="<?= htmlspecialchars($layout, ENT_QUOTES, 'UTF-8') ?>">
   <div class="container notifications-v2__shell">
     <header class="notifications-v2__head">
-      <div><div class="eyebrow">Hesabım</div><h1>Bildirim Merkezi</h1><p>Hesap, mağaza ve topluluk hareketlerini tek yerde takip et.</p></div>
+      <div><div class="eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra3.tc9948748960a', 'Hesabım'), ENT_QUOTES, 'UTF-8') ?></div><h1><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.tf84e90a885f4', 'Bildirim Merkezi'), ENT_QUOTES, 'UTF-8') ?></h1><p><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra3.t662766724205', 'Hesap, mağaza ve topluluk hareketlerini tek yerde takip et.'), ENT_QUOTES, 'UTF-8') ?></p></div>
       <?php if ((int) $unreadCount > 0): ?><form method="post" action="/bildirimler/tumunu-oku"><input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>"><button class="btn" type="submit">Tümünü okundu işaretle <span class="badge-label"><?= (int) $unreadCount ?></span></button></form><?php endif; ?>
     </header>
     <div class="notifications-v2__grid">
       <section class="notifications-v2__feed" aria-labelledby="notification-feed-title">
-        <div class="notifications-v2__section-head"><h2 id="notification-feed-title">Son Bildirimler</h2><span><?= count($notifications) ?> kayıt</span></div>
+        <div class="notifications-v2__section-head"><h2 id="notification-feed-title"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra4.t1251c23acf70', 'Son Bildirimler'), ENT_QUOTES, 'UTF-8') ?></h2><span><?= count($notifications) ?> kayıt</span></div>
         <?php if ($notifications === []): ?>
           <?= $this->render('components.ui.feedback', ['kind'=>'empty','title'=>'Henüz bildirimin yok','message'=>'Hesabınla ilgili yeni bir hareket olduğunda burada görünecek.','action_label'=>'Profile Dön','action_url'=>'/profile']) ?>
         <?php else: ?>
@@ -51,7 +51,7 @@ foreach ($notifications as $notification) {
                     <div class="notification-v2__body"><div class="notification-v2__meta"><span><?= htmlspecialchars($eventLabel, ENT_QUOTES, 'UTF-8') ?></span><time datetime="<?= htmlspecialchars($this->dateTimeAttribute($notification['created_at'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($this->formatDateTime($notification['created_at'] ?? ''), ENT_QUOTES, 'UTF-8') ?></time></div><h4><?= htmlspecialchars((string) ($notification['title'] ?? ''), ENT_QUOTES, 'UTF-8') ?></h4><p><?= htmlspecialchars((string) ($notification['message'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p></div>
                     <div class="notification-v2__actions">
                       <?php if ($actionUrl !== null): ?><a class="btn" href="<?= htmlspecialchars($actionUrl, ENT_QUOTES, 'UTF-8') ?>">Aç <?= $this->render('components.ui.icon',['name'=>'arrow-right']) ?></a><?php endif; ?>
-                      <?php if ($unread): ?><form method="post" action="/bildirimler/<?= (int) $notification['id'] ?>/oku"><input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>"><button class="btn" type="submit">Okundu</button></form><?php else: ?><span class="chip">Okundu</span><?php endif; ?>
+                      <?php if ($unread): ?><form method="post" action="/bildirimler/<?= (int) $notification['id'] ?>/oku"><input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>"><button class="btn" type="submit"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra4.tc162125b89a8', 'Okundu'), ENT_QUOTES, 'UTF-8') ?></button></form><?php else: ?><span class="chip"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra4.tc162125b89a8', 'Okundu'), ENT_QUOTES, 'UTF-8') ?></span><?php endif; ?>
                     </div>
                   </article>
                 <?php endforeach; ?>
@@ -61,12 +61,12 @@ foreach ($notifications as $notification) {
         <?php endif; ?>
       </section>
       <aside class="notifications-v2__preferences">
-        <div class="eyebrow">Tercihler</div><h2>Bildirim kanalları</h2><p>Hangi kanallardan bilgilendirilmek istediğini seç.</p>
+        <div class="eyebrow">Tercihler</div><h2><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.t8f09b020facd', 'Bildirim kanalları'), ENT_QUOTES, 'UTF-8') ?></h2><p><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra3.tf61090b23f29', 'Hangi kanallardan bilgilendirilmek istediğini seç.'), ENT_QUOTES, 'UTF-8') ?></p>
         <form method="post" action="/bildirimler/tercihler">
           <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
           <label class="notifications-v2__toggle"><span><strong>Site içi</strong><small>Bildirim merkezinde göster</small></span><input type="checkbox" name="in_app" value="1" <?= !empty($preferences['in_app']) ? 'checked' : '' ?>></label>
           <label class="notifications-v2__toggle"><span><strong>E-posta</strong><small>Desteklenen olaylarda e-posta gönder</small></span><input type="checkbox" name="email" value="1" <?= !empty($preferences['email']) ? 'checked' : '' ?>></label>
-          <button class="btn btn-primary" type="submit">Tercihleri Kaydet</button>
+          <button class="btn btn-primary" type="submit"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t0c2c51e4661f', 'Tercihleri Kaydet'), ENT_QUOTES, 'UTF-8') ?></button>
         </form>
       </aside>
     </div>

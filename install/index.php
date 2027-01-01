@@ -23,6 +23,9 @@ if (is_file($basePath . '/storage/installed.lock')) {
     );
 }
 
+require_once $basePath . '/install/storage-directories.php';
+warextPrepareInstallStorage($basePath);
+
 if (session_status() !== PHP_SESSION_ACTIVE) {
     $secure = (
         isset($_SERVER['HTTPS'])

@@ -10,19 +10,48 @@ $can = static function (string|array $required) use ($permissions): bool {
     }
     return false;
 };
+$groupIcons = [
+    'Genel' => 'circle',
+    'İçerik Yönetimi' => 'file-text',
+    'Topluluk' => 'users',
+    'Mağaza Sistemi' => 'package',
+    'Minecraft' => 'server',
+    'Bağlantılar' => 'external-link',
+    'Güvenlik & Denetim' => 'shield',
+    'Yapılandırma' => 'edit-3',
+];
 $groups = [
     'Genel' => [
         ['label'=>'Genel Bakış','href'=>'/admin','icon'=>'circle','permission'=>'admin.access','exact'=>true],
         ['label'=>'Kullanıcılar','href'=>'/admin/users','icon'=>'users','permission'=>'users.view'],
     ],
     'İçerik Yönetimi' => [
-        ['label'=>'İçerik','href'=>'/admin/content','icon'=>'file-text','permission'=>'content.view'],
+        ['label'=>'İçerik & Haberler','href'=>'/admin/content','icon'=>'file-text','permission'=>'content.view'],
     ],
     'Topluluk' => [
-        ['label'=>'Forum ve öneriler · Pro','href'=>'/pro?feature=forum','icon'=>'message-square','permission'=>'admin.access'],
-        ['label'=>'Oy sistemi ve ödüller · Pro','href'=>'/pro?feature=reward-definitions','icon'=>'trophy','permission'=>'admin.access'],
-        ['label'=>'Destek sistemi · Pro','href'=>'/pro?feature=support','icon'=>'message-square','permission'=>'admin.access'],
-        ['label'=>'Oyunlar ve ödüller · Pro','href'=>'/pro?feature=rewards','icon'=>'gift','permission'=>'admin.access'],
+        ['label'=>'Forum','href'=>'/pro?feature=forum','pro'=>true,'icon'=>'message-square','permission'=>'admin.access'],
+        ['label'=>'Başvurular','href'=>'/pro?feature=applications','pro'=>true,'icon'=>'inbox','permission'=>'admin.access'],
+        ['label'=>'Oy Sistemi','href'=>'/pro?feature=reward-definitions','pro'=>true,'icon'=>'trophy','permission'=>'admin.access'],
+        ['label'=>'Destek','href'=>'/pro?feature=support','pro'=>true,'icon'=>'message-square','permission'=>'admin.access'],
+        ['label'=>'Oyunlar & Ödüller','href'=>'/pro?feature=rewards','pro'=>true,'icon'=>'gift','permission'=>'admin.access'],
+    ],
+    'Mağaza Sistemi' => [
+        ['label'=>'Ürünler','href'=>'/admin/store/products','icon'=>'package','permission'=>'store.products.view','exact'=>true],
+        ['label'=>'Ürün Ekle','href'=>'/admin/store/products/new','icon'=>'plus','permission'=>'store.products.view','exact'=>true],
+        ['label'=>'Kategoriler','href'=>'/admin/store/categories','icon'=>'folder','permission'=>'store.categories.view','exact'=>true],
+        ['label'=>'Kategori Ekle','href'=>'/admin/store/categories/new','icon'=>'plus','permission'=>'store.categories.view','exact'=>true],
+        ['label'=>'Kampanyalar','href'=>'/admin/store/campaigns','icon'=>'sparkles','permission'=>'store.campaigns.view'],
+        ['label'=>'Kuponlar','href'=>'/pro?feature=coupons','pro'=>true,'icon'=>'ticket','permission'=>'admin.access'],
+        ['label'=>'Siparişler','href'=>'/admin/orders','icon'=>'file-text','permission'=>'orders.view'],
+        ['label'=>'Ödemeler','href'=>'/admin/payments','icon'=>'wallet','permission'=>'payments.view'],
+        ['label'=>'Cüzdan','href'=>'/admin/wallet','icon'=>'wallet','permission'=>'wallet.view'],
+        ['label'=>'Teslimatlar','href'=>'/admin/delivery','icon'=>'send','permission'=>'delivery.jobs.view'],
+    ],
+    'Minecraft' => [
+        ['label'=>'Sunucular','href'=>'/admin/minecraft/servers','icon'=>'server','permission'=>'minecraft.servers.view'],
+        ['label'=>'Oyun Grupları','href'=>'/admin/minecraft/groups','icon'=>'layers','permission'=>'minecraft.groups.view'],
+        ['label'=>'Komut Şablonları','href'=>'/pro?feature=command-templates','pro'=>true,'icon'=>'file-text','permission'=>'admin.access'],
+        ['label'=>'Teslimat Kuyruğu','href'=>'/admin/minecraft/queue','icon'=>'inbox','permission'=>'minecraft.queue.process'],
     ],
     'Bağlantılar' => [
         ['label'=>'Entegrasyonlar','href'=>'/admin/integrations','icon'=>'external-link','permission'=>'integrations.view'],
@@ -33,25 +62,6 @@ $groups = [
         ['label'=>'Turnstile / Bot Koruması','href'=>'/admin/security','icon'=>'shield','permission'=>'security.turnstile.manage'],
         ['label'=>'Audit Kayıtları','href'=>'/admin/audit','icon'=>'file-text','permission'=>'audit.view'],
         ['label'=>'Uygulama Logları','href'=>'/admin/logs','icon'=>'file-text','permission'=>'system.logs.view'],
-    ],
-    'Mağaza & Operasyon' => [
-        ['label'=>'Siparişler','href'=>'/admin/orders','icon'=>'file-text','permission'=>'orders.view'],
-        ['label'=>'Ödemeler','href'=>'/admin/payments','icon'=>'wallet','permission'=>'payments.view'],
-        ['label'=>'Cüzdan','href'=>'/admin/wallet','icon'=>'wallet','permission'=>'wallet.view'],
-        ['label'=>'Kuponlar · Pro','href'=>'/pro?feature=coupons','icon'=>'ticket','permission'=>'admin.access'],
-        ['label'=>'Hediye kartları · Pro','href'=>'/pro?feature=gift-cards','icon'=>'gift','permission'=>'admin.access'],
-        ['label'=>'Bakiye transferi · Pro','href'=>'/pro?feature=wallet-transfers','icon'=>'repeat','permission'=>'admin.access'],
-        ['label'=>'Kategoriler','href'=>'/admin/store/categories','icon'=>'folder','permission'=>'store.categories.view'],
-        ['label'=>'Ürünler','href'=>'/admin/store/products','icon'=>'package','permission'=>'store.products.view'],
-        ['label'=>'Kampanyalar','href'=>'/admin/store/campaigns','icon'=>'sparkles','permission'=>'store.campaigns.view'],
-        ['label'=>'Teslimatlar','href'=>'/admin/delivery','icon'=>'send','permission'=>'delivery.jobs.view'],
-    ],
-    'Minecraft' => [
-        ['label'=>'Sunucular','href'=>'/admin/minecraft/servers','icon'=>'server','permission'=>'minecraft.servers.view'],
-        ['label'=>'Oyun Grupları','href'=>'/admin/minecraft/groups','icon'=>'layers','permission'=>'minecraft.groups.manage'],
-        ['label'=>'Oyuncu etkinliği · Pro','href'=>'/pro?feature=player-activity','icon'=>'activity','permission'=>'admin.access'],
-        ['label'=>'Komut Şablonları · Pro','href'=>'/pro?feature=command-templates','icon'=>'file-text','permission'=>'admin.access'],
-        ['label'=>'Teslimat Kuyruğu','href'=>'/admin/minecraft/queue','icon'=>'inbox','permission'=>'minecraft.commands.view'],
     ],
     'Yapılandırma' => [
         ['label'=>'Ayarlar','href'=>'/admin/settings','icon'=>'edit-3','permission'=>'settings.view'],
@@ -74,6 +84,10 @@ foreach ($groups as $groupLabel => $items) {
         $active = !empty($item['exact'])
             ? $currentAdminPath === $href
             : ($currentAdminPath === $href || str_starts_with($currentAdminPath, $href . '/'));
+        if (!empty($item['pro'])) {
+            $feature=explode('feature=', $href, 2)[1]??'';
+            $active=$currentAdminPath==='/pro' && ($_GET['feature']??'')===$feature;
+        }
         $item['active'] = $active;
         $visibleGroups[$groupLabel][] = $item;
         if ($active) {
@@ -121,6 +135,8 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
   <link rel="apple-touch-icon" href="<?= htmlspecialchars($adminFavicon, ENT_QUOTES, 'UTF-8') ?>">
   <title><?= htmlspecialchars($pageTitleText, ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></title>
   <link rel="stylesheet" href="/assets/app-admin.css?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app-admin.css') ?: 0)) ?>">
+  <link rel="stylesheet" href="/assets/admin-workspace-fixes.css?v=686">
+  <link rel="stylesheet" href="/assets/admin-enhancements.css?v=1.0.44">
 </head>
 <body class="admin-body admin-v3-body">
 <a class="skip-link" href="#admin-content">İçeriğe geç</a>
@@ -129,7 +145,7 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
     <div class="admin-v3-sidebar__brand">
       <a href="/admin" aria-label="<?= htmlspecialchars($adminBrandName, ENT_QUOTES, 'UTF-8') ?> yönetim paneli">
         <?php if ($adminBrandLogo !== null): ?><img class="admin-v3-sidebar__brand-logo" src="<?= htmlspecialchars($adminBrandLogo, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($adminBrandName, ENT_QUOTES, 'UTF-8') ?>" width="150" height="40">
-        <?php else: ?><span class="admin-v3-brand-mark" aria-hidden="true"><img src="/assets/brand/warext-server-logo-v1.png" alt="" width="38" height="38"></span><span><strong><?= htmlspecialchars($adminBrandName, ENT_QUOTES, 'UTF-8') ?></strong><small>CONTROL CENTER</small></span><?php endif; ?>
+        <?php else: ?><span class="admin-v3-brand-mark" aria-hidden="true"><img src="/assets/brand/warext-server-logo-v1.png" alt="" width="38" height="38"></span><span><strong><?= htmlspecialchars($adminBrandName, ENT_QUOTES, 'UTF-8') ?></strong><small>YÖNETİM MERKEZİ</small></span><?php endif; ?>
       </a>
       <button class="admin-v3-sidebar__close" type="button" data-admin-toggle aria-label="Yönetim menüsünü kapat" aria-controls="admin-sidebar" aria-expanded="false"><?= $this->render('components.ui.icon',['name'=>'close']) ?></button>
     </div>
@@ -140,19 +156,34 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
       <p data-admin-nav-empty hidden>Bu aramayla eşleşen yönetim sayfası yok. Başka bir kelime dene.</p>
     </div>
 
-    <nav class="admin-v3-nav">
-      <?php foreach ($visibleGroups as $groupLabel => $items): ?>
-        <section class="admin-v3-nav__group" data-admin-nav-group>
-          <h2><?= htmlspecialchars($groupLabel, ENT_QUOTES, 'UTF-8') ?></h2>
-          <div>
-            <?php foreach ($items as $item): ?>
-              <a data-admin-nav-item class="<?= !empty($item['active']) ? 'is-active' : '' ?>" href="<?= htmlspecialchars((string)$item['href'], ENT_QUOTES, 'UTF-8') ?>"<?= !empty($item['active']) ? ' aria-current="page"' : '' ?>>
-                <span aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>(string)$item['icon']]) ?></span>
-                <span><?= htmlspecialchars((string)$item['label'], ENT_QUOTES, 'UTF-8') ?></span>
-              </a>
-            <?php endforeach; ?>
-          </div>
-        </section>
+    <nav class="admin-v3-nav" aria-label="Yönetim">
+      <div class="admin-nav-eyebrow">YÖNETİM</div>
+      <?php foreach ($visibleGroups as $groupLabel => $items):
+        $groupHasActive = false;
+        foreach ($items as $it) { if (!empty($it['active'])) { $groupHasActive = true; break; } }
+        $groupKey = strtolower(preg_replace('/[^a-z0-9]+/i', '-', strtr($groupLabel, ['İ'=>'i','I'=>'i','ı'=>'i','Ş'=>'s','ş'=>'s','Ğ'=>'g','ğ'=>'g','Ü'=>'u','ü'=>'u','Ö'=>'o','ö'=>'o','Ç'=>'c','ç'=>'c'])) ?: 'grp');
+      ?>
+        <?php if (count($items) === 1): $only = $items[0]; ?>
+          <a data-admin-nav-item class="admin-nav-standalone<?= !empty($only['active']) ? ' is-active' : '' ?>" href="<?= htmlspecialchars((string)$only['href'], ENT_QUOTES, 'UTF-8') ?>"<?= !empty($only['active']) ? ' aria-current="page"' : '' ?>>
+            <span class="admin-nav-accordion__icon" aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>(string)$only['icon']]) ?></span>
+            <span class="admin-nav-accordion__label"><?= htmlspecialchars((string)$only['label'], ENT_QUOTES, 'UTF-8') ?><?php if(!empty($only['pro'])): ?> <small class="admin-nav-pro">Pro</small><?php endif; ?></span>
+          </a>
+        <?php else: ?>
+          <details class="admin-nav-accordion" data-admin-nav-group data-admin-accordion="<?= htmlspecialchars($groupKey, ENT_QUOTES, 'UTF-8') ?>" data-has-active="<?= $groupHasActive ? '1' : '0' ?>"<?= $groupHasActive ? ' open' : '' ?>>
+            <summary class="admin-nav-accordion__summary">
+              <span class="admin-nav-accordion__icon" aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>(string)($groupIcons[$groupLabel] ?? 'folder')]) ?></span>
+              <span class="admin-nav-accordion__label"><?= htmlspecialchars($groupLabel, ENT_QUOTES, 'UTF-8') ?></span>
+              <span class="admin-nav-accordion__chevron" aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'chevron-down']) ?></span>
+            </summary>
+            <div class="admin-nav-accordion__items">
+              <?php foreach ($items as $item): ?>
+                <a data-admin-nav-item class="<?= !empty($item['active']) ? 'is-active' : '' ?>" href="<?= htmlspecialchars((string)$item['href'], ENT_QUOTES, 'UTF-8') ?>"<?= !empty($item['active']) ? ' aria-current="page"' : '' ?>>
+                  <span><?= htmlspecialchars((string)$item['label'], ENT_QUOTES, 'UTF-8') ?><?php if(!empty($item['pro'])): ?> <small class="admin-nav-pro">Pro</small><?php endif; ?></span>
+                </a>
+              <?php endforeach; ?>
+            </div>
+          </details>
+        <?php endif; ?>
       <?php endforeach; ?>
     </nav>
 
@@ -177,6 +208,7 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
         </nav>
       </div>
       <div class="admin-v3-topbar__actions">
+        <button class="btn" type="button" data-admin-theme-toggle aria-pressed="false">Koyu görünüm</button>
         <details class="admin-locale-menu"><summary class="btn" aria-label="Dil seç">🌐 <?= htmlspecialchars(strtoupper((string) ($locale ?? 'tr')), ENT_QUOTES, 'UTF-8') ?></summary><div class="admin-locale-menu__items"><?php foreach (($availableLocales ?? []) as $availableLocale): if (!is_array($availableLocale)) continue; $code=(string)($availableLocale['code']??'tr'); ?><a lang="<?= htmlspecialchars($code, ENT_QUOTES, 'UTF-8') ?>" href="/dil/<?= rawurlencode($code) ?>?return_to=<?= rawurlencode((string) ($currentPath ?? '/admin')) ?>"><?= htmlspecialchars((string)($availableLocale['native_name']??$code), ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?></div></details>
         <?php foreach ($pageActions as $action):
           if (!is_array($action)) continue;
@@ -195,6 +227,12 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
   </div>
 </div>
 <?php if (($locale ?? 'tr') !== 'tr'): ?><script>window.WarextClientTranslations = <?= json_encode($clientTranslations ?? [], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script><?php endif; ?>
+<script src="/assets/rich-editor-jodit.js?v=1" defer></script>
 <script src="/assets/app.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app.js') ?: 0)) ?>" defer></script>
+<script src="/assets/admin-auto-slug.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/admin-auto-slug.js') ?: 0)) ?>" defer></script>
+<script src="/assets/admin-toast.js?v=1.0.42" defer></script>
+<script src="/assets/admin-media-upload.js?v=1.0.42" defer></script>
+<script src="/assets/admin-product-editor.js?v=1.0.42" defer></script>
+<script src="/assets/admin-enhancements.js?v=1.0.44" defer></script>
 </body>
 </html>

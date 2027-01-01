@@ -8,7 +8,7 @@ foreach($orders as $order){
   $st=(string)$order['status'];
   $rows[]=[
     'cells'=>[
-      'order'=>['primary'=>(string)$order['order_number'],'secondary'=>(string)$order['username'].' · '.(string)($order['email']??'')],
+      'order'=>['primary'=>(string)$order['order_number'],'secondary'=>(string)$order['username'].' · '.(string)($order['email']??'').' · '.(string)($order['created_at']??'')],
       'status'=>['status'=>$st,'label'=>$statusLabels[$st]??$st],
       'total'=>['primary'=>number_format(((int)$order['total_minor'])/100,2,',','.').' '.(string)$order['currency']],
     ],
@@ -16,11 +16,13 @@ foreach($orders as $order){
   ];
 }
 ?>
-<section class="admin-section admin-crud-page admin-commerce-v3">
+<section class="admin-section admin-crud-page admin-commerce-v3 admin-orders-v3">
   <header class="admin-crud-page__head">
     <div><div class="eyebrow">SİPARİŞ OPERASYONU</div><h1>Siparişler</h1><p>Checkout, ödeme ve teslimat durumlarını tek listeden izle.</p></div>
     <span><?= count($orders) ?> sonuç</span>
   </header>
+  <div class="admin-orders-actions"><button class="btn" type="button" data-export-csv=".admin-orders-v3 .admin-crud-table" data-filename="warext-siparisler.csv">CSV indir</button></div>
+  <div class="admin-orders-date-filter" data-orders-filter><label>Başlangıç <input type="date" data-orders-from></label><label>Bitiş <input type="date" data-orders-to></label></div>
   <?= $this->render('components.admin.filter-bar',[
     'action'=>'/admin/orders',
     'showReset'=>$q!==''||$status!=='',

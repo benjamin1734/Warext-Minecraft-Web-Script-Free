@@ -13,6 +13,7 @@ use Warext\MinecraftWeb\Repositories\StoreProductRepository;
 use Warext\MinecraftWeb\Security\Csrf;
 use Warext\MinecraftWeb\Services\AuditService;
 use Warext\MinecraftWeb\Services\Store\StoreProductService;
+use Warext\MinecraftWeb\Services\Store\ProductInputNormalizer;
 use Warext\MinecraftWeb\View\ViewRenderer;
 
 final class StoreProductController
@@ -45,7 +46,10 @@ final class StoreProductController
     public function store(Request $request, array $params = []): Response
     {
         try {
-            $id = $this->service->create($request->allBody());
+            $input = (new ProductInputNormalizer($this->products))->normalize($request->allBody());
+            $this->validateDeliveryInput($input);
+            $id = $this->service->create($input);
+            $this->saveDeliveryConfiguration($id, $input);
             $this->audit('store.product.create', $id, $request);
 
             return Response::redirect('/admin/store/products/' . $id);
@@ -66,7 +70,10 @@ final class StoreProductController
         $id = $this->id($params);
 
         try {
-            $this->service->update($id, $request->allBody());
+            $input = (new ProductInputNormalizer($this->products))->normalize($request->allBody(), $id);
+            $this->validateDeliveryInput($input);
+            $this->service->update($id, $input);
+            $this->saveDeliveryConfiguration($id, $input);
             $this->audit('store.product.update', $id, $request);
 
             return $this->renderDetail($id, 'Ürün güncellendi.', null);
@@ -175,6 +182,7 @@ final class StoreProductController
                 'csrf' => $this->csrf->token(),
                 'products' => $this->products->searchAdmin($query, $filterStatus),
                 'categories' => $this->categories->all(),
+                'servers' => $this->servers->all(),
                 'q' => $query,
                 'filterStatus' => $filterStatus,
                 'message' => $message,
@@ -182,6 +190,33 @@ final class StoreProductController
             ]),
             $status
         );
+    }
+
+    /** @param array<string,mixed> $input */
+    private function validateDeliveryInput(array $input): void
+    {
+        $serverId = (int)($input['server_id'] ?? 0);
+        if ($serverId < 1 || $this->servers->find($serverId) === null) {
+            throw new \InvalidArgumentException('Ürün için bir Minecraft sunucusu seçin.');
+        }
+        $category = $this->categories->find((int)($input['category_id'] ?? 0));
+        if ($category === null || ((int)($category['server_id'] ?? 0) > 0 && (int)$category['server_id'] !== $serverId)) {
+            throw new \InvalidArgumentException('Seçilen kategori ürünün sunucusuna bağlı olmalı.');
+        }
+        $command = trim((string)($input['console_command'] ?? ''));
+        if ($command === '' || strlen($command) > 1000 || !str_contains($command, '%player%')
+            || preg_match('/[;\x00-\x1f\x7f]/', $command) === 1
+            || preg_match('/%(?!player%)[a-z_]+%/i', $command) === 1) {
+            throw new \InvalidArgumentException('Komutta %player% kullanın; tek ve geçerli bir komut yazın.');
+        }
+    }
+
+    /** @param array<string,mixed> $input */
+    private function saveDeliveryConfiguration(int $id, array $input): void
+    {
+        $this->service->syncServerTargets($id, [(int)$input['server_id']]);
+        $command = ltrim(trim((string)$input['console_command']), '/');
+        $this->service->syncCommands($id, [str_replace('%player%', '{username}', $command)]);
     }
 
     private function renderDetail(

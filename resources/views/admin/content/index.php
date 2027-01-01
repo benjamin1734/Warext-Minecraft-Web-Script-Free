@@ -24,7 +24,7 @@ foreach($categories as $row){
     'name'=>['primary'=>(string)$row['name'],'secondary'=>(string)($row['slug']??'')],
     'status'=>['status'=>(int)$row['is_active']===1?'active':'disabled','label'=>(int)$row['is_active']===1?'Aktif':'Pasif'],
     'order'=>['text'=>(string)($row['sort_order']??0)],
-  ],'actions'=>[['label'=>'Düzenle','url'=>'/admin/content?edit_type=category&edit_id='.(int)$row['id'].'#content-category-editor','icon'=>'edit-3']]];
+  ],'actions'=>[['label'=>'Düzenle','url'=>'/admin/content?area=categories&edit_type=category&edit_id='.(int)$row['id'].'#content-category-editor','icon'=>'edit-3']]];
 }
 $postRows=[];
 foreach($posts as $row){
@@ -32,7 +32,7 @@ foreach($posts as $row){
     'title'=>['primary'=>(string)$row['title'],'secondary'=>(string)($row['slug']??'')],
     'status'=>['status'=>(string)$row['status'],'label'=>$statusLabels[(string)$row['status']]??(string)$row['status']],
     'date'=>['text'=>(string)($row['published_at']??$row['scheduled_at']??$row['created_at']??'')],
-  ],'actions'=>[['label'=>'Düzenle','url'=>'/admin/content?edit_type=post&edit_id='.(int)$row['id'].'#content-post-editor','icon'=>'edit-3']]];
+  ],'actions'=>[['label'=>'Düzenle','url'=>'/admin/content?area=posts&edit_type=post&edit_id='.(int)$row['id'].'#content-post-editor','icon'=>'edit-3']]];
 }
 $pageRows=[];
 foreach($pages as $row){
@@ -40,7 +40,7 @@ foreach($pages as $row){
     'title'=>['primary'=>(string)$row['title'],'secondary'=>(string)($row['slug']??'')],
     'type'=>['text'=>(string)($row['page_type']??'static')],
     'status'=>['status'=>(string)$row['status'],'label'=>$statusLabels[(string)$row['status']]??(string)$row['status']],
-  ],'actions'=>[['label'=>'Düzenle','url'=>'/admin/content?edit_type=page&edit_id='.(int)$row['id'].'#content-page-editor','icon'=>'edit-3']]];
+  ],'actions'=>[['label'=>'Düzenle','url'=>'/admin/content?area=pages&edit_type=page&edit_id='.(int)$row['id'].'#content-page-editor','icon'=>'edit-3']]];
 }
 $announcementRows=[];
 foreach($announcements as $row){
@@ -49,20 +49,24 @@ foreach($announcements as $row){
     'category'=>['status'=>(string)($row['category']??'server'),'label'=>$announcementCategories[(string)($row['category']??'server')]??'Sunucu'],
     'level'=>['status'=>(string)($row['level']??'info'),'label'=>$levelLabels[(string)($row['level']??'info')]??(string)($row['level']??'info')],
     'status'=>['status'=>(string)$row['status'],'label'=>$statusLabels[(string)$row['status']]??(string)$row['status']],
-  ],'actions'=>[['label'=>'Düzenle','url'=>'/admin/content?edit_type=announcement&edit_id='.(int)$row['id'].'#content-announcement-editor','icon'=>'edit-3']]];
+  ],'actions'=>[['label'=>'Düzenle','url'=>'/admin/content?area=announcements&edit_type=announcement&edit_id='.(int)$row['id'].'#content-announcement-editor','icon'=>'edit-3']]];
 }
 ?>
+<?php $contentArea = in_array((string)($_GET['area']??''), ['categories','posts','pages','announcements','tags','comments'], true) ? (string)$_GET['area'] : ''; $contentAction=(string)($_GET['action']??'list'); $contentArea=$contentArea ?: match((string)($editType??'')) {'category'=>'categories','post'=>'posts','page'=>'pages','announcement'=>'announcements',default=>''}; ?>
 <section class="admin-section admin-community-v3 admin-content-v3">
   <header class="admin-crud-page__head">
     <div><div class="eyebrow">İÇERİK & TOPLULUK</div><h1>İçerik Yönetimi</h1><p>Haber, duyuru, statik/yasal sayfa ve yorum moderasyonunu tek merkezden yönet.</p></div>
     <a class="btn" href="/haberler"><?= $this->render('components.ui.icon',['name'=>'external-link']) ?> Haberleri Aç</a>
   </header>
 
+  <nav class="admin-content-hub" aria-label="İçerik bölümleri"><a href="/admin/content" class="btn">Genel bakış</a><a href="/admin/content?area=categories" class="btn">Kategoriler</a><a href="/admin/content?area=posts" class="btn">Haberler</a><a href="/admin/content?area=pages" class="btn">Sayfalar</a><a href="/admin/content?area=announcements" class="btn">Duyurular</a><a href="/admin/content?area=comments" class="btn">Yorumlar</a></nav>
+  <?php if(in_array($contentArea,['categories','posts','pages','announcements'],true) && $contentAction==='list' && $editType===''): ?><div class="admin-content-action"><a class="btn btn-primary" href="/admin/content?area=<?= rawurlencode($contentArea) ?>&amp;action=create">Yeni kayıt ekle</a></div><?php endif; ?>
   <?php if(!empty($message)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'success','title'=>'Kaydedildi','message'=>(string)$message]) ?><?php endif; ?>
   <?php if(!empty($error)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'danger','title'=>'Kaydedilemedi','message'=>(string)$error]) ?><?php endif; ?>
 
   <div class="admin-community-editor-grid">
-    <details id="content-category-editor" class="admin-workspace-disclosure"<?= ($editingCategory||!empty($error))?' open':'' ?>>
+    <?php if($contentArea==='categories' && ($contentAction==='create' || $editingCategory)): ?>
+    <details id="content-category-editor" class="admin-workspace-disclosure"<?= ($editingCategory||$contentAction==='create'||!empty($error))?' open':'' ?>>
       <summary class="admin-workspace-disclosure__summary">
         <span><strong><?= $editingCategory?'Kategoriyi Düzenle':'Haber Kategorisi' ?></strong><small>Kategori adı, slug, açıklama ve sıralama</small></span>
         <span class="admin-workspace-disclosure__meta">Ayarları Aç</span>
@@ -74,7 +78,7 @@ foreach($announcements as $row){
         <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>">
         <?php if($editingCategory): ?><input type="hidden" name="id" value="<?= (int)$editRecord['id'] ?>"><a class="admin-editor-reset" href="/admin/content#content-category-editor">Yeni kategori oluştur</a><?php endif; ?>
         <?= $this->render('components.admin.form-field',['name'=>'name','label'=>'Ad','value'=>$editingCategory?(string)($editRecord['name']??''):'','maxlength'=>120,'required'=>true]) ?>
-        <?= $this->render('components.admin.form-field',['name'=>'slug','label'=>'Slug','value'=>$editingCategory?(string)($editRecord['slug']??''):'','maxlength'=>160,'required'=>true]) ?>
+        <?= $this->render('components.admin.form-field',['name'=>'slug','label'=>'Adres adı (otomatik)','value'=>$editingCategory?(string)($editRecord['slug']??''):'','maxlength'=>160]) ?>
         <?= $this->render('components.admin.form-field',['name'=>'description','label'=>'Açıklama','value'=>$editingCategory?(string)($editRecord['description']??''):'','type'=>'textarea','rows'=>3,'maxlength'=>500]) ?>
         <?= $this->render('components.admin.form-field',['name'=>'sort_order','label'=>'Sıra','type'=>'number','value'=>$editingCategory?(string)($editRecord['sort_order']??0):'0']) ?>
         <label class="inline"><input name="is_active" type="checkbox" value="1"<?= !$editingCategory||(int)($editRecord['is_active']??0)===1?' checked':'' ?>> Aktif</label>
@@ -83,8 +87,10 @@ foreach($announcements as $row){
     </section>
       </div>
     </details>
+    <?php endif; ?>
 
-    <details id="content-post-editor" class="admin-workspace-disclosure admin-community-editor-grid__wide"<?= ($editingPost||!empty($error))?' open':'' ?>>
+    <?php if($contentArea==='posts' && ($contentAction==='create' || $editingPost)): ?>
+    <details id="content-post-editor" class="admin-workspace-disclosure admin-community-editor-grid__wide"<?= ($editingPost||$contentAction==='create'||!empty($error))?' open':'' ?>>
       <summary class="admin-workspace-disclosure__summary">
         <span><strong><?= $editingPost?'Haberi Düzenle':'Haber / Blog Yazısı' ?></strong><small>Başlık, görsel, içerik, yayın durumu ve SEO</small></span>
         <span class="admin-workspace-disclosure__meta">Ayarları Aç</span>
@@ -115,8 +121,10 @@ foreach($announcements as $row){
     </section>
       </div>
     </details>
+    <?php endif; ?>
 
-    <details id="content-page-editor" class="admin-workspace-disclosure"<?= ($editingPage||!empty($error))?' open':'' ?>>
+    <?php if($contentArea==='pages' && ($contentAction==='create' || $editingPage)): ?>
+    <details id="content-page-editor" class="admin-workspace-disclosure"<?= ($editingPage||$contentAction==='create'||!empty($error))?' open':'' ?>>
       <summary class="admin-workspace-disclosure__summary">
         <span><strong><?= $editingPage?'Sayfayı Düzenle':'Statik / Yasal Sayfa' ?></strong><small>Sayfa içeriği, yayın ve footer görünürlüğü</small></span>
         <span class="admin-workspace-disclosure__meta">Ayarları Aç</span>
@@ -143,8 +151,10 @@ foreach($announcements as $row){
     </section>
       </div>
     </details>
+    <?php endif; ?>
 
-    <details id="content-announcement-editor" class="admin-workspace-disclosure"<?= ($editingAnnouncement||!empty($error))?' open':'' ?>>
+    <?php if($contentArea==='announcements' && ($contentAction==='create' || $editingAnnouncement)): ?>
+    <details id="content-announcement-editor" class="admin-workspace-disclosure"<?= ($editingAnnouncement||$contentAction==='create'||!empty($error))?' open':'' ?>>
       <summary class="admin-workspace-disclosure__summary">
         <span><strong><?= $editingAnnouncement?'Duyuruyu Düzenle':'Duyuru' ?></strong><small>Kategori, öncelik ve yayın aralığı</small></span>
         <span class="admin-workspace-disclosure__meta">Ayarları Aç</span>
@@ -171,36 +181,48 @@ foreach($announcements as $row){
     </section>
       </div>
     </details>
+    <?php endif; ?>
   </div>
 
-  <div class="admin-community-record-grid">
-    <details class="admin-content-record-accordion" data-content-panel="categories">
+  <div class="admin-community-record-grid"<?= $contentAction==='create' || $editType!=='' ? ' hidden' : '' ?>>
+    <?php if($contentArea==='categories'): ?>
+    <details class="admin-content-record-accordion" data-content-panel="categories" open>
       <summary class="admin-content-record-accordion__summary"><span><strong>Kategoriler</strong><small>Haber kategorileri</small></span><span class="admin-content-record-accordion__count"><?= count($categoryRows) ?> kayıt · Aç</span></summary>
       <section class="admin-crud-panel"><header><h2>Kategoriler</h2><span><?= count($categoryRows) ?></span></header><?= $this->render('components.admin.data-table',['columns'=>[['key'=>'name','label'=>'Kategori'],['key'=>'status','label'=>'Durum'],['key'=>'order','label'=>'Sıra']],'rows'=>$categoryRows,'emptyTitle'=>'Kategori yok']) ?></section>
     </details>
-    <details class="admin-content-record-accordion" data-content-panel="posts">
+    <?php endif; ?>
+    <?php if($contentArea==='posts'): ?>
+    <details class="admin-content-record-accordion" data-content-panel="posts" open>
       <summary class="admin-content-record-accordion__summary"><span><strong>Haberler</strong><small>Yayımlanan ve taslak haberler</small></span><span class="admin-content-record-accordion__count"><?= count($postRows) ?> kayıt · Aç</span></summary>
       <section class="admin-crud-panel"><header><h2>Haberler</h2><span><?= count($postRows) ?></span></header><?= $this->render('components.admin.data-table',['columns'=>[['key'=>'title','label'=>'Haber'],['key'=>'status','label'=>'Durum'],['key'=>'date','label'=>'Tarih']],'rows'=>$postRows,'emptyTitle'=>'Haber yok']) ?></section>
     </details>
-    <details class="admin-content-record-accordion" data-content-panel="pages">
+    <?php endif; ?>
+    <?php if($contentArea==='pages'): ?>
+    <details class="admin-content-record-accordion" data-content-panel="pages" open>
       <summary class="admin-content-record-accordion__summary"><span><strong>Sayfalar</strong><small>Statik sayfalar ve kurallar</small></span><span class="admin-content-record-accordion__count"><?= count($pageRows) ?> kayıt · Aç</span></summary>
       <section class="admin-crud-panel"><header><h2>Sayfalar</h2><span><?= count($pageRows) ?></span></header><?= $this->render('components.admin.data-table',['columns'=>[['key'=>'title','label'=>'Sayfa'],['key'=>'type','label'=>'Tür'],['key'=>'status','label'=>'Durum']],'rows'=>$pageRows,'emptyTitle'=>'Sayfa yok']) ?></section>
     </details>
-    <details class="admin-content-record-accordion" data-content-panel="announcements">
+    <?php endif; ?>
+    <?php if($contentArea==='announcements'): ?>
+    <details class="admin-content-record-accordion" data-content-panel="announcements" open>
       <summary class="admin-content-record-accordion__summary"><span><strong>Duyurular</strong><small>Yayımlanan ve taslak duyurular</small></span><span class="admin-content-record-accordion__count"><?= count($announcementRows) ?> kayıt · Aç</span></summary>
       <section class="admin-crud-panel"><header><h2>Duyurular</h2><span><?= count($announcementRows) ?></span></header><?= $this->render('components.admin.data-table',['columns'=>[['key'=>'title','label'=>'Duyuru'],['key'=>'category','label'=>'Kategori'],['key'=>'level','label'=>'Seviye'],['key'=>'status','label'=>'Durum']],'rows'=>$announcementRows,'emptyTitle'=>'Duyuru yok']) ?></section>
     </details>
+    <?php endif; ?>
   </div>
 
-  <details class="admin-content-record-accordion" data-content-panel="tags">
+  <?php if($contentArea==='tags'): ?>
+  <details class="admin-content-record-accordion" data-content-panel="tags" open>
     <summary class="admin-content-record-accordion__summary"><span><strong>Etiketler</strong><small>İçerik etiketleri</small></span><span class="admin-content-record-accordion__count"><?= count($tags) ?> kayıt · Aç</span></summary>
     <section class="admin-crud-panel admin-community-tags">
     <header><h2>Etiketler</h2><span><?= count($tags) ?></span></header>
     <div class="category-chips"><?php foreach($tags as $tag): ?><span class="chip">#<?= htmlspecialchars((string)$tag['name'],ENT_QUOTES,'UTF-8') ?></span><?php endforeach; ?><?php if(empty($tags)): ?><span class="muted">Henüz etiket yok.</span><?php endif; ?></div>
   </section>
   </details>
+  <?php endif; ?>
 
-  <details class="admin-content-record-accordion" data-content-panel="comments">
+  <?php if($contentArea==='comments'): ?>
+  <details class="admin-content-record-accordion" data-content-panel="comments" open>
     <summary class="admin-content-record-accordion__summary"><span><strong>Son Yorumlar</strong><small>Yorum görünürlüğü ve moderasyon</small></span><span class="admin-content-record-accordion__count"><?= count($comments) ?> kayıt · Aç</span></summary>
     <section class="admin-crud-panel admin-community-comments">
     <header><div><div class="eyebrow">MODERASYON</div><h2>Son Yorumlar</h2></div><span><?= count($comments) ?></span></header>
@@ -219,6 +241,7 @@ foreach($announcements as $row){
     </form>
   </section>
   </details>
+  <?php endif; ?>
 
   <details class="admin-content-record-accordion" data-content-panel="announcement-comments">
     <summary class="admin-content-record-accordion__summary"><span><strong>Duyuru Yorumları</strong><small>Görünürlük ve moderasyon</small></span><span class="admin-content-record-accordion__count"><?= count($announcementComments) ?> kayıt · Aç</span></summary>

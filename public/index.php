@@ -86,6 +86,13 @@ if ($missingExtensions !== []) {
     return;
 }
 
+$storeReorderDispatch = $basePath . '/bootstrap/store-reorder-dispatch.php';
+if (is_file($storeReorderDispatch)) {
+    $storeReorderHandler = require $storeReorderDispatch;
+    if (is_callable($storeReorderHandler) && $storeReorderHandler($basePath) === true) {
+        return;
+    }
+}
 $app = require $basePath . '/bootstrap/app.php';
 $response = $app->handle(\Warext\MinecraftWeb\Http\Request::capture());
 $response->send();

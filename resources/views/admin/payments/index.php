@@ -28,7 +28,7 @@ foreach($transactions as $transaction){
         <form method="post" action="/admin/payments/gateways/<?= rawurlencode((string)$gateway['key']) ?>" class="admin-payments-v3__form" data-admin-form>
           <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>">
           <label class="admin-toggle-row"><span><strong>Sağlayıcıyı etkinleştir</strong><small>Ödeme adımında kullanılabilir.</small></span><input type="checkbox" name="enabled" value="1"<?= $gateway['enabled']?' checked':'' ?>></label>
-          <?= $this->render('components.admin.form-field',['name'=>'environment','label'=>'Ortam','type'=>'select','value'=>(string)$gateway['environment'],'options'=>['sandbox'=>'Sandbox','production'=>'Production'],'required'=>true]) ?>
+          <?= $this->render('components.admin.form-field',['name'=>'environment','label'=>'Ödeme ortamı','type'=>'select','value'=>(string)$gateway['environment'],'options'=>['sandbox'=>'Deneme','production'=>'Canlı'],'required'=>true]) ?>
           <?php foreach($gateway['schema']['public'] as $field): $fieldKey=(string)$field['key']; $fieldValue=$gateway['public'][$fieldKey]??''; ?>
             <label class="admin-form-field"><span><?= htmlspecialchars((string)$field['label'],ENT_QUOTES,'UTF-8') ?></span>
               <?php if(($field['type']??'')==='boolean'): ?><select name="public[<?= htmlspecialchars($fieldKey,ENT_QUOTES,'UTF-8') ?>]"><option value="0"<?= filter_var($fieldValue,FILTER_VALIDATE_BOOL)?'':' selected' ?>>Hayır</option><option value="1"<?= filter_var($fieldValue,FILTER_VALIDATE_BOOL)?' selected':'' ?>>Evet</option></select>

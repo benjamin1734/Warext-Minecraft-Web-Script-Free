@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible problem in Warext Minecraft Web Script Free
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Free version
+      placeholder: "1.0.44"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: PHP and database versions
+      placeholder: "PHP 8.4.x, MariaDB 10.x"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Provide numbered, minimal steps. Remove secrets and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and sanitized logs
+    validations:
+      required: true
+

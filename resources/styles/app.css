@@ -8,3 +8,25 @@
 .header-locale-menu__items,.admin-locale-menu__items{position:absolute;z-index:1000;top:calc(100% + .5rem);right:0;min-width:9rem;padding:.35rem;border:1px solid var(--border,#d7dee8);border-radius:.75rem;background:var(--surface,#fff);box-shadow:0 12px 30px rgba(16,24,40,.18)}
 .header-locale-menu__items a,.admin-locale-menu__items a{display:block;padding:.6rem .75rem;border-radius:.5rem;color:inherit;text-decoration:none;white-space:nowrap}
 .header-locale-menu__items a:hover,.admin-locale-menu__items a:hover,.header-locale-menu__items a:focus-visible,.admin-locale-menu__items a:focus-visible{background:var(--surface-muted,#f0f4f8);outline:none}
+
+/* Dark mode profile cards and readable stat labels */
+:root[data-theme-mode="dark"] .profile-v4__member-badge,:root[data-theme-mode="dark"] .profile-v4__role-list span{border:1px solid color-mix(in srgb,var(--w-primary) 32%,var(--w-border));background:color-mix(in srgb,var(--w-primary) 14%,var(--w-surface));color:var(--w-text)}
+:root[data-theme-mode="dark"] .profile-v4__stats>a{grid-template-columns:minmax(0,1fr);grid-template-rows:30px auto auto;row-gap:7px;border-color:var(--w-border);background:var(--w-surface);color:var(--w-text);box-shadow:0 8px 22px color-mix(in srgb,var(--w-shadow) 28%,transparent)}
+:root[data-theme-mode="dark"] .profile-v4__stats strong,:root[data-theme-mode="dark"] .profile-v4__stats small{display:block}
+:root[data-theme-mode="dark"] .profile-v4__stats small{color:var(--w-muted)}
+:root[data-theme-mode="dark"] .profile-v4__stats>a:hover{border-color:color-mix(in srgb,var(--w-primary) 55%,var(--w-border))}
+/* Profile statistics and centered Cloudflare Turnstile */
+.profile-v4__stats>a{grid-template-columns:minmax(0,1fr);grid-template-rows:30px auto auto;align-content:end;justify-items:center;text-align:center;row-gap:6px;min-height:132px;padding:14px 12px 12px}
+.profile-v4__stat-icon{justify-self:center}
+.auth-v2__form>.cf-turnstile{display:flex;justify-content:center;justify-self:center;width:100%;max-width:100%;margin-block:10px 14px}
+/* Dark mode: account security panels and reliable contrast */
+:root[data-theme-mode="dark"] .account-tfa__hero,:root[data-theme-mode="dark"] .account-tfa__card,:root[data-theme-mode="dark"] .account-sessions__hero,:root[data-theme-mode="dark"] .account-sessions__empty,:root[data-theme-mode="dark"] .account-sessions__item{background:var(--w-surface);border-color:var(--w-border);color:var(--w-text)}
+:root[data-theme-mode="dark"] .account-tfa__hero p,:root[data-theme-mode="dark"] .account-tfa__card>p,:root[data-theme-mode="dark"] .account-sessions__hero p,:root[data-theme-mode="dark"] .account-sessions__item dt,:root[data-theme-mode="dark"] .account-sessions__item dd,:root[data-theme-mode="dark"] .account-sessions__empty p{color:var(--w-muted)}
+:root[data-theme-mode="dark"] .account-tfa__secret,:root[data-theme-mode="dark"] .account-tfa__uri{background:var(--w-bg);border-color:var(--w-border);color:var(--w-text)}
+
+/* Recovery page: constrain the illustration and give the alternate action room */
+.auth-v2__panel--recovery{width:min(100%,760px);margin-inline:auto;gap:16px}
+.auth-v2__recovery-icon{display:grid;place-items:center;width:64px;height:64px;max-width:64px;max-height:64px;margin:0 auto 4px;overflow:hidden}
+.auth-v2__recovery-icon svg{display:block;width:34px;height:34px;max-width:100%;max-height:100%;flex:none}
+.auth-v2__panel--recovery .auth-v2__divider{margin-block:8px}
+.auth-v2__panel--recovery .auth-v2__back-login{justify-self:start;margin-top:2px}

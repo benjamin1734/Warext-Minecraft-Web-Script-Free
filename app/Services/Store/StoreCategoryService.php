@@ -25,7 +25,7 @@ final class StoreCategoryService
             throw new \InvalidArgumentException('Category not found.');
         }
 
-        $data = $this->validate($input);
+        $data = $this->validate($input, $id);
         if ($data['parent_id'] === $id) {
             throw new \InvalidArgumentException('Category cannot be its own parent.');
         }
@@ -45,7 +45,7 @@ final class StoreCategoryService
     /** @param array<string,mixed> $input
      *  @return array<string,mixed>
      */
-    private function validate(array $input): array
+    private function validate(array $input, ?int $categoryId = null): array
     {
         $name = trim((string) ($input['name'] ?? ''));
         $slug = strtolower(trim((string) ($input['slug'] ?? '')));
@@ -54,6 +54,14 @@ final class StoreCategoryService
         $seoTitle = trim((string) ($input['seo_title'] ?? ''));
         $seoDescription = trim((string) ($input['seo_description'] ?? ''));
         $parentId = (int) ($input['parent_id'] ?? 0);
+        $old = $categoryId !== null ? $this->categories->find($categoryId) : null;
+        $serverId = (int)($input['server_id'] ?? ($old['server_id'] ?? 0));
+        if ($serverId < 1 && $categoryId === null) {
+            throw new \InvalidArgumentException('Kategori için sunucu seçin.');
+        }
+        if ($serverId > 0 && !$this->categories->serverExists($serverId)) {
+            throw new \InvalidArgumentException('Seçilen sunucu bulunamadı.');
+        }
 
         if (mb_strlen($name) < 2 || mb_strlen($name) > 160) {
             throw new \InvalidArgumentException('Category name must be 2-160 characters.');
@@ -70,11 +78,16 @@ final class StoreCategoryService
         if (mb_strlen($seoTitle) > 190 || mb_strlen($seoDescription) > 320) {
             throw new \InvalidArgumentException('Category SEO fields are too long.');
         }
-        if ($parentId > 0 && $this->categories->find($parentId) === null) {
-            throw new \InvalidArgumentException('Parent category not found.');
+        $parent = $parentId > 0 ? $this->categories->find($parentId) : null;
+        if ($parentId > 0 && $parent === null) {
+            throw new \InvalidArgumentException('Üst kategori bulunamadı.');
+        }
+        if ($parent !== null && (int)($parent['server_id'] ?? 0) !== $serverId) {
+            throw new \InvalidArgumentException('Üst kategori aynı sunucuya bağlı olmalı.');
         }
 
         return [
+            'server_id' => $serverId > 0 ? $serverId : null,
             'parent_id' => $parentId > 0 ? $parentId : null,
             'name' => $name,
             'slug' => $slug,

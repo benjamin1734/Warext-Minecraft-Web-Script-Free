@@ -254,16 +254,10 @@ final class StoreProductRepository
     public function publicFilterServers(): array
     {
         $rows = $this->pdo->query(
-            "SELECT DISTINCT s.id, s.name, s.slug, s.is_primary
+            "SELECT s.id, s.name, s.slug, s.is_primary
              FROM minecraft_servers s
-             JOIN store_product_server_targets t ON t.server_id = s.id
-             JOIN store_products p ON p.id = t.product_id
-             JOIN store_categories c ON c.id = p.category_id
              WHERE s.enabled = 1
                AND s.is_public = 1
-               AND p.status = 'active'
-               AND c.is_active = 1
-               AND (p.published_at IS NULL OR p.published_at <= UTC_TIMESTAMP())
              ORDER BY s.is_primary DESC, s.name ASC"
         )->fetchAll();
 

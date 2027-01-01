@@ -1,7 +1,7 @@
 <?php
 $groupLabels=[
   'registration'=>'Kayıt','security'=>'Güvenlik','social'=>'Sosyal Medya','appearance'=>'Görünüm',
-  'minecraft'=>'Minecraft','store'=>'Mağaza','wallet'=>'Cüzdan','admin'=>'Yönetim','cloudflare'=>'Cloudflare / Proxy',
+  'minecraft'=>'Minecraft','store'=>'Mağaza','wallet'=>'Cüzdan ve transfer koruması','admin'=>'Yönetim','cloudflare'=>'Cloudflare / Proxy',
 ];
 $keyLabels=[
   'enabled'=>'Etkin','email_verification'=>'E-posta doğrulama','terms_required'=>'Koşullar zorunlu',
@@ -10,25 +10,12 @@ $keyLabels=[
   'status_label'=>'Sunucu durum etiketi','dashboard_recent_limit'=>'Dashboard son kayıt limiti','log_view_limit'=>'Log görüntüleme limiti',
   'discord_url'=>'Discord davet bağlantısı','discord_guild_id'=>'Discord sunucu ID’si','facebook_url'=>'Facebook bağlantısı','twitter_url'=>'X / Twitter bağlantısı','youtube_url'=>'YouTube bağlantısı','instagram_url'=>'Instagram bağlantısı','tiktok_url'=>'TikTok bağlantısı',
   'tax_rate_percent'=>'KDV oranı (%)',
+  'transfer_enabled'=>'Oyuncular arası bakiye transferi','transfer_min_age_hours'=>'Transfer için hesap yaşı (saat)','transfer_daily_count'=>'Günlük transfer adedi (0 = sınırsız)','transfer_daily_amount_minor'=>'Günlük transfer tutarı, kuruş (0 = sınırsız)','gift_cards_enabled'=>'Hediye kartı kullanımı',
   'trusted_proxy_cidrs'=>'Güvenilen proxy IP ağları (CIDR)',
 ];
 $enabledModules=0;
 foreach($modules as $module){if((int)$module['enabled']===1)$enabledModules++;}
-$moduleLabels=['auth'=>'Hesaplar ve yetkiler','minecraft'=>'Minecraft sunucu sistemi','store'=>'Mağaza ve siparişler','wallet'=>'Cüzdan','content'=>'Haberler ve sayfalar','notifications'=>'Bildirimler','api'=>'Dış API','payments'=>'Ödeme yöntemleri','inventory'=>'Oyuncu envanteri','integrations'=>'Harici entegrasyonlar','messages'=>'Özel mesajlar'];
-$proModules=[
-  'forum'=>['Forum ve öneriler','forum'],
-  'support'=>['Destek talepleri ve yardım merkezi','support'],
-  'player-activity'=>['Minecraft oyuncu etkinliği','player-activity'],
-  'rewards'=>['Sandık, piyango, çekiliş ve ödül yönetimi','rewards'],
-  'daily-rewards'=>['Günlük ödül ve seri sistemi','daily-rewards'],
-  'reward-definitions'=>['Ödül tanımları ve ödül havuzları','reward-definitions'],
-  'coupons'=>['Kupon yönetimi','coupons'],
-  'gift-cards'=>['Hediye kartları','gift-cards'],
-  'wallet-transfers'=>['Oyuncular arası bakiye transferi','wallet-transfers'],
-  'command-templates'=>['Minecraft komut şablonları','command-templates'],
-  'authme'=>['AuthMe bağlantısı','authme'],
-  'luckperms'=>['LuckPerms eşitlemesi','luckperms'],
-];
+$moduleLabels=['auth'=>'Hesaplar ve yetkiler','minecraft'=>'Minecraft sunucu sistemi','store'=>'Mağaza ve siparişler','player_marketplace'=>'Oyuncu pazarı','wallet'=>'Cüzdan ve hediye kartları','gamification'=>'Oyunlar ve ödüller','content'=>'Haberler ve sayfalar','forum'=>'Forum ve öneriler','support'=>'Destek sistemi','applications_vote'=>'Başvurular ve oy','notifications'=>'Bildirimler','api'=>'Dış API','payments'=>'Ödeme yöntemleri','inventory'=>'Oyuncu envanteri','integrations'=>'Harici entegrasyonlar','messages'=>'Özel mesajlar'];
 $adminPermissions=is_array($adminPermissions??null)?$adminPermissions:[];
 ?>
 <section class="admin-section admin-settings-v3">
@@ -64,6 +51,7 @@ $adminPermissions=is_array($adminPermissions??null)?$adminPermissions:[];
           <div class="admin-settings-v3__fields">
             <?php foreach($values as $key=>$value): ?>
               <?php $field=['name'=>(string)$group.'__'.(string)$key,'label'=>$keyLabels[(string)$key]??(string)$key,'value'=>(string)$value]; if($group==='store'&&$key==='tax_rate_percent'){$field['type']='number';$field['min']=0;$field['max']=100;$field['help']='Yeni mağaza siparişlerinde indirim sonrası tutara uygulanır. Varsayılan tasarım oranı %20’dir; sunucunun vergi uygulamasına göre düzenle.';} if($group==='social'&&$key==='discord_guild_id'){$field['type']='text';$field['placeholder']='Örnek: 123456789012345678';$field['help']='Discord sunucu kimliğidir (17–20 rakam). Geliştirici Modu’nu açıp sunucuya sağ tıklayarak Kimliği Kopyala seçeneğini kullan.';} elseif($group==='social'){$field['type']='url';$field['placeholder']='https://discord.gg/...';$field['help']=$key==='discord_url' ? 'Discord davet bağlantısı. Ana sayfadaki Discord’a Katıl bağlantısı burada belirlenir.' : 'Footer sosyal bağlantılarında görünür. Yalnızca geçerli HTTPS adresleri kaydedilir; boş bırakılan bağlantılar gösterilmez.';} if($group==='cloudflare'){$field['type']='textarea';$field['help']='Yalnızca Cloudflare veya ters proxy sunucunuzun gerçek IP aralıklarını girin (CIDR; satır, virgül veya boşlukla ayırın). Bu aralıklardan gelen isteklerde CF-Connecting-IP okunur. Boş bırakılırsa proxy başlıkları dikkate alınmaz. Cloudflare IP ağları değişebildiğinden resmi ağ listesini güncel tutun.';} ?>
+              <?php if(($group==='registration'&&in_array($key,['enabled','email_verification','terms_required'],true))||($group==='wallet'&&in_array($key,['transfer_enabled','gift_cards_enabled'],true))){$field['type']='select';$field['options']=['1'=>'Açık','0'=>'Kapalı'];$field['help']='Kaydedildiğinde özellik sunucu tarafında da açılır veya kapatılır.';} elseif($group==='wallet'&&$key==='transfer_min_age_hours'){$field['type']='number';$field['min']=0;$field['max']=8760;$field['help']='Yeni hesaplar transfer yapamaz. 0 değeri hesap yaşı şartını kaldırır. Varsayılan 72 saat.';} elseif($group==='wallet'&&$key==='transfer_daily_count'){$field['type']='number';$field['min']=0;$field['max']=1000;$field['help']='Gönderen hesap başına UTC gününde izin verilen transfer adedi. 0 sınırsızdır.';} elseif($group==='wallet'&&$key==='transfer_daily_amount_minor'){$field['type']='number';$field['min']=0;$field['max']=1000000000;$field['help']='Gönderen hesap başına günlük üst sınır kuruş cinsindendir; 1.000.000 = 10.000,00 ₺. 0 sınırsızdır.';} ?>
               <?= $this->render('components.admin.form-field',$field) ?>
             <?php endforeach; ?>
           </div>
@@ -74,18 +62,8 @@ $adminPermissions=is_array($adminPermissions??null)?$adminPermissions:[];
   </form>
 
   <section class="admin-v3-panel">
-    <header class="admin-v3-panel__head"><div><div class="eyebrow">MODÜLLER</div><h2>Modül denetimi</h2><p>Ücretsiz sürümde etkin olan modülleri buradan yönet; Pro özellikleri kapalıdır ve ilgili ayar sayfalarına yönlendirilir.</p></div><span><?= count($modules) ?> modül</span></header>
+    <header class="admin-v3-panel__head"><div><div class="eyebrow">MODÜLLER</div><h2>Modül denetimi</h2><p>Kapattığın modülün ilgili sayfa ve işlemleri doğrudan URL veya API çağrısıyla da kullanılamaz. Yönetim ayarları açık kalır; modülü buradan yeniden açabilirsin.</p></div><span><?= count($modules) ?> modül</span></header>
     <?php if($modules===[]): ?><?= $this->render('components.ui.feedback',['kind'=>'empty','title'=>'Modül kaydı yok','message'=>'Modül tablosunda kayıt bulunamadı.']) ?>
     <?php else: ?><div class="admin-module-list"><?php foreach($modules as $module): $active=(int)$module['enabled']===1; $moduleKey=(string)$module['module_key']; ?><article><div><strong><?= htmlspecialchars($moduleLabels[$moduleKey]??(string)$module['name'],ENT_QUOTES,'UTF-8') ?></strong><small><?= htmlspecialchars($moduleKey,ENT_QUOTES,'UTF-8') ?> · v<?= htmlspecialchars((string)$module['version'],ENT_QUOTES,'UTF-8') ?></small></div><?= $this->render('components.admin.status-badge',['value'=>$active?'active':'disabled','label'=>$active?'Aktif':'Kapalı']) ?><form method="post" action="/admin/settings/module"><input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>"><input type="hidden" name="module_key" value="<?= htmlspecialchars($moduleKey,ENT_QUOTES,'UTF-8') ?>"><input type="hidden" name="enabled" value="<?= $active?'0':'1' ?>"><?= $this->render('components.admin.confirm-submit',['label'=>$active?'Devre Dışı Bırak':'Etkinleştir','message'=>'Modül durumu değiştirilecek. İlgili sayfalar ve işlemler bu durumdan etkilenecek. Devam edilsin mi?']) ?></form></article><?php endforeach; ?></div><?php endif; ?>
   </section>
-  <?php if (defined('WAREXT_FREE_EDITION')): ?>
-  <section class="admin-v3-panel">
-    <header class="admin-v3-panel__head"><div><div class="eyebrow">WAREXT PRO</div><h2>Ücretli modüller</h2><p>Bu sürümde kapalı olan sistemlerin ayrıntılarını ve Pro sürüm seçeneklerini incele.</p></div><a class="btn" href="/pro">Pro sürümünü incele</a></header>
-    <div class="admin-module-list">
-      <?php foreach ($proModules as [$label, $feature]): ?>
-        <article><div><strong><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></strong><small>Ücretsiz sürümde kapalı</small></div><a class="btn" href="/pro?feature=<?= rawurlencode($feature) ?>">Warext Pro</a></article>
-      <?php endforeach; ?>
-    </div>
-  </section>
-  <?php endif; ?>
 </section>

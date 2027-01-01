@@ -29,7 +29,7 @@ if ($campaignImage === '') {
             <img class="home-campaign-card__image" src="<?= htmlspecialchars($campaignImage, ENT_QUOTES, 'UTF-8') ?>" alt="" loading="lazy" decoding="async">
             <span class="home-campaign-card__shade" aria-hidden="true"></span>
             <span class="home-campaign-card__content">
-              <span class="home-campaign-card__badge">Aktif kampanya</span>
+              <span class="home-campaign-card__badge"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra1.t380eeafb735a', 'Aktif kampanya'), ENT_QUOTES, 'UTF-8') ?></span>
               <strong class="home-campaign-card__title"><?= htmlspecialchars((string) ($row['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></strong>
               <span class="home-campaign-card__discount"><?= htmlspecialchars($discountLabel, ENT_QUOTES, 'UTF-8') ?></span>
             </span>
@@ -40,7 +40,7 @@ if ($campaignImage === '') {
         </article>
       <?php endforeach; ?>
       <?php if ($rows === []): ?>
-        <p class="ui-text-muted">Şu anda aktif kampanya yok.</p>
+        <p class="ui-text-muted"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.t9717f6723614', 'Şu anda aktif kampanya yok.'), ENT_QUOTES, 'UTF-8') ?></p>
       <?php endif; ?>
     </div>
   </div>
