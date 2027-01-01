@@ -59,34 +59,57 @@ document.querySelectorAll('[data-global-hero]').forEach((hero) => {
 const slides = Array.from(hero.querySelectorAll('[data-global-hero-slide]'));
 if (slides.length < 2) return;
 const dots = Array.from(hero.querySelectorAll('[data-global-hero-dot]'));
-const intervalMs = Math.min(15000, Math.max(4000, Number(hero.dataset.interval || 7) * 1000));
+const intervalMs = Math.min(15000, Math.max(4000, Number(hero.dataset.interval || 5) * 1000));
 let active = Math.max(0, slides.findIndex((slide) => slide.classList.contains('is-active')));
 let timer = 0;
-const activate = (index) => {
-active = (index + slides.length) % slides.length;
-slides.forEach((slide, slideIndex) => {
-const isActive = slideIndex === active;
-slide.classList.toggle('is-active', isActive);
-slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-});
+let leaveTimer = 0;
+const activate = (index, direction = 'next') => {
+const nextIndex = (index + slides.length) % slides.length;
+if (nextIndex === active && slides[active]?.classList.contains('is-active')) return;
+const prevSlide = slides[active];
+const nextSlide = slides[nextIndex];
+hero.dataset.slideDir = direction;
+if (leaveTimer) { window.clearTimeout(leaveTimer); leaveTimer = 0; }
+slides.forEach((slide) => { slide.classList.remove('is-leaving'); });
+if (prevSlide && prevSlide !== nextSlide) {
+prevSlide.classList.add('is-leaving');
+prevSlide.classList.remove('is-active');
+prevSlide.setAttribute('aria-hidden', 'true');
+leaveTimer = window.setTimeout(() => prevSlide.classList.remove('is-leaving'), 700);
+}
+active = nextIndex;
+if (nextSlide) {
+nextSlide.classList.add('is-active');
+nextSlide.setAttribute('aria-hidden', 'false');
+}
 dots.forEach((dot, dotIndex) => dot.setAttribute('aria-current', dotIndex === active ? 'true' : 'false'));
 };
 const stop = () => { if (timer) window.clearInterval(timer); timer = 0; };
 const start = () => {
 stop();
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden) {
-timer = window.setInterval(() => activate(active + 1), intervalMs);
+if (!document.hidden) {
+timer = window.setInterval(() => activate(active + 1, 'next'), intervalMs);
 }
 };
-hero.querySelector('[data-global-hero-prev]')?.addEventListener('click', () => { activate(active - 1); start(); });
-hero.querySelector('[data-global-hero-next]')?.addEventListener('click', () => { activate(active + 1); start(); });
+hero.querySelector('[data-global-hero-prev]')?.addEventListener('click', () => { activate(active - 1, 'prev'); start(); });
+hero.querySelector('[data-global-hero-next]')?.addEventListener('click', () => { activate(active + 1, 'next'); start(); });
 dots.forEach((dot) => dot.addEventListener('click', () => {
 const target = Number(dot.dataset.globalHeroDot);
-if (Number.isInteger(target)) activate(target);
+if (Number.isInteger(target)) activate(target, target < active ? 'prev' : 'next');
 start();
 }));
-hero.addEventListener('mouseenter', stop);
-hero.addEventListener('mouseleave', start);
+let touchX = 0;
+hero.addEventListener('touchstart', (event) => { touchX = event.changedTouches?.[0]?.clientX ?? 0; }, { passive: true });
+hero.addEventListener('touchend', (event) => {
+const endX = event.changedTouches?.[0]?.clientX ?? 0;
+if (!touchX || !endX) return;
+const delta = endX - touchX;
+if (Math.abs(delta) > 40) { activate(delta < 0 ? active + 1 : active - 1, delta < 0 ? 'next' : 'prev'); start(); }
+touchX = 0;
+}, { passive: true });
+const controls = hero.querySelector('.global-page-hero__controls');
+controls?.addEventListener('mouseenter', stop);
+controls?.addEventListener('mouseleave', start);
 hero.addEventListener('focusin', stop);
 hero.addEventListener('focusout', (event) => { if (!hero.contains(event.relatedTarget)) start(); });
 document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());

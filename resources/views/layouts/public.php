@@ -195,8 +195,13 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
 <?php
 $hasThemeHomeOverride = is_array($theme['manifest']['view_overrides'] ?? null)
     && isset($theme['manifest']['view_overrides']['home']);
+$isGlobalHeroExcluded = is_string($currentPath ?? null) && (
+    preg_match('#^/(giris|login|kayit|register|sifremi-unuttum|password|auth)(?:/|$)#', $currentPath) === 1
+    || preg_match('#^/siparisler/\d+/odeme(?:/[^/]+)?$#', $currentPath) === 1
+    || str_starts_with($currentPath, '/odemeler/')
+);
 $showGlobalPageHero = ($hasThemeHomeOverride || in_array(($theme['key'] ?? ''), ['default', 'nameless-revamp'], true))
-    && ($currentPath ?? '/') === '/'
+    && !$isGlobalHeroExcluded
     && empty($showMemberSidebar)
     && \Warext\MinecraftWeb\Support\StudioText::enabled($theme, 'global_hero.show');
 $globalHeroSettings = is_array($theme['studio_settings'] ?? null) ? $theme['studio_settings'] : [];
@@ -218,7 +223,7 @@ foreach ($globalHeroDefaults as $slideNumber => [$defaultTitle, $defaultSubtitle
         'cta_url' => trim((string) ($globalHeroSettings[$prefix . 'cta_url'] ?? $defaultCtaUrl)),
     ];
 }
-$globalHeroInterval = max(4, min(15, (int) ($globalHeroSettings['global_hero.interval'] ?? 7)));
+$globalHeroInterval = max(4, min(15, (int) ($globalHeroSettings['global_hero.interval'] ?? 5)));
 $globalHeroServerState = is_array($serverStatus ?? null) ? (string) ($serverStatus['state'] ?? 'unknown') : 'unknown';
 if (!in_array($globalHeroServerState, ['online', 'offline', 'unknown'], true)) $globalHeroServerState = 'unknown';
 $globalHeroServerAddress = is_array($serverStatus ?? null) && is_string($serverStatus['address'] ?? null)
@@ -229,14 +234,14 @@ $globalHeroServerAddress = is_array($serverStatus ?? null) && is_string($serverS
     <div class="global-page-hero__slides">
       <?php foreach ($globalHeroSlides as $slideIndex => $slide): ?>
         <article class="global-page-hero__slide<?= $slideIndex === 0 ? ' is-active' : '' ?>" data-global-hero-slide aria-hidden="<?= $slideIndex === 0 ? 'false' : 'true' ?>">
-          <?php if ($slide['artwork'] !== ''): ?><img class="global-page-hero__image" src="<?= htmlspecialchars($slide['artwork'], ENT_QUOTES, 'UTF-8') ?>" alt="" width="1600" height="900" loading="<?= $slideIndex === 0 ? 'eager' : 'lazy' ?>" <?= $slideIndex === 0 ? 'fetchpriority="high"' : '' ?> decoding="async"><?php endif; ?>
+          <?php if ($slide['artwork'] !== ''): ?><img class="global-page-hero__image" src="<?= htmlspecialchars($slide['artwork'], ENT_QUOTES, 'UTF-8') ?>" alt="" width="1600" height="900" loading="eager" <?= $slideIndex === 0 ? 'fetchpriority="high"' : '' ?> decoding="async"><?php endif; ?>
           <div class="global-page-hero__shade"></div>
           <div class="container global-page-hero__layout">
             <div class="global-page-hero__copy">
               <?php if (\Warext\MinecraftWeb\Support\StudioText::enabled($theme, 'global_hero.show_eyebrow')): ?>
               <span class="global-page-hero__eyebrow"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme, 'global_hero.eyebrow', (string) ($siteName ?? 'Warext Minecraft')), ENT_QUOTES, 'UTF-8') ?></span>
               <?php endif; ?>
-              <h1><?= htmlspecialchars($slide['title'], ENT_QUOTES, 'UTF-8') ?></h1>
+              <?php if (($currentPath ?? '/') === '/'): ?><h1 class="global-page-hero__title"><?= htmlspecialchars($slide['title'], ENT_QUOTES, 'UTF-8') ?></h1><?php else: ?><h2 class="global-page-hero__title"><?= htmlspecialchars($slide['title'], ENT_QUOTES, 'UTF-8') ?></h2><?php endif; ?>
               <p><?= htmlspecialchars($slide['subtitle'], ENT_QUOTES, 'UTF-8') ?></p>
               <?php if ($slide['cta_label'] !== '' && $slide['cta_url'] !== ''): ?><a class="ui-button ui-button--primary" href="<?= htmlspecialchars($slide['cta_url'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($slide['cta_label'], ENT_QUOTES, 'UTF-8') ?> <?= $this->render('components.ui.icon', ['name' => 'arrow-right']) ?></a><?php endif; ?>
             </div>

@@ -2,52 +2,36 @@
     "package_type":  "update",
     "product":  "warext-minecraft-web-script-free",
     "manifest_version":  1,
-    "generated_at":  "2027-01-01T10:18:02Z",
+    "generated_at":  "2027-01-01T10:36:36Z",
     "delete":  [
 
                ],
-    "from":  "1.0.50",
-    "to":  "1.0.51",
+    "from":  "1.0.51",
+    "to":  "1.0.52",
     "requires_php":  "\u003e=8.4.26 \u003c8.5.0 || \u003e=8.5.11",
     "migrations":  [
-                       "20270101_000140_default_theme_v122"
+                       "20270101_000141_default_theme_v123"
                    ],
     "files":  [
-                  "database/migrations/20270101_000140_default_theme_v122.php",
-                  "docs/releases/1.0.51.md",
-                  "public/assets/app.css",
-                  "public/assets/app-account.css",
-                  "public/assets/app-commerce.css",
-                  "public/assets/app-community.css",
-                  "public/assets/app-home.css",
-                  "public/assets/app-servers.css",
+                  "database/migrations/20270101_000141_default_theme_v123.php",
+                  "docs/releases/1.0.52.md",
+                  "public/assets/app.js",
                   "release-manifest.json",
-                  "resources/views/auth/login.php",
-                  "resources/views/auth/register.php",
                   "resources/views/layouts/public.php",
-                  "resources/views/store/index.php",
                   "storage/logs/app.log",
                   "themes/default/assets/theme.css",
                   "themes/default/theme.json",
                   "VERSION"
               ],
     "checksums":  {
-                      "database/migrations/20270101_000140_default_theme_v122.php":  "da8cb01c113f512e1337aac1bdd1e85a3430ca4e03dd7d69b2676a49ffe9963e",
-                      "docs/releases/1.0.51.md":  "d5f4185692763230b17aa673e7fda9f176d978e65ce82f6dbc92ab597985de69",
-                      "public/assets/app.css":  "841e80bdba38c38c7d841c8424b03f66c102e4fd0d47989aa43f2cae3b120518",
-                      "public/assets/app-account.css":  "7b66838a448926db76c05b20a2a7c2f54c8434c9fa476730949f1ebf3af211fa",
-                      "public/assets/app-commerce.css":  "ccffbd4bd7afc18174d1020196322bf5c4750647944908fa900c3e74dae2996f",
-                      "public/assets/app-community.css":  "d0a535bd012cad873deda68ce9771fb97cf82e8430b5c69de2d73e447647e43a",
-                      "public/assets/app-home.css":  "dbcbd08391593248af9ddf7ed37be6d7ac710794fdb341b67f2166f77f139f3b",
-                      "public/assets/app-servers.css":  "68fc9619fc4153227dae8c141476a847138af7bcd1e4c580da648329c0d03a84",
-                      "release-manifest.json":  "d5fcdc0f6a5a2b2a683b93b5b58d985ca7a1e705e1d1091b30a47db6498d2357",
-                      "resources/views/auth/login.php":  "9dba890b1cbbf143682d53829a4343d94875065fc6c3fb361ee45ce75d6c7700",
-                      "resources/views/auth/register.php":  "79dbe5d212360c883bd1b38752f91e7abc2939dae95673557f8f12b49c38719a",
-                      "resources/views/layouts/public.php":  "2e0646d233919c42268f4e8c1c20fc73c4dd6dcf59c58ce67769098c6eb34369",
-                      "resources/views/store/index.php":  "d8571d840fb31a0cac3eeb9af75a7b2ee03ab28d8b0929e55e0ef3ba5a1a9b04",
-                      "storage/logs/app.log":  "6b4510180b299eaa492c9f13740eab4ffdcd5d4e4bf819f7f596f3b30722d69e",
-                      "themes/default/assets/theme.css":  "fea7c5fab157b5b12697e6488a1427fbf23b5ec318b2c4df321b12b65731e850",
-                      "themes/default/theme.json":  "a827424471b70a1cd499e2360edb7b3c274b65ff2bf57053f03fe7571c5e4984",
-                      "VERSION":  "b03dbf0dd88faee7c78f184823e7c0270208f0465dc8e61fbe354544acb93239"
+                      "database/migrations/20270101_000141_default_theme_v123.php":  "1eba313ba0249e21d695c6d60324e3954b81437a6fb9849b5c511b0355d78ada",
+                      "docs/releases/1.0.52.md":  "d5825e0b248d71852976f08502e55023b8a9a43b37df5ce59a40a93d99ee5f7e",
+                      "public/assets/app.js":  "c0fc34d6b88037b4ee9a4f2b9bb285b98fcd96f198adc7b614cbf7651d291b55",
+                      "release-manifest.json":  "ab0b50ed226781c1b1ee950d896faba96703776f342ed709604b4b08d7ce64a5",
+                      "resources/views/layouts/public.php":  "776c271a19fe7cd8c22ccf19749371bad3d023042688d1a70394813b0f517e57",
+                      "storage/logs/app.log":  "d0a866dcf68063768479fed9b9795f48709d423060bea8115d579420bb2c786e",
+                      "themes/default/assets/theme.css":  "c541b88a713495f5ebab6ca6586a493c7c5ee1dde47ffdd718d9adbfbaee05cf",
+                      "themes/default/theme.json":  "dfb03040fcb00a0d3441c261c7360e031b47d268870a2853f3ae5c26aab8315b",
+                      "VERSION":  "33325b5a0e253452a6b8fc52bbab7c9b7f37dc22e6538798c3aed057ae9ac5e4"
                   }
 }

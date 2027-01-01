@@ -71,3 +71,42 @@ html[data-theme="default"][data-theme-mode="dark"] main :is(.ui-breadcrumbs a, .
 html[data-theme="default"][data-theme-mode="dark"] main :is(.ui-breadcrumbs [aria-current], .breadcrumbs [aria-current], .ui-breadcrumbs span:last-child) {
   color: #eef4fa !important;
 }
+/* Release 1.2.3: Smooth rotating/sliding global hero carousel across all public pages */
+html[data-theme="default"] .global-page-hero__copy .global-page-hero__title {
+  max-width: 700px;
+  margin: 19px 0 12px;
+  color: #fff;
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, .2);
+}
+@media (max-width: 640px) {
+  html[data-theme="default"] .global-page-hero__copy .global-page-hero__title {
+    font-size: clamp(2.2rem, 11vw, 3.35rem);
+  }
+}
+html[data-theme="default"] .global-page-hero__slide {
+  transform: translate3d(28px, 0, 0);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.22, .61, .36, 1), visibility .65s ease !important;
+  will-change: opacity, transform;
+}
+html[data-theme="default"] .global-page-hero[data-slide-dir="prev"] .global-page-hero__slide {
+  transform: translate3d(-28px, 0, 0);
+}
+html[data-theme="default"] .global-page-hero__slide.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate3d(0, 0, 0) !important;
+  z-index: 2;
+}
+html[data-theme="default"] .global-page-hero__slide.is-leaving {
+  opacity: 0 !important;
+  visibility: visible !important;
+  transform: translate3d(-28px, 0, 0) !important;
+  z-index: 1;
+}
+html[data-theme="default"] .global-page-hero[data-slide-dir="prev"] .global-page-hero__slide.is-leaving {
+  transform: translate3d(28px, 0, 0) !important;
+}
