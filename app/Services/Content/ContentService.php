@@ -24,7 +24,7 @@ final class ContentService
     public function saveCategory(?int $id, array $data): int
     {
         $name = $this->text($data['name'] ?? null, 'Category name', 120);
-        $slug = $this->slug($data['slug'] ?? null);
+        $slug = $this->resolveContentSlug($data['slug'] ?? null, $name, $this->content->categories(false), $id, 180);
         $description = $this->nullablePlain($data['description'] ?? null, 500);
         $sortOrder = max(-100000, min(100000, (int) ($data['sort_order'] ?? 0)));
         return $this->content->saveCategory($id, [
@@ -50,13 +50,16 @@ final class ContentService
         $categoryId = $this->nullablePositiveInt($data['category_id'] ?? null);
         $tags = $this->normalizeTags((string) ($data['tags'] ?? ''));
 
+        $title = $this->text($data['title'] ?? null, 'Post title', 190);
+        $resolvedSlug = $this->resolveContentSlug($data['slug'] ?? null, $title, $this->content->allPosts(), $id, 180);
+
         $this->pdo->beginTransaction();
         try {
             $postId = $this->content->savePost($id, [
                 'category_id' => $categoryId,
                 'author_user_id' => $actorUserId,
-                'slug' => $this->slug($data['slug'] ?? null),
-                'title' => $this->text($data['title'] ?? null, 'Post title', 190),
+                'slug' => $resolvedSlug,
+                'title' => $title,
                 'excerpt' => $this->nullablePlain($data['excerpt'] ?? null, 500),
                 'cover_image_url' => $this->nullableWebUrl($data['cover_image_url'] ?? null, 500),
                 'body_html' => $body,
@@ -83,9 +86,11 @@ final class ContentService
         $status = $this->status($data['status'] ?? null);
         [$publishedAt, $scheduledAt] = $this->publicationDates($status, null, $data['scheduled_at'] ?? null, null);
         $body = $this->requiredHtml($data['body_html'] ?? null, 'Page body');
+        $title = $this->text($data['title'] ?? null, 'Page title', 190);
+        $resolvedSlug = $this->resolveContentSlug($data['slug'] ?? null, $title, $this->content->pages(), $id, 180);
         return $this->content->savePage($id, [
-            'slug' => $this->slug($data['slug'] ?? null),
-            'title' => $this->text($data['title'] ?? null, 'Page title', 190),
+            'slug' => $resolvedSlug,
+            'title' => $title,
             'plain_content' => $this->sanitizer->plainText($body),
             'body_html' => $body,
             'page_type' => $this->simpleKey($data['page_type'] ?? 'static', 'Page type', 32),
@@ -118,10 +123,12 @@ final class ContentService
         if ($startsAt !== null && $endsAt !== null && $endsAt <= $startsAt) {
             throw new \InvalidArgumentException('Announcement end must be after its start.');
         }
+        $title = $this->text($data['title'] ?? null, 'Announcement title', 190);
+        $resolvedSlug = $this->resolveContentSlug($data['slug'] ?? null, $title, $this->content->announcements(false), $id, 180);
         return $this->content->saveAnnouncement($id, [
             'author_user_id' => $actorUserId,
-            'slug' => $this->slug($data['slug'] ?? null),
-            'title' => $this->text($data['title'] ?? null, 'Announcement title', 190),
+            'slug' => $resolvedSlug,
+            'title' => $title,
             'body_html' => $this->requiredHtml($data['body_html'] ?? null, 'Announcement body'),
             'category' => $category,
             'level' => $level,
@@ -378,5 +385,74 @@ final class ContentService
             throw new \InvalidArgumentException('Date/time is invalid.');
         }
         return $date->format('Y-m-d H:i:s');
+    }
+
+    public function deleteCategory(int $id): void
+    {
+        if (!$this->content->deleteCategory($id)) {
+            throw new \InvalidArgumentException('Kategori bulunamadı.');
+        }
+    }
+
+    public function deletePost(int $id): void
+    {
+        if (!$this->content->deletePost($id)) {
+            throw new \InvalidArgumentException('Haber bulunamadı.');
+        }
+    }
+
+    public function deletePage(int $id): void
+    {
+        if (!$this->content->deletePage($id)) {
+            throw new \InvalidArgumentException('Sayfa bulunamadı.');
+        }
+    }
+
+    public function deleteAnnouncement(int $id): void
+    {
+        if (!$this->content->deleteAnnouncement($id)) {
+            throw new \InvalidArgumentException('Duyuru bulunamadı.');
+        }
+    }
+
+    /** @param list<array<string,mixed>> $existingRows */
+    private function resolveContentSlug(mixed $rawSlug, string $fallbackSource, array $existingRows, ?int $ignoreId = null, int $max = 180): string
+    {
+        $trimmed = trim((string) $rawSlug);
+        if ($trimmed !== '') {
+            return $this->slug($trimmed, $max);
+        }
+        $replaced = strtr($fallbackSource, ['ç' => 'c', 'Ç' => 'c', 'ğ' => 'g', 'Ğ' => 'g', 'ı' => 'i', 'İ' => 'i', 'ö' => 'o', 'Ö' => 'o', 'ş' => 's', 'Ş' => 's', 'ü' => 'u', 'Ü' => 'u']);
+        $converted = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $replaced);
+        $ascii = strtolower(is_string($converted) ? $converted : $replaced);
+        $base = trim((string) preg_replace('/[^a-z0-9]+/', '-', $ascii), '-');
+        if ($base === '') {
+            $base = 'icerik';
+        }
+        $base = rtrim(substr($base, 0, $max), '-') ?: 'icerik';
+        $used = [];
+        foreach ($existingRows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            if ($ignoreId !== null && (int) ($row['id'] ?? 0) === $ignoreId) {
+                continue;
+            }
+            $s = strtolower(trim((string) ($row['slug'] ?? '')));
+            if ($s !== '') {
+                $used[$s] = true;
+            }
+        }
+        if (!isset($used[$base])) {
+            return $base;
+        }
+        $counter = 2;
+        do {
+            $suffix = '-' . $counter;
+            $candidate = rtrim(substr($base, 0, $max - strlen($suffix)), '-') . $suffix;
+            $counter++;
+        } while (isset($used[$candidate]));
+
+        return $candidate;
     }
 }

@@ -669,3 +669,139 @@ body.admin-v3-body {
   background: transparent !important;
   border-color: transparent !important;
 }
+
+/* v1.0.57 UI polish: dark select, dark file button, dark theme nav scrollbar, aligned grids & accordion spacing */
+html[data-admin-theme="dark"] .admin-v3-main select:not([multiple]) {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-color: #162330 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239cb3c9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px 16px !important;
+  color: #f1f6fb !important;
+  border: 1px solid #35495d !important;
+  border-radius: 10px !important;
+  padding-right: 38px !important;
+  min-height: 42px;
+  line-height: 1.4;
+}
+html[data-admin-theme="dark"] .admin-v3-main select:not([multiple]):focus,
+html[data-admin-theme="dark"] .admin-v3-main select:not([multiple]):focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.55) !important;
+  outline-offset: 0 !important;
+  border-color: #38bdf8 !important;
+  border-radius: 10px !important;
+}
+.admin-vip-toolbar select,
+.admin-global-vip-select,
+.admin-orders-date-filter select {
+  min-width: 220px;
+}
+
+html[data-admin-theme="dark"] .admin-v3-main input[type="file"] {
+  color: #cbd5e1 !important;
+  background: #131f2b !important;
+  border: 1px solid #35495d !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+}
+html[data-admin-theme="dark"] .admin-v3-main input[type="file"]::file-selector-button,
+html[data-admin-theme="dark"] .admin-v3-main input[type="file"]::-webkit-file-upload-button {
+  background: #243748 !important;
+  color: #eef5fb !important;
+  border: 1px solid #445e76 !important;
+  border-radius: 8px !important;
+  padding: 7px 12px !important;
+  margin-right: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+html[data-admin-theme="dark"] .admin-v3-main input[type="file"]::file-selector-button:hover,
+html[data-admin-theme="dark"] .admin-v3-main input[type="file"]::-webkit-file-upload-button:hover {
+  background: #2f465b !important;
+  border-color: #5b7893 !important;
+}
+
+.theme-editor__nav {
+  padding: 10px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.36) rgba(15, 23, 34, 0.65);
+}
+.theme-editor__nav::-webkit-scrollbar {
+  width: 6px;
+}
+.theme-editor__nav::-webkit-scrollbar-track {
+  background: rgba(15, 23, 34, 0.65);
+  border-radius: 999px;
+}
+.theme-editor__nav::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.36);
+  border-radius: 999px;
+}
+.theme-editor__nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.56);
+}
+.theme-editor__nav a {
+  width: 100%;
+  box-sizing: border-box;
+}
+.theme-editor__nav a:focus-visible {
+  outline-offset: -2px !important;
+}
+
+.admin-v3-body .admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start !important;
+}
+.admin-v3-body .admin-form-grid > * {
+  margin-bottom: 0 !important;
+  align-content: start !important;
+}
+@media (max-width: 760px) {
+  .admin-v3-body .admin-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.admin-v3-body .admin-content-record-accordion,
+.admin-v3-body .admin-workspace-disclosure,
+.admin-v3-body .theme-settings-group {
+  margin-bottom: 14px !important;
+}
+.admin-v3-body .admin-community-record-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.admin-crud-table__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.admin-crud-table__action-form {
+  display: inline-flex;
+  margin: 0;
+}
+.admin-auto-slug-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 12px;
+  min-height: 42px;
+  border-radius: 10px;
+  background: rgba(22, 35, 48, 0.72);
+  border: 1px solid #2f4357;
+  box-sizing: border-box;
+}
+.admin-auto-slug-preview code {
+  font-size: 0.9rem;
+  color: #7dd3fc;
+}

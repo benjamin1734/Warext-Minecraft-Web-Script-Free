@@ -74,6 +74,9 @@ final class MinecraftServerService
         if (mb_strlen($name) < 2 || mb_strlen($name) > 120) {
             throw new \InvalidArgumentException('Server name must be 2-120 characters.');
         }
+        if ($slug === '') {
+            $slug = $this->generateUniqueSlug($name);
+        }
         if (preg_match('/^[a-z0-9][a-z0-9-]{0,118}[a-z0-9]$/', $slug) !== 1) {
             throw new \InvalidArgumentException('Server slug is invalid.');
         }
@@ -129,5 +132,41 @@ final class MinecraftServerService
             'is_primary' => !empty($input['is_primary']),
             'timeout_ms' => $timeoutMs,
         ];
+    }
+
+    private function generateUniqueSlug(string $name): string
+    {
+        $replaced = strtr($name, ['ç' => 'c', 'Ç' => 'c', 'ğ' => 'g', 'Ğ' => 'g', 'ı' => 'i', 'İ' => 'i', 'ö' => 'o', 'Ö' => 'o', 'ş' => 's', 'Ş' => 's', 'ü' => 'u', 'Ü' => 'u']);
+        $converted = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $replaced);
+        $ascii = strtolower(is_string($converted) ? $converted : $replaced);
+        $base = trim((string) preg_replace('/[^a-z0-9]+/', '-', $ascii), '-');
+        if ($base === '') {
+            $base = 'server';
+        }
+        if (strlen($base) < 2) {
+            $base .= '-1';
+        }
+        $base = rtrim(substr($base, 0, 120), '-');
+        if (strlen($base) < 2) {
+            $base = 'server';
+        }
+        $existing = [];
+        foreach ($this->servers->all() as $server) {
+            $s = strtolower(trim((string) ($server['slug'] ?? '')));
+            if ($s !== '') {
+                $existing[$s] = true;
+            }
+        }
+        if (!isset($existing[$base])) {
+            return $base;
+        }
+        $counter = 2;
+        do {
+            $suffix = '-' . $counter;
+            $candidate = rtrim(substr($base, 0, 120 - strlen($suffix)), '-') . $suffix;
+            $counter++;
+        } while (isset($existing[$candidate]));
+
+        return $candidate;
     }
 }

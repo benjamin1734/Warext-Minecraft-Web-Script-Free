@@ -5,20 +5,21 @@
     const title = form.querySelector('[data-auto-slug-name]');
     const slug = form.querySelector('input[name="slug"]');
     const preview = form.querySelector('[data-auto-slug-preview]');
-    if (!title || !slug || !preview || form.dataset.editing === '1') return;
+    if (!title || !slug || form.dataset.editing === '1') return;
     let used = [];
     try { used = JSON.parse(form.dataset.usedSlugs || '[]'); } catch (_) { used = []; }
     const taken = new Set(used.map((value) => String(value).toLocaleLowerCase('en-US')));
     const update = () => {
-      const base = slugify(title.value) || 'kayit';
+      let base = slugify(title.value) || 'kayit';
+      if (base.length < 2) base = `${base}-1`;
       let candidate = base;
       let suffix = 2;
       while (taken.has(candidate.toLocaleLowerCase('en-US'))) {
         const ending = `-${suffix++}`;
-        candidate = `${base.slice(0, 160 - ending.length).replace(/-+$/g, '')}${ending}`;
+        candidate = `${base.slice(0, 120 - ending.length).replace(/-+$/g, '')}${ending}`;
       }
       slug.value = candidate;
-      preview.textContent = candidate;
+      if (preview) preview.textContent = candidate;
     };
     title.addEventListener('input', update);
     title.addEventListener('change', update);

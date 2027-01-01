@@ -11,7 +11,7 @@ $emptyMessage=is_string($emptyMessage??null)?$emptyMessage:'Filtreleri değişti
   <table class="admin-crud-table">
     <thead><tr><?php foreach($columns as $column): if(!is_array($column)) continue; ?><th scope="col"><?= htmlspecialchars((string)($column['label']??''),ENT_QUOTES,'UTF-8') ?></th><?php endforeach; ?><th scope="col"><span class="sr-only">İşlemler</span></th></tr></thead>
     <tbody>
-      <?php foreach($rows as $row): if(!is_array($row)) continue; $cells=is_array($row['cells']??null)?$row['cells']:[]; ?>
+      <?php foreach($rows as $row): if(!is_array($row)) continue; $cells=is_array($row['cells']??null)?$cells=$row['cells']:[]; ?>
         <tr>
           <?php foreach($columns as $column): if(!is_array($column)) continue; $key=(string)($column['key']??''); $cell=is_array($cells[$key]??null)?$cells[$key]:['text'=>(string)($cells[$key]??'')]; ?>
             <td data-label="<?= htmlspecialchars((string)($column['label']??''),ENT_QUOTES,'UTF-8') ?>">
@@ -29,7 +29,18 @@ $emptyMessage=is_string($emptyMessage??null)?$emptyMessage:'Filtreleri değişti
               if(!is_array($action)) continue;
               $url=(string)($action['url']??'');
               if(!str_starts_with($url,'/')||str_starts_with($url,'//')) continue;
-            ?><a class="btn" href="<?= htmlspecialchars($url,ENT_QUOTES,'UTF-8') ?>"><?= $this->render('components.ui.icon',['name'=>(string)($action['icon']??'arrow-right')]) ?> <?= htmlspecialchars((string)($action['label']??'Aç'),ENT_QUOTES,'UTF-8') ?></a><?php endforeach; ?>
+              $method = strtolower((string)($action['method'] ?? 'get'));
+              $btnClass = ($action['variant'] ?? '') === 'danger' ? 'btn btn-danger-outline' : 'btn';
+              $confirmText = is_string($action['confirm'] ?? null) ? trim($action['confirm']) : '';
+              if ($method === 'post'):
+            ?>
+              <form method="post" action="<?= htmlspecialchars($url,ENT_QUOTES,'UTF-8') ?>"<?= $confirmText !== '' ? ' data-confirm="' . htmlspecialchars($confirmText,ENT_QUOTES,'UTF-8') . '"' : '' ?>>
+                <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)($action['csrf']??''),ENT_QUOTES,'UTF-8') ?>">
+                <button class="<?= $btnClass ?>" type="submit"><?= $this->render('components.ui.icon',['name'=>(string)($action['icon']??'close')]) ?> <?= htmlspecialchars((string)($action['label']??'Sil'),ENT_QUOTES,'UTF-8') ?></button>
+              </form>
+            <?php else: ?>
+              <a class="<?= $btnClass ?>" href="<?= htmlspecialchars($url,ENT_QUOTES,'UTF-8') ?>"><?= $this->render('components.ui.icon',['name'=>(string)($action['icon']??'arrow-right')]) ?> <?= htmlspecialchars((string)($action['label']??'Aç'),ENT_QUOTES,'UTF-8') ?></a>
+            <?php endif; endforeach; ?>
           </td>
         </tr>
       <?php endforeach; ?>

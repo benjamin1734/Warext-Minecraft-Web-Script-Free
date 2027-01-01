@@ -456,6 +456,35 @@ final class ContentRepository
         return array_values(array_filter($this->pdo->query($sql)->fetchAll(), 'is_array'));
     }
 
+    public function deleteCategory(int $id): bool
+    {
+        $s = $this->pdo->prepare('DELETE FROM content_news_categories WHERE id = ?');
+        $s->execute([$id]);
+        return $s->rowCount() > 0;
+    }
+
+    public function deletePost(int $id): bool
+    {
+        $s = $this->pdo->prepare('DELETE FROM content_posts WHERE id = ?');
+        $s->execute([$id]);
+        return $s->rowCount() > 0;
+    }
+
+    public function deletePage(int $id): bool
+    {
+        $s = $this->pdo->prepare('DELETE FROM pages WHERE id = ?');
+        $s->execute([$id]);
+        return $s->rowCount() > 0;
+    }
+
+    public function deleteAnnouncement(int $id): bool
+    {
+        $this->pdo->prepare('DELETE FROM content_announcement_comments WHERE announcement_id = ?')->execute([$id]);
+        $s = $this->pdo->prepare('DELETE FROM content_announcements WHERE id = ?');
+        $s->execute([$id]);
+        return $s->rowCount() > 0;
+    }
+
     /** @return array<string,mixed>|null */
     private function row(mixed $value): ?array
     {

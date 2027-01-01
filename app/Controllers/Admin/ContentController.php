@@ -29,6 +29,8 @@ final class ContentController
     {
         $editType = trim((string) $request->query('edit_type', ''));
         $editIdRaw = trim((string) $request->query('edit_id', ''));
+        $activeArea = trim((string) $request->query('area', ''));
+        $activeAction = trim((string) $request->query('action', ''));
         $editId = ctype_digit($editIdRaw) && (int) $editIdRaw > 0 ? (int) $editIdRaw : null;
         $editRecord = null;
         if ($editId !== null) {
@@ -41,7 +43,7 @@ final class ContentController
             };
         }
         if ($editRecord === null) $editType = '';
-        return $this->render(null, null, 200, $editType, $editRecord);
+        return $this->render(null, null, 200, $editType, $editRecord, $activeArea, $activeAction);
     }
 
     /** @param array<string,string> $params */
@@ -55,7 +57,7 @@ final class ContentController
                 'sort_order' => (int) $request->body('sort_order', 0),
                 'is_active' => $this->bool($request->body('is_active')),
             ]);
-        }, 'Kategori kaydedildi.');
+        }, 'Kategori kaydedildi.', 'categories', 'category');
     }
 
     /** @param array<string,string> $params */
@@ -75,7 +77,7 @@ final class ContentController
                 'scheduled_at' => $request->body('scheduled_at'),
                 'tags' => $request->body('tags'),
             ]);
-        }, 'Haber kaydedildi.');
+        }, 'Haber kaydedildi.', 'posts', 'post');
     }
 
     /** @param array<string,string> $params */
@@ -93,7 +95,7 @@ final class ContentController
                 'show_in_footer' => $this->bool($request->body('show_in_footer')),
                 'sort_order' => (int) $request->body('sort_order', 0),
             ]);
-        }, 'Sayfa kaydedildi.');
+        }, 'Sayfa kaydedildi.', 'pages', 'page');
     }
 
     /** @param array<string,string> $params */
@@ -110,7 +112,7 @@ final class ContentController
                 'ends_at' => $request->body('ends_at'),
                 'scheduled_at' => $request->body('scheduled_at'),
             ]);
-        }, 'Duyuru kaydedildi.');
+        }, 'Duyuru kaydedildi.', 'announcements', 'announcement');
     }
 
     /** @param array<string,string> $params */
@@ -147,19 +149,41 @@ final class ContentController
         string $action,
         string $targetType,
         callable $callback,
-        string $message
+        string $message,
+        string $area = '',
+        string $editType = ''
     ): Response {
+        $resolvedArea = $this->resolvedArea($request, $area);
         try {
             $id = $callback();
             $this->audit($request, $action, $targetType, $id);
-            return $this->render($message);
+            return $this->render($message, null, 200, '', null, $resolvedArea, 'list');
         } catch (\Throwable $exception) {
-            return $this->render(null, $exception->getMessage(), 422);
+            $id = $this->optionalId($request->body('id'));
+            $editRecord = null;
+            if ($id !== null && $editType !== '') {
+                $editRecord = match ($editType) {
+                    'category' => $this->content->categoryById($id),
+                    'post' => $this->content->postById($id),
+                    'page' => $this->content->pageById($id),
+                    'announcement' => $this->content->announcementById($id),
+                    default => null,
+                };
+            }
+            return $this->render(
+                null,
+                $exception->getMessage(),
+                422,
+                $editRecord !== null ? $editType : '',
+                $editRecord,
+                $resolvedArea,
+                $editRecord !== null ? 'edit' : 'create'
+            );
         }
     }
 
     /** @param array<string,mixed>|null $editRecord */
-    private function render(?string $message = null, ?string $error = null, int $status = 200, string $editType = '', ?array $editRecord = null): Response
+    private function render(?string $message = null, ?string $error = null, int $status = 200, string $editType = '', ?array $editRecord = null, string $activeArea = '', string $activeAction = ''): Response
     {
         $editPostTags = $editType === 'post' && $editRecord !== null
             ? $this->content->tagsForPost((int) $editRecord['id']) : [];
@@ -179,6 +203,8 @@ final class ContentController
                 'editType' => $editType,
                 'editRecord' => $editRecord,
                 'editPostTags' => $editPostTags,
+                'activeArea' => $activeArea,
+                'activeAction' => $activeAction,
             ]),
             $status
         );
@@ -270,6 +296,70 @@ final class ContentController
         return $this->render(count($ids) . ' yorum toplu olarak güncellendi.', null);
     }
 
+
+    /** @param array<string,string> $params */
+    public function deleteCategory(Request $request, array $params = []): Response
+    {
+        $area = $this->resolvedArea($request, 'categories');
+        try {
+            $id = $this->routeId($params, 'id');
+            $this->service->deleteCategory($id);
+            $this->audit($request, 'content.category.delete', 'content_category', $id);
+            return $this->render('Kategori silindi.', null, 200, '', null, $area, 'list');
+        } catch (\Throwable $exception) {
+            return $this->render(null, $exception->getMessage(), 422, '', null, $area, 'list');
+        }
+    }
+
+    /** @param array<string,string> $params */
+    public function deletePost(Request $request, array $params = []): Response
+    {
+        $area = $this->resolvedArea($request, 'posts');
+        try {
+            $id = $this->routeId($params, 'id');
+            $this->service->deletePost($id);
+            $this->audit($request, 'content.post.delete', 'content_post', $id);
+            return $this->render('Haber silindi.', null, 200, '', null, $area, 'list');
+        } catch (\Throwable $exception) {
+            return $this->render(null, $exception->getMessage(), 422, '', null, $area, 'list');
+        }
+    }
+
+    /** @param array<string,string> $params */
+    public function deletePage(Request $request, array $params = []): Response
+    {
+        $area = $this->resolvedArea($request, 'pages');
+        try {
+            $id = $this->routeId($params, 'id');
+            $this->service->deletePage($id);
+            $this->audit($request, 'content.page.delete', 'page', $id);
+            return $this->render('Sayfa silindi.', null, 200, '', null, $area, 'list');
+        } catch (\Throwable $exception) {
+            return $this->render(null, $exception->getMessage(), 422, '', null, $area, 'list');
+        }
+    }
+
+    /** @param array<string,string> $params */
+    public function deleteAnnouncement(Request $request, array $params = []): Response
+    {
+        $area = $this->resolvedArea($request, 'announcements');
+        try {
+            $id = $this->routeId($params, 'id');
+            $this->service->deleteAnnouncement($id);
+            $this->audit($request, 'content.announcement.delete', 'content_announcement', $id);
+            return $this->render('Duyuru silindi.', null, 200, '', null, $area, 'list');
+        } catch (\Throwable $exception) {
+            return $this->render(null, $exception->getMessage(), 422, '', null, $area, 'list');
+        }
+    }
+
+    private function resolvedArea(Request $request, string $fallback = ''): string
+    {
+        $candidate = trim((string) ($request->body('area') ?? $request->query('area', $fallback)));
+        return in_array($candidate, ['categories', 'posts', 'pages', 'announcements', 'tags', 'comments'], true)
+            ? $candidate
+            : $fallback;
+    }
 
     private function bool(mixed $value): bool
     {

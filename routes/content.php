@@ -35,9 +35,13 @@ return static function (
         static function (Router $router) use ($admin, $csrf): void {
             $router->get('', [$admin, 'index'], 'admin.content');
             $router->post('/categories/save', [$admin, 'saveCategory'], 'admin.content.categories.save', [$csrf]);
+            $router->post('/categories/{id}/delete', [$admin, 'deleteCategory'], 'admin.content.categories.delete', [$csrf]);
             $router->post('/posts/save', [$admin, 'savePost'], 'admin.content.posts.save', [$csrf]);
+            $router->post('/posts/{id}/delete', [$admin, 'deletePost'], 'admin.content.posts.delete', [$csrf]);
             $router->post('/pages/save', [$admin, 'savePage'], 'admin.content.pages.save', [$csrf]);
+            $router->post('/pages/{id}/delete', [$admin, 'deletePage'], 'admin.content.pages.delete', [$csrf]);
             $router->post('/announcements/save', [$admin, 'saveAnnouncement'], 'admin.content.announcements.save', [$csrf]);
+            $router->post('/announcements/{id}/delete', [$admin, 'deleteAnnouncement'], 'admin.content.announcements.delete', [$csrf]);
             $router->post('/comments/{id}/moderate', [$admin, 'moderateComment'], 'admin.content.comments.moderate', [$csrf]);
             $router->post('/comments/bulk', [$admin, 'bulkModerateComments'], 'admin.content.comments.bulk', [$csrf]);
             $router->post('/announcement-comments/{id}/moderate', [$admin, 'moderateAnnouncementComment'], 'admin.content.announcement-comments.moderate', [$csrf]);
