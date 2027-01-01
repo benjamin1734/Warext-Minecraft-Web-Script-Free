@@ -13,8 +13,10 @@ $serverAddress = is_array($serverStatus ?? null) && is_string($serverStatus['add
     ? trim((string) $serverStatus['address']) : '';
 $serverState = is_array($serverStatus ?? null) ? (string) ($serverStatus['state'] ?? 'unknown') : 'unknown';
 if (!in_array($serverState, ['online','offline','unknown'], true)) $serverState = 'unknown';
-$footerLogoLight = ($theme['key'] ?? '') === 'default' && is_string($brandLogoLight ?? null) ? trim($brandLogoLight) : '';
-$footerLogoDark = ($theme['key'] ?? '') === 'default' && is_string($brandLogoDark ?? null) ? trim($brandLogoDark) : '';
+$footerLogoLight = is_string($brandLogoLight ?? null) ? trim($brandLogoLight) : '';
+$footerLogoDark = is_string($brandLogoDark ?? null) ? trim($brandLogoDark) : '';
+$footerLogoDefault = is_string($brandLogoDefault ?? null) && trim($brandLogoDefault) !== '' ? trim($brandLogoDefault) : '/assets/brand/warext-server-logo-v1.png';
+$footerTagline = \Warext\MinecraftWeb\View\Theme\ThemeSdk::replacePlainTokens((string) ($siteTagline ?? 'Minecraft topluluğunun merkezi'), get_defined_vars());
 $footerSiteName = trim((string) ($siteName ?? ''));
 ?>
 <footer class="site-footer site-footer-v3">
@@ -26,8 +28,8 @@ $footerSiteName = trim((string) ($siteName ?? ''));
             <?php if ($footerLogoLight !== ''): ?><img class="site-footer-v3__brand-image site-footer-v3__brand-image--light" src="<?= htmlspecialchars($footerLogoLight, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/brand/warext-server-logo-v1.png';"><?php endif; ?>
             <?php if ($footerLogoDark !== ''): ?><img class="site-footer-v3__brand-image site-footer-v3__brand-image--dark" src="<?= htmlspecialchars($footerLogoDark, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/brand/warext-server-logo-v1.png';"><?php endif; ?>
           </span>
-        <?php else: ?><span class="site-footer-v3__brand-logos" aria-hidden="true"><img class="site-footer-v3__brand-image" src="/assets/brand/warext-server-logo-v1.png" alt="" width="56" height="48" loading="lazy" decoding="async"></span><?php endif; ?>
-        <span><strong><?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></strong><small><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'branding.tagline', 'Minecraft topluluğunun merkezi'), ENT_QUOTES, 'UTF-8') ?></small></span>
+        <?php else: ?><span class="site-footer-v3__brand-logos" aria-hidden="true"><img class="site-footer-v3__brand-image" src="<?= htmlspecialchars($footerLogoDefault, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async"></span><?php endif; ?>
+        <span><strong><?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></strong><small><?= htmlspecialchars($footerTagline, ENT_QUOTES, 'UTF-8') ?></small></span>
       </a>
       <?php if ($showServerFooter && is_array($serverStatus ?? null)): ?>
         <div class="site-footer-v3__server">

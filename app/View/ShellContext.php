@@ -157,19 +157,75 @@ final class ShellContext
                     : null,
             ];
 
+        $defaultFallbackLogo = '/assets/brand/warext-server-logo-v1.png';
+        $siteName = trim((string) ($this->settings->get('appearance', 'site_name', '') ?? ''));
+        if ($siteName === '') {
+            $siteName = trim((string) ($this->settings->get('site', 'name', '') ?? ''));
+        }
+        if ($siteName === '') {
+            $siteName = trim((string) ($themeBranding['brand_full'] ?? '')) ?: 'Warext Minecraft';
+        }
+        $brandShort = trim((string) ($this->settings->get('appearance', 'brand_short', '') ?? ''));
+        if ($brandShort === '') {
+            $brandShort = trim((string) ($themeBranding['brand_short'] ?? '')) ?: 'WAREXT';
+        }
+        $siteTagline = trim((string) ($this->settings->get('appearance', 'tagline', '') ?? ''));
+        if ($siteTagline === '') {
+            $siteTagline = trim((string) (($theme['studio_settings']['branding.tagline'] ?? '') ?: '')) ?: 'Minecraft topluluğunun merkezi';
+        }
+        $brandLogo = self::safeWebAssetUrl($this->settings->get('appearance', 'logo_url'))
+            ?? self::safeWebAssetUrl(is_string($themeBranding['logo'] ?? null) ? $themeBranding['logo'] : null);
+        $brandLogoLight = self::safeWebAssetUrl($this->settings->get('appearance', 'logo_light_url'))
+            ?? self::safeWebAssetUrl(is_string($themeBranding['logo_light'] ?? null) ? $themeBranding['logo_light'] : null)
+            ?? $brandLogo;
+        $brandLogoDark = self::safeWebAssetUrl($this->settings->get('appearance', 'logo_dark_url'))
+            ?? self::safeWebAssetUrl(is_string($themeBranding['logo_dark'] ?? null) ? $themeBranding['logo_dark'] : null)
+            ?? $brandLogo;
+        $brandLogoDefault = $brandLogo ?? $brandLogoDark ?? $brandLogoLight ?? $defaultFallbackLogo;
+        $siteFavicon = self::safeWebAssetUrl($this->settings->get('appearance', 'favicon_url'))
+            ?? self::safeWebAssetUrl(is_string($themeBranding['favicon'] ?? null) ? $themeBranding['favicon'] : null)
+            ?? $brandLogoDefault;
+        $serverIconUrl = self::safeWebAssetUrl($this->settings->get('appearance', 'server_icon_url'))
+            ?? $brandLogoDefault;
+        $siteBrand = [
+            'site_name' => $siteName,
+            'brand_short' => $brandShort,
+            'tagline' => $siteTagline,
+            'logo' => $brandLogoDefault,
+            'logo_light' => $brandLogoLight ?? $brandLogoDefault,
+            'logo_dark' => $brandLogoDark ?? $brandLogoDefault,
+            'favicon' => $siteFavicon,
+            'server_icon' => $serverIconUrl,
+        ];
+        $systemTokens = [
+            '%logo%' => $brandLogoDefault,
+            '%logo_light%' => $brandLogoLight ?? $brandLogoDefault,
+            '%logo_dark%' => $brandLogoDark ?? $brandLogoDefault,
+            '%favicon%' => $siteFavicon,
+            '%site_name%' => $siteName,
+            '%brand_short%' => $brandShort,
+            '%tagline%' => $siteTagline,
+            '%server_ip%' => is_string($serverStatus['address'] ?? null) ? (string) $serverStatus['address'] : '',
+            '%server_name%' => (string) ($serverStatus['name'] ?? 'Minecraft'),
+        ];
+        $theme['system_tokens'] = $systemTokens;
+
         return [
             'locale' => $locale,
             'availableLocales' => $this->locales->available(),
             't' => static fn(string $source): string => $translator->translate($source),
             'clientTranslations' => $translator->clientMessages(),
-            'siteName' => trim((string) ($themeBranding['brand_full'] ?? '')) !== ''
-                ? (string) $themeBranding['brand_full']
-                : ($this->settings->get('site', 'name', 'Warext Minecraft') ?? 'Warext Minecraft'),
-            'brandShort' => trim((string) ($themeBranding['brand_short'] ?? '')) !== ''
-                ? (string) $themeBranding['brand_short']
-                : ($this->settings->get('appearance', 'brand_short', 'WAREXT') ?? 'WAREXT'),
-            'brandLogoLight' => self::safeWebAssetUrl($this->settings->get('appearance', 'logo_light_url')),
-            'brandLogoDark' => self::safeWebAssetUrl($this->settings->get('appearance', 'logo_dark_url')),
+            'siteName' => $siteName,
+            'brandShort' => $brandShort,
+            'siteTagline' => $siteTagline,
+            'brandLogo' => $brandLogo,
+            'brandLogoLight' => $brandLogoLight,
+            'brandLogoDark' => $brandLogoDark,
+            'brandLogoDefault' => $brandLogoDefault,
+            'siteFavicon' => $siteFavicon,
+            'serverIconUrl' => $serverIconUrl,
+            'siteBrand' => $siteBrand,
+            'systemTokens' => $systemTokens,
             'headerConfig' => [
                 'variant' => $headerVariant,
                 'density' => $headerDensity,

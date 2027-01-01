@@ -749,7 +749,7 @@ $router->post(
 );
 
 $webRoutes = require $basePath . '/routes/web.php';
-$localeController = new LocaleController($localePacks);
+$localeController = new LocaleController($localePacks, $settings);
 $webRoutes(
     $router,
     $themeAssetController,

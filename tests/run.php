@@ -154,5 +154,33 @@ $assert(str_contains($pwaWorker, "request.mode === 'navigate'") && str_contains(
 $assert(!preg_match('/caches\.match\([^)]*(?:request|url)[^)]*\).*navigation/i', $pwaWorker), 'Service worker does not serve cached private pages');
 $assert(is_file($basePath . '/public/offline.html'), 'Offline fallback document exists');
 
+$sdkBrand = [
+    'siteBrand' => [
+        'site_name' => 'Aether <MC>',
+        'brand_short' => 'AETHER',
+        'tagline' => 'Skyblock & Survival',
+        'logo' => '/uploads/site-logo.png',
+        'logo_light' => '/uploads/site-logo-light.png',
+        'logo_dark' => '/uploads/site-logo-dark.png',
+        'favicon' => '/uploads/site-fav.png',
+    ],
+    'serverStatus' => ['address' => 'play.aether.test', 'name' => 'Aether'],
+];
+$assert(\Warext\MinecraftWeb\View\Theme\ThemeSdk::logoUrl($sdkBrand) === '/uploads/site-logo.png', 'ThemeSdk resolves system logoUrl');
+$assert(\Warext\MinecraftWeb\View\Theme\ThemeSdk::faviconUrl($sdkBrand) === '/uploads/site-fav.png', 'ThemeSdk resolves system faviconUrl');
+$renderedTokens = \Warext\MinecraftWeb\View\Theme\ThemeSdk::replaceTokens(
+    '<img src="%logo%"><link href="%favicon%"><b>%site_name%</b><span>%server_ip%</span><textarea>%logo%</textarea>',
+    $sdkBrand
+);
+$assert(str_contains($renderedTokens, '<img src="/uploads/site-logo.png">'), 'ThemeSdk replaces %logo%');
+$assert(str_contains($renderedTokens, '<link href="/uploads/site-fav.png">'), 'ThemeSdk replaces %favicon%');
+$assert(str_contains($renderedTokens, '<b>Aether &lt;MC&gt;</b>'), 'ThemeSdk escapes %site_name%');
+$assert(str_contains($renderedTokens, '<textarea>%logo%</textarea>'), 'ThemeSdk skips textarea contents');
+$defaultSchema = json_decode((string) file_get_contents($basePath . '/themes/default/settings.schema.json'), true);
+$schemaGroupKeys = array_map(static fn(array $g): string => (string) ($g['key'] ?? ''), (array) ($defaultSchema['groups'] ?? []));
+$assert(!in_array('branding', $schemaGroupKeys, true), 'Default theme schema delegates site branding to system settings');
+$adminEnhCss = (string) file_get_contents($basePath . '/public/assets/admin-enhancements.css');
+$assert(str_contains($adminEnhCss, '.admin-form-grid[hidden]'), 'Admin enhancements CSS enforces hidden attribute on form grids');
+
 printf("Tests: %d passed, %d failed\n", $passed, $failed);
 exit($failed === 0 ? 0 : 1);

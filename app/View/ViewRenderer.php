@@ -96,6 +96,9 @@ final class ViewRenderer
         require $file;
 
         $output = (string) ob_get_clean();
+        if ($this->renderThemeKey !== null && str_contains(str_replace('\\', '/', $file), '/themes/')) {
+            $output = \Warext\MinecraftWeb\View\Theme\ThemeSdk::replaceTokens($output, $data);
+        }
         $requestedLocale = $_COOKIE['warext_locale'] ?? 'tr';
         if (is_string($requestedLocale) && $this->locales->supports($requestedLocale)) {
             $output = (new Translator($requestedLocale, $this->locales))->translateHtml($output);

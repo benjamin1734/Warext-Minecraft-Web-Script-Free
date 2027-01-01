@@ -22,7 +22,7 @@ $icon=$isRules?'shield':($isAbout?'users':($isLegal?'file-text':'info'));
       </div>
     </header>
 
-    <div class="public-document-v3__content rich-output"><?php if (!empty($page['content_html'])): ?><?= $page['content_html'] ?><?php else: ?><?= nl2br(htmlspecialchars((string) ($page['content'] ?? ''), ENT_QUOTES, 'UTF-8')) ?><?php endif; ?></div>
+    <div class="public-document-v3__content rich-output"><?php $pageBodyRendered = !empty($page['content_html']) ? (string) $page['content_html'] : nl2br(htmlspecialchars((string) ($page['content'] ?? ''), ENT_QUOTES, 'UTF-8')); ?><?= \Warext\MinecraftWeb\View\Theme\ThemeSdk::replaceTokens($pageBodyRendered, get_defined_vars()) ?></div>
 
     <footer class="public-document-v3__footer">
       <a class="btn" href="/"><?= $this->render('components.ui.icon',['name'=>'arrow-left']) ?> Ana Sayfa</a>

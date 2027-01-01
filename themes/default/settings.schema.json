@@ -19,65 +19,6 @@
             ]
         },
         {
-            "key": "branding",
-            "label": "Marka",
-            "description": "Site logosu ve marka adları.",
-            "settings": [
-                {
-                    "key": "branding.brand_short",
-                    "type": "text",
-                    "label": "Kısa marka adı",
-                    "default": "WAREXT",
-                    "max_length": 32
-                },
-                {
-                    "key": "branding.logo",
-                    "type": "image",
-                    "label": "Logo",
-                    "default": "",
-                    "placeholder": "/uploads/logo.webp or theme://assets/..."
-                },
-                {
-                    "key": "branding.logo_dark",
-                    "type": "image",
-                    "label": "Koyu logo",
-                    "default": ""
-                },
-                {
-                    "key": "branding.logo_light",
-                    "type": "image",
-                    "label": "Açık logo",
-                    "default": ""
-                },
-                {
-                    "key": "branding.favicon",
-                    "type": "image",
-                    "label": "Site simgesi",
-                    "default": ""
-                },
-                {
-                    "key": "branding.footer_logo",
-                    "type": "image",
-                    "label": "Alt bilgi logosu",
-                    "default": ""
-                },
-                {
-                    "key": "branding.brand_full",
-                    "type": "text",
-                    "label": "Tam marka adı",
-                    "default": "Warext Minecraft",
-                    "max_length": 80
-                },
-                {
-                    "key": "branding.tagline",
-                    "type": "text",
-                    "label": "Alt bilgi marka açıklaması",
-                    "default": "",
-                    "max_length": 160
-                }
-            ]
-        },
-        {
             "key": "colors",
             "label": "Renkler",
             "description": "Açık topluluk teması renkleri.",

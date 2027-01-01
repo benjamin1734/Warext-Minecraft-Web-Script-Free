@@ -33,7 +33,7 @@ $coverImage = Artwork::post($post,(string)($theme['key']??''));
     <?php if (!empty($message)): ?><?= $this->render('components.ui.feedback', ['kind'=>'alert','variant'=>'success','title'=>'Tamamlandı','message'=>(string)$message]) ?><?php endif; ?>
 
     <article class="article-v3__content">
-      <div class="article-v3__body rich-output"><?= $post['body_html'] ?></div>
+      <div class="article-v3__body rich-output"><?= \Warext\MinecraftWeb\View\Theme\ThemeSdk::replaceTokens((string) ($post['body_html'] ?? ''), get_defined_vars()) ?></div>
       <?php if (!empty($tags)): ?>
         <div class="article-v3__tags" aria-label="Etiketler"><?php foreach ($tags as $tag): ?><span>#<?= htmlspecialchars((string)$tag['name'], ENT_QUOTES, 'UTF-8') ?></span><?php endforeach; ?></div>
       <?php endif; ?>

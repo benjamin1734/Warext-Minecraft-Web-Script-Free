@@ -154,6 +154,13 @@ if (($currentPath ?? '/') === '/') $bodyClassNames[] = 'public-homepage';
 $bodyClassNames = array_values(array_unique(array_filter($bodyClassNames, 'is_string')));
 $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchars(implode(' ', $bodyClassNames), ENT_QUOTES, 'UTF-8') . '"';
 ?>
+<?php
+$resolvedFavicon = is_string($siteFavicon ?? null) && trim($siteFavicon) !== '' ? trim($siteFavicon) : '/assets/brand/warext-server-logo-v1.png';
+$resolvedServerIcon = is_string($serverIconUrl ?? null) && trim($serverIconUrl) !== '' ? trim($serverIconUrl) : '/assets/brand/warext-server-logo-v1.png';
+$themeCapabilities = is_array($runtimeManifest['capabilities'] ?? null) ? $runtimeManifest['capabilities'] : [];
+$supportsGlobalHero = in_array('global_hero', $themeCapabilities, true) || in_array(($theme['key'] ?? ''), ['default', 'nameless-revamp'], true);
+$useCoreCss = !in_array('no_core_css', $themeCapabilities, true);
+?>
 <!doctype html>
 <html lang="<?= htmlspecialchars((string) ($locale ?? 'tr'), ENT_QUOTES, 'UTF-8') ?>" dir="<?= htmlspecialchars((string) (array_column($availableLocales ?? [], 'direction', 'code')[$locale ?? 'tr'] ?? 'ltr'), ENT_QUOTES, 'UTF-8') ?>" data-theme="<?= htmlspecialchars((string) ($theme['key'] ?? 'default'), ENT_QUOTES, 'UTF-8') ?>" data-theme-preview="<?= !empty($theme['is_preview']) ? '1' : '0' ?>" data-theme-motion="<?= htmlspecialchars($runtimeMotion, ENT_QUOTES, 'UTF-8') ?>" data-theme-texture="<?= htmlspecialchars($runtimeTexture, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode="<?= htmlspecialchars($runtimeMode, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-policy="<?= htmlspecialchars($runtimeModePolicy, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-default="<?= htmlspecialchars($runtimeModeDefault, ENT_QUOTES, 'UTF-8') ?>" data-theme-mode-user-choice="<?= $runtimeModeUserChoice ? '1' : '0' ?>" data-card-border="<?= htmlspecialchars($cardBorder, ENT_QUOTES, 'UTF-8') ?>" data-card-shadow="<?= htmlspecialchars($cardShadow, ENT_QUOTES, 'UTF-8') ?>" data-card-hover="<?= htmlspecialchars($cardHover, ENT_QUOTES, 'UTF-8') ?>" data-card-media-ratio="<?= htmlspecialchars($cardMediaRatio, ENT_QUOTES, 'UTF-8') ?>" style="<?= htmlspecialchars($runtimeCssVariables, ENT_QUOTES, 'UTF-8') ?>">
 <head>
@@ -162,9 +169,9 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1e88d2">
   <link rel="manifest" href="/manifest/<?= rawurlencode((string) ($locale ?? 'tr')) ?>.webmanifest">
-  <?php if (in_array(($theme['key'] ?? ''), ['default', 'nameless-revamp'], true) && empty($showMemberSidebar)): ?><link rel="preload" as="image" href="/assets/illustrations/hero-modern.webp" fetchpriority="high"><?php endif; ?>
-  <link rel="icon" type="image/png" href="/assets/brand/warext-server-logo-v1.png">
-  <link rel="apple-touch-icon" href="/assets/brand/warext-server-logo-v1.png">
+  <?php if ($supportsGlobalHero && empty($showMemberSidebar)): ?><link rel="preload" as="image" href="/assets/illustrations/hero-modern.webp" fetchpriority="high"><?php endif; ?>
+  <link rel="icon" href="<?= htmlspecialchars($resolvedFavicon, ENT_QUOTES, 'UTF-8') ?>">
+  <link rel="apple-touch-icon" href="<?= htmlspecialchars($resolvedFavicon, ENT_QUOTES, 'UTF-8') ?>">
   <title><?= htmlspecialchars((string) ($pageTitle ?? $siteName), ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></title>
   <?php $resolvedMetaDescription = !empty($metaDescription) ? (string) $metaDescription : ($siteName . ' — Minecraft sunucu topluluğu, mağaza ve haberler.'); ?>
   <meta name="description" content="<?= htmlspecialchars($resolvedMetaDescription, ENT_QUOTES, 'UTF-8') ?>">
@@ -177,13 +184,14 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
   <meta property="og:type" content="<?= htmlspecialchars((string) ($ogType ?? 'website'), ENT_QUOTES, 'UTF-8') ?>">
   <?php if (!empty($robotsMeta)): ?><meta name="robots" content="<?= htmlspecialchars((string) $robotsMeta, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
   <?php if (!empty($structuredData) && is_array($structuredData)): ?><script type="application/ld+json"><?= json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script><?php endif; ?>
-  <link rel="stylesheet" href="/<?= htmlspecialchars($appCssAsset, ENT_QUOTES, 'UTF-8') ?>?v=<?= rawurlencode($cssVersion) ?>">
+  <?php if ($useCoreCss): ?><link rel="stylesheet" href="/<?= htmlspecialchars($appCssAsset, ENT_QUOTES, 'UTF-8') ?>?v=<?= rawurlencode($cssVersion) ?>">
   <?php if ($currentPath === '/oneriler'): ?><link rel="stylesheet" href="/assets/suggestions.css?v=<?= rawurlencode($coreAssetVersion('assets/suggestions.css')) ?>"><?php endif; ?>
+  <?php endif; ?>
   <?php foreach (($theme['styles'] ?? []) as $themeStyle): $sep = str_contains((string) $themeStyle, '?') ? '&' : '?'; ?><link rel="stylesheet" href="<?= htmlspecialchars((string) $themeStyle . $sep . 'v=' . rawurlencode((string) ($theme['version'] ?? '')), ENT_QUOTES, 'UTF-8') ?>"><?php endforeach; ?>
-  <?php if ($showMemberAppShell): ?>
+  <?php if ($useCoreCss && $showMemberAppShell): ?>
     <link rel="stylesheet" href="/assets/member-design-system.css?v=<?= rawurlencode($coreAssetVersion('assets/member-design-system.css')) ?>">
   <?php endif; ?>
-  <link rel="stylesheet" href="/assets/mobile-layout.css?v=<?= rawurlencode($coreAssetVersion('assets/mobile-layout.css')) ?>">
+  <?php if ($useCoreCss): ?><link rel="stylesheet" href="/assets/mobile-layout.css?v=<?= rawurlencode($coreAssetVersion('assets/mobile-layout.css')) ?>"><?php endif; ?>
 </head>
 <body<?= $bodyClassAttribute ?>>
 <a class="skip-link" href="#main-content"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra6.t1d1efc464bcb', 'İçeriğe geç'), ENT_QUOTES, 'UTF-8') ?></a>
@@ -193,14 +201,12 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
 <?= $this->render('components.navbar', get_defined_vars()) ?>
 <?php endif; ?>
 <?php
-$hasThemeHomeOverride = is_array($theme['manifest']['view_overrides'] ?? null)
-    && isset($theme['manifest']['view_overrides']['home']);
 $isGlobalHeroExcluded = is_string($currentPath ?? null) && (
     preg_match('#^/(giris|login|kayit|register|sifremi-unuttum|password|auth)(?:/|$)#', $currentPath) === 1
     || preg_match('#^/siparisler/\d+/odeme(?:/[^/]+)?$#', $currentPath) === 1
     || str_starts_with($currentPath, '/odemeler/')
 );
-$showGlobalPageHero = ($hasThemeHomeOverride || in_array(($theme['key'] ?? ''), ['default', 'nameless-revamp'], true))
+$showGlobalPageHero = $supportsGlobalHero
     && !$isGlobalHeroExcluded
     && empty($showMemberSidebar)
     && \Warext\MinecraftWeb\Support\StudioText::enabled($theme, 'global_hero.show');
@@ -247,7 +253,7 @@ $globalHeroServerAddress = is_array($serverStatus ?? null) && is_string($serverS
             </div>
             <?php if ($globalHeroServerAddress !== '' && \Warext\MinecraftWeb\Support\StudioText::enabled($theme, 'global_hero.show_server')): ?>
             <aside class="global-page-hero__server" aria-label="<?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme, 'global_hero.server_label', 'Sunucu durumu'), ENT_QUOTES, 'UTF-8') ?>">
-              <img src="/assets/brand/warext-server-logo-v1.png" alt="Warext sunucu logosu" width="72" height="72" decoding="async">
+              <img src="<?= htmlspecialchars($resolvedServerIcon, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?>" width="72" height="72" decoding="async">
               <div class="global-page-hero__server-info">
                 <span class="global-page-hero__server-label"><i class="global-page-hero__status-dot" data-state="<?= htmlspecialchars($globalHeroServerState, ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme, 'global_hero.server_label', 'Sunucu durumu'), ENT_QUOTES, 'UTF-8') ?></span>
                 <strong><?= htmlspecialchars((string) ($serverStatus['label'] ?? 'Henüz public sunucu tanımlanmadı'), ENT_QUOTES, 'UTF-8') ?></strong>

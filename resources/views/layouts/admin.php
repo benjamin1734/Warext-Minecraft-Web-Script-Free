@@ -120,12 +120,15 @@ $adminSafeAssetUrl = static function (mixed $value): ?string {
     }
     return preg_match('#^https://#i', $value) === 1 ? $value : null;
 };
-$adminBrandLogo = $adminSafeAssetUrl($brandLogoLight ?? null)
+$adminBrandLogo = $adminSafeAssetUrl($brandLogo ?? null)
     ?? $adminSafeAssetUrl($brandLogoDark ?? null)
-    ?? $adminSafeAssetUrl($adminThemeBranding['logo_light'] ?? null)
+    ?? $adminSafeAssetUrl($brandLogoLight ?? null)
     ?? $adminSafeAssetUrl($adminThemeBranding['logo_dark'] ?? null)
+    ?? $adminSafeAssetUrl($adminThemeBranding['logo_light'] ?? null)
     ?? $adminSafeAssetUrl($adminThemeBranding['logo'] ?? null);
-$adminFavicon = $adminSafeAssetUrl($adminThemeBranding['favicon'] ?? null)
+$adminFavicon = $adminSafeAssetUrl($siteFavicon ?? null)
+    ?? $adminSafeAssetUrl($adminThemeBranding['favicon'] ?? null)
+    ?? $adminBrandLogo
     ?? '/assets/brand/warext-server-logo-v1.png';
 $adminBrandName = trim((string) ($brandShort ?? '')) ?: 'WAREXT';
 $displayName = trim((string) ($adminUser['display_name'] ?? ''));
@@ -153,12 +156,12 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <link rel="icon" type="image/png" href="<?= htmlspecialchars($adminFavicon, ENT_QUOTES, 'UTF-8') ?>">
+  <link rel="icon" href="<?= htmlspecialchars($adminFavicon, ENT_QUOTES, 'UTF-8') ?>">
   <link rel="apple-touch-icon" href="<?= htmlspecialchars($adminFavicon, ENT_QUOTES, 'UTF-8') ?>">
   <title><?= htmlspecialchars($pageTitleText, ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></title>
   <link rel="stylesheet" href="/assets/app-admin.css?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app-admin.css') ?: 0)) ?>">
-  <link rel="stylesheet" href="/assets/admin-workspace-fixes.css?v=686">
-  <link rel="stylesheet" href="/assets/admin-enhancements.css?v=1.0.49">
+  <link rel="stylesheet" href="/assets/admin-workspace-fixes.css?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/admin-workspace-fixes.css') ?: 0)) ?>">
+  <link rel="stylesheet" href="/assets/admin-enhancements.css?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/admin-enhancements.css') ?: 0)) ?>">
 </head>
 <body class="admin-body admin-v3-body">
 <a class="skip-link" href="#admin-content">İçeriğe geç</a>
@@ -265,9 +268,9 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
 <script src="/assets/rich-editor-jodit.js?v=1" defer></script>
 <script src="/assets/app.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app.js') ?: 0)) ?>" defer></script>
 <script src="/assets/admin-auto-slug.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/admin-auto-slug.js') ?: 0)) ?>" defer></script>
-<script src="/assets/admin-toast.js?v=1.0.49" defer></script>
-<script src="/assets/admin-media-upload.js?v=1.0.49" defer></script>
-<script src="/assets/admin-product-editor.js?v=1.0.49" defer></script>
-<script src="/assets/admin-enhancements.js?v=1.0.49" defer></script>
+<script src="/assets/admin-toast.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/admin-toast.js') ?: 0)) ?>" defer></script>
+<script src="/assets/admin-media-upload.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/admin-media-upload.js') ?: 0)) ?>" defer></script>
+<script src="/assets/admin-product-editor.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/admin-product-editor.js') ?: 0)) ?>" defer></script>
+<script src="/assets/admin-enhancements.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/admin-enhancements.js') ?: 0)) ?>" defer></script>
 </body>
 </html>

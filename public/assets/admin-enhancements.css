@@ -460,4 +460,8 @@ body.admin-v3-body {
   background: rgba(220, 53, 69, .26) !important;
   color: #ffe4e6 !important;
 }
+.admin-v3-body [hidden],
+.admin-form-grid[hidden] {
+  display: none !important;
+}
 

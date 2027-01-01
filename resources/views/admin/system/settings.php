@@ -1,12 +1,15 @@
 <?php
 $groupLabels=[
-  'registration'=>'Kayıt','security'=>'Güvenlik','social'=>'Sosyal Medya','appearance'=>'Görünüm',
+  'registration'=>'Kayıt','security'=>'Güvenlik','social'=>'Sosyal Medya','appearance'=>'Site Kimliği & Marka',
   'minecraft'=>'Minecraft','store'=>'Mağaza','wallet'=>'Cüzdan ve transfer koruması','admin'=>'Yönetim','cloudflare'=>'Cloudflare / Proxy',
 ];
 $keyLabels=[
   'enabled'=>'Etkin','email_verification'=>'E-posta doğrulama','terms_required'=>'Koşullar zorunlu',
   'login_max_attempts'=>'Maksimum giriş denemesi','login_window_seconds'=>'Giriş pencere süresi','remember_days'=>'Beni hatırla günü',
-  'brand_short'=>'Kısa marka','hero_title'=>'Hero başlığı','hero_text'=>'Hero metni',
+  'site_name'=>'Tam site adı','brand_short'=>'Kısa marka adı','tagline'=>'Site sloganı (alt bilgi & SEO)',
+  'logo_url'=>'Genel site logosu (%logo%)','logo_light_url'=>'Açık mod logosu (%logo_light%)','logo_dark_url'=>'Koyu mod logosu (%logo_dark%)',
+  'favicon_url'=>'Site simgesi / Favicon (%favicon%)','server_icon_url'=>'Sunucu kutusu logosu',
+  'hero_title'=>'Hero başlığı','hero_text'=>'Hero metni',
   'status_label'=>'Sunucu durum etiketi','dashboard_recent_limit'=>'Dashboard son kayıt limiti','log_view_limit'=>'Log görüntüleme limiti',
   'discord_url'=>'Discord davet bağlantısı','discord_guild_id'=>'Discord sunucu ID’si','facebook_url'=>'Facebook bağlantısı','twitter_url'=>'X / Twitter bağlantısı','youtube_url'=>'YouTube bağlantısı','instagram_url'=>'Instagram bağlantısı','tiktok_url'=>'TikTok bağlantısı',
   'tax_rate_percent'=>'KDV oranı (%)',
@@ -46,10 +49,18 @@ $adminPermissions=is_array($adminPermissions??null)?$adminPermissions:[];
     <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>">
     <div class="admin-settings-v3__groups">
       <?php $groupIndex=0; foreach($settings as $group=>$values): ?>
-        <details id="admin-settings-group-<?= htmlspecialchars((string)$group,ENT_QUOTES,'UTF-8') ?>" class="admin-settings-group admin-workspace-disclosure" data-admin-settings-group<?= ($groupIndex===0||$group==='social'||!empty($error))?' open':'' ?>>
+        <details id="admin-settings-group-<?= htmlspecialchars((string)$group,ENT_QUOTES,'UTF-8') ?>" class="admin-settings-group admin-workspace-disclosure" data-admin-settings-group<?= ($groupIndex===0||$group==='appearance'||$group==='social'||!empty($error))?' open':'' ?>>
           <summary class="admin-workspace-disclosure__summary"><span><strong><?= htmlspecialchars($groupLabels[(string)$group]??(string)$group,ENT_QUOTES,'UTF-8') ?></strong><small><?= count($values) ?> ayar</small></span><span class="admin-workspace-disclosure__meta">Ayarları Aç</span></summary>
           <div class="admin-settings-v3__fields">
+            <?php if($group==='appearance'): ?>
+              <p class="muted" style="grid-column:1/-1;margin:0 0 4px;">Buradaki site adı, logo ve favicon ayarları <strong>tüm temalardan bağımsız</strong> olarak sistem genelinde kullanılır. Tema ve özel sayfalarda <code>%logo%</code>, <code>%logo_light%</code>, <code>%logo_dark%</code>, <code>%favicon%</code>, <code>%site_name%</code>, <code>%brand_short%</code>, <code>%tagline%</code>, <code>%server_ip%</code> ve <code>%server_name%</code> yer tutucularını kullanabilirsin.</p>
+            <?php endif; ?>
+            <?php $mediaKeys=['logo_url'=>'Genel logo — özel açık/koyu logo girilmezse varsayılan olarak kullanılır. Sürükle-bırak ile yükleyebilirsin.','logo_light_url'=>'Açık tema üst menü ve alt bilgide gösterilen logo.','logo_dark_url'=>'Koyu tema üst menü ve alt bilgide gösterilen logo.','favicon_url'=>'Tarayıcı sekmesi ikonu ve webmanifest simgesi (%favicon%).','server_icon_url'=>'Karşılama/sunucu durum kartında görünen simge.']; ?>
             <?php foreach($values as $key=>$value): ?>
+              <?php if($group==='appearance'&&isset($mediaKeys[(string)$key])): ?>
+                <?= $this->render('components.admin.media-field',['name'=>(string)$group.'__'.(string)$key,'label'=>$keyLabels[(string)$key]??(string)$key,'value'=>(string)$value,'help'=>$mediaKeys[(string)$key]]) ?>
+                <?php continue; ?>
+              <?php endif; ?>
               <?php $field=['name'=>(string)$group.'__'.(string)$key,'label'=>$keyLabels[(string)$key]??(string)$key,'value'=>(string)$value]; if($group==='store'&&$key==='tax_rate_percent'){$field['type']='number';$field['min']=0;$field['max']=100;$field['help']='Yeni mağaza siparişlerinde indirim sonrası tutara uygulanır. Varsayılan tasarım oranı %20’dir; sunucunun vergi uygulamasına göre düzenle.';} if($group==='social'&&$key==='discord_guild_id'){$field['type']='text';$field['placeholder']='Örnek: 123456789012345678';$field['help']='Discord sunucu kimliğidir (17–20 rakam). Geliştirici Modu’nu açıp sunucuya sağ tıklayarak Kimliği Kopyala seçeneğini kullan.';} elseif($group==='social'){$field['type']='url';$field['placeholder']='https://discord.gg/...';$field['help']=$key==='discord_url' ? 'Discord davet bağlantısı. Ana sayfadaki Discord’a Katıl bağlantısı burada belirlenir.' : 'Footer sosyal bağlantılarında görünür. Yalnızca geçerli HTTPS adresleri kaydedilir; boş bırakılan bağlantılar gösterilmez.';} if($group==='cloudflare'){$field['type']='textarea';$field['help']='Yalnızca Cloudflare veya ters proxy sunucunuzun gerçek IP aralıklarını girin (CIDR; satır, virgül veya boşlukla ayırın). Bu aralıklardan gelen isteklerde CF-Connecting-IP okunur. Boş bırakılırsa proxy başlıkları dikkate alınmaz. Cloudflare IP ağları değişebildiğinden resmi ağ listesini güncel tutun.';} ?>
               <?php if(($group==='registration'&&in_array($key,['enabled','email_verification','terms_required'],true))||($group==='wallet'&&in_array($key,['transfer_enabled','gift_cards_enabled'],true))){$field['type']='select';$field['options']=['1'=>'Açık','0'=>'Kapalı'];$field['help']='Kaydedildiğinde özellik sunucu tarafında da açılır veya kapatılır.';} elseif($group==='wallet'&&$key==='transfer_min_age_hours'){$field['type']='number';$field['min']=0;$field['max']=8760;$field['help']='Yeni hesaplar transfer yapamaz. 0 değeri hesap yaşı şartını kaldırır. Varsayılan 72 saat.';} elseif($group==='wallet'&&$key==='transfer_daily_count'){$field['type']='number';$field['min']=0;$field['max']=1000;$field['help']='Gönderen hesap başına UTC gününde izin verilen transfer adedi. 0 sınırsızdır.';} elseif($group==='wallet'&&$key==='transfer_daily_amount_minor'){$field['type']='number';$field['min']=0;$field['max']=1000000000;$field['help']='Gönderen hesap başına günlük üst sınır kuruş cinsindendir; 1.000.000 = 10.000,00 ₺. 0 sınırsızdır.';} ?>
               <?= $this->render('components.admin.form-field',$field) ?>
