@@ -181,6 +181,9 @@ $schemaGroupKeys = array_map(static fn(array $g): string => (string) ($g['key'] 
 $assert(!in_array('branding', $schemaGroupKeys, true), 'Default theme schema delegates site branding to system settings');
 $adminEnhCss = (string) file_get_contents($basePath . '/public/assets/admin-enhancements.css');
 $assert(str_contains($adminEnhCss, '.admin-form-grid[hidden]'), 'Admin enhancements CSS enforces hidden attribute on form grids');
+$settingsViewSrc = (string) file_get_contents($basePath . '/resources/views/admin/system/settings.php');
+$assert(str_contains($settingsViewSrc, "'disabled'") && str_contains($settingsViewSrc, "'optional'") && str_contains($settingsViewSrc, "'required'"), 'Settings view uses valid enum options for email_verification');
+$assert(str_contains($settingsViewSrc, 'data-settings-tab') && str_contains($settingsViewSrc, 'data-settings-panel'), 'Settings view renders categorized tab workspace');
 
 printf("Tests: %d passed, %d failed\n", $passed, $failed);
 exit($failed === 0 ? 0 : 1);

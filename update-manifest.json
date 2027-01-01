@@ -2,44 +2,34 @@
     "package_type":  "update",
     "product":  "warext-minecraft-web-script-free",
     "manifest_version":  1,
-    "generated_at":  "2027-01-01T11:35:33Z",
+    "generated_at":  "2027-01-01T11:40:23Z",
     "delete":  [
 
                ],
-    "from":  "1.0.53",
-    "to":  "1.0.54",
+    "from":  "1.0.54",
+    "to":  "1.0.55",
     "requires_php":  "\u003e=8.4.26 \u003c8.5.0 || \u003e=8.5.11",
     "migrations":  [
-                       "20270101_000143_single_site_logo"
+
                    ],
     "files":  [
-                  "app/Services/Admin/AdminOperationsService.php",
-                  "app/View/ShellContext.php",
-                  "database/migrations/20270101_000143_single_site_logo.php",
-                  "docs/releases/1.0.54.md",
+                  "docs/releases/1.0.55.md",
                   "public/assets/admin-enhancements.css",
+                  "public/assets/admin-enhancements.js",
                   "release-manifest.json",
                   "resources/views/admin/system/settings.php",
-                  "resources/views/components/admin/media-field.php",
-                  "resources/views/components/footer.php",
-                  "resources/views/components/navbar/brand.php",
                   "storage/logs/app.log",
-                  "themes/default/theme.json",
+                  "tests/run.php",
                   "VERSION"
               ],
     "checksums":  {
-                      "app/Services/Admin/AdminOperationsService.php":  "e0e903ba88878bd26a5e993be09ac22d494faafeebe1e80e3a37ec18ff1d4b45",
-                      "app/View/ShellContext.php":  "ae0f057ce1c661d78a69833c35511656b7c54a650970c0cf33f89b8be96381a7",
-                      "database/migrations/20270101_000143_single_site_logo.php":  "f8ca03a9fee1b348ec34c8fd5bd77cff50b5085bde1a08682b8dac3279594e51",
-                      "docs/releases/1.0.54.md":  "319a89ff79515a080140a76205e274b73a6b140db801a85c7e8c10182f4f2013",
-                      "public/assets/admin-enhancements.css":  "625e7d4081842d5d4acf634d51f886c1643d2fd23d99786cf2dbd5f55f28baea",
-                      "release-manifest.json":  "f4059abf247f47b36cfcb2ab6604d9d52b73b70bea4d9ed85a2f12304ae59a03",
-                      "resources/views/admin/system/settings.php":  "652e879341d69369864eb96eab79b2f4f8203a64f44b718af02a5dc42f2a48c8",
-                      "resources/views/components/admin/media-field.php":  "48de8709fd844a4afd48a882be72805445d86c2d0b6031fbfe2447ff77972332",
-                      "resources/views/components/footer.php":  "fb6eb6ef5e85ab9b1c835978af2da7fa8e2ca7917b05bf9f7172b8d1a4d435cb",
-                      "resources/views/components/navbar/brand.php":  "262154a7d4b501808bf72a3429c67a1e9bacdc68fb0bc6d6f4ed63ac7ba6226b",
-                      "storage/logs/app.log":  "1430bceabe1a113c2b84eb3ee0ce9b580fdc114b3b0c77a420eb230769ea4145",
-                      "themes/default/theme.json":  "f16b1abafbf31d4a5d27babc07277cc4dc0ab3cd9f82d427b8478415a5b6d33f",
-                      "VERSION":  "a0a93a44cc212c268474e5d33de91cccac5c3c307f394fe45f845972f04fad29"
+                      "docs/releases/1.0.55.md":  "b294ad68efde3c999580613912f61a391ec83f5717bd6bc5ea697826a16e4645",
+                      "public/assets/admin-enhancements.css":  "fa7b54fffbd8da80a2d65b87b7feee1c0273b9cc11a347583285fcbf11cfecd9",
+                      "public/assets/admin-enhancements.js":  "2e8b62b84ee64cce811e3754d0eaaf2df8c81d79ae08be0ede110bbc92259efb",
+                      "release-manifest.json":  "f462ed78c13d3078a37214535e1201b9bfc32074c35a9c9aadb7cfd5ba531da5",
+                      "resources/views/admin/system/settings.php":  "08eabb8deb582eee491b96a6a276205db901a81ad86465832ce6c7b030f0dda5",
+                      "storage/logs/app.log":  "cf88168ecbed22d527121935dbb4aa547431952b94176be45d7eedf61b821e80",
+                      "tests/run.php":  "348b585f233ccd4e9d43f662b72273dd7d3a6e70a63a320369b4edea35940214",
+                      "VERSION":  "3520c77b8c3c8303904269efdaaf69c734d73ce481bb2510f3998a8dbb625263"
                   }
 }

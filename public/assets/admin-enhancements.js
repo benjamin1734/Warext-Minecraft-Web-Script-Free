@@ -113,3 +113,75 @@
     });
   }
 })();
+
+// Categorized System Settings tabs & search integration
+(() => {
+  'use strict';
+  const root = document.querySelector('[data-settings-tabs]');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('[data-settings-tab]')];
+  const panels = [...root.querySelectorAll('[data-settings-panel]')];
+  const searchInput = document.querySelector('[data-admin-settings-search]');
+  const resultsEl = document.querySelector('[data-admin-settings-results]');
+  let activeKey = root.dataset.activeTab || tabs[0]?.dataset.settingsTab || '';
+
+  const applyActiveTab = () => {
+    tabs.forEach((btn) => {
+      const isCurrent = btn.dataset.settingsTab === activeKey;
+      btn.classList.toggle('is-active', isCurrent);
+      btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+    });
+    panels.forEach((panel) => {
+      const isCurrent = panel.dataset.settingsPanel === activeKey;
+      panel.hidden = !isCurrent;
+      panel.querySelectorAll('.admin-form-field, .admin-media-field-group').forEach((f) => { f.hidden = false; });
+    });
+  };
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.settingsTab || '';
+      if (!key) return;
+      activeKey = key;
+      root.dataset.activeTab = key;
+      if (searchInput && searchInput.value.trim() !== '') {
+        searchInput.value = '';
+        if (resultsEl) resultsEl.textContent = 'Soldaki listeden kategori seçebilir veya tüm ayarlarda arama yapabilirsiniz.';
+      }
+      applyActiveTab();
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('tab', key);
+        window.history.replaceState({}, '', url.toString());
+      } catch (_) {}
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      setTimeout(() => {
+        const q = searchInput.value.trim().toLocaleLowerCase('tr-TR');
+        if (q === '') {
+          applyActiveTab();
+          return;
+        }
+        panels.forEach((panel) => {
+          const heading = (panel.querySelector('.admin-settings-panel__head')?.textContent || '').toLocaleLowerCase('tr-TR');
+          const groupMatch = heading.includes(q);
+          const fields = [...panel.querySelectorAll('.admin-form-field, .admin-media-field-group, .admin-module-list article')];
+          let visibleCount = 0;
+          fields.forEach((f) => {
+            const control = f.querySelector('input, select, textarea');
+            const hay = ((f.textContent || '') + ' ' + (control?.name || '') + ' ' + (control?.getAttribute('placeholder') || '')).toLocaleLowerCase('tr-TR');
+            const hit = groupMatch || hay.includes(q);
+            f.hidden = !hit;
+            if (hit) visibleCount++;
+          });
+          panel.hidden = !(groupMatch || visibleCount > 0);
+        });
+      }, 0);
+    });
+  }
+
+  applyActiveTab();
+})();
