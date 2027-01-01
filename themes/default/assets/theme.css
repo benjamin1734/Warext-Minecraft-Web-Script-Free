@@ -113,3 +113,36 @@ html[data-theme="default"] .global-page-hero[data-slide-dir="prev"] .global-page
 
 html[data-theme="default"] .brand-mark.brand-mark--image,html[data-theme="default"] .brand-mark:has(.brand-mark-image),.brand-mark.brand-mark--image,.brand-mark:has(.brand-mark-image){background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;}
 html[data-theme="default"] .brand-mark-image,.brand-mark-image{object-fit:contain!important;}
+
+/* 1.1.730 / 1.0.59 default theme light & dark store polish */
+html[data-theme="default"] .store-product-card .store-card-cart-button{background:var(--nameless-blue);border-color:var(--nameless-blue);color:#fff}
+html[data-theme="default"] .store-product-card .store-card-cart-button:hover{background:#1678c2;border-color:#1678c2;color:#fff}
+html[data-theme="default"] a.btn:not(.btn-primary){color:var(--nameless-text);border-color:var(--nameless-line);background:#fff;text-decoration:none}
+html[data-theme="default"] a.btn:not(.btn-primary):hover{border-color:#9bc7e6;background:#eef7fd;color:#1769aa;text-decoration:none}
+html[data-theme="default"][data-theme-mode="dark"] a.btn:not(.btn-primary),
+html[data-theme="default"][data-theme-mode="dark"] button.btn:not(.btn-primary):not(.btn-danger){color:#eef3f7!important;border-color:#46515d!important;background:#313a44!important;text-decoration:none}
+html[data-theme="default"][data-theme-mode="dark"] a.btn:not(.btn-primary):hover,
+html[data-theme="default"][data-theme-mode="dark"] button.btn:not(.btn-primary):not(.btn-danger):hover{border-color:#6985a3!important;background:#3b4653!important;color:#fff!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-delivery-help{border-color:#46515d!important;background:#20252c!important;color:#eef3f7!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-delivery-help strong{color:#f2f5f8!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-delivery-help p,
+html[data-theme="default"][data-theme-mode="dark"] .store-delivery-help small{color:#b2bdc9!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-actions>.store-buy-box>.store-product-qty-stepper{border-color:#46515d!important;background:#20252c!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-actions>.store-buy-box>.store-product-qty-stepper>button{background:#313a44!important;color:#f2f5f8!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-actions>.store-buy-box>.store-product-qty-stepper>button:hover{background:#3c4754!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-actions>.store-buy-box>.store-product-qty-stepper>input{background:#20252c!important;color:#f2f5f8!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-actions>.store-favorite-toggle--detail button{border-color:#46515d!important;background:#313a44!important;color:#f2f5f8!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-actions>.store-favorite-toggle--detail button[aria-pressed="true"],
+html[data-theme="default"][data-theme-mode="dark"] .store-product-actions>.store-favorite-toggle--detail button:hover{border-color:#f87171!important;background:rgba(248,113,113,.16)!important;color:#fca5a5!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-assurances>div{border-color:#46515d!important;background:#282f38!important;color:#eef3f7!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-assurances>div>span{background:rgba(85,183,240,.16)!important;color:#72c8ff!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-assurances strong{color:#f2f5f8!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-assurances small{color:#b2bdc9!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-related-card small{color:#b2bdc9!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-related-card strong{color:#f2f5f8!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-related-card b{color:#72c8ff!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-facts>div{border-color:#46515d!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-facts span{color:#b2bdc9!important}
+html[data-theme="default"][data-theme-mode="dark"] .store-product-facts strong{color:#f2f5f8!important}
+html[data-theme="default"][data-theme-mode="dark"] main>.store-product-page.content-shell{background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html[data-theme="default"] main>.content-shell{padding-block:24px 36px}

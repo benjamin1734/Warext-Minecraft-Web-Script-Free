@@ -2,34 +2,48 @@
     "package_type":  "update",
     "product":  "warext-minecraft-web-script-free",
     "manifest_version":  1,
-    "generated_at":  "2027-01-01T13:59:52Z",
+    "generated_at":  "2027-01-01T14:13:10Z",
     "delete":  [
 
                ],
-    "from":  "1.0.57",
-    "to":  "1.0.58",
+    "from":  "1.0.58",
+    "to":  "1.0.59",
     "requires_php":  "\u003e=8.4.26 \u003c8.5.0 || \u003e=8.5.11",
     "migrations":  [
 
                    ],
     "files":  [
-                  "docs/releases/1.0.58.md",
+                  "docs/releases/1.0.59.md",
                   "public/assets/admin-enhancements.css",
+                  "public/assets/app.css",
+                  "public/assets/app-account.css",
+                  "public/assets/app-admin.css",
+                  "public/assets/app-commerce.css",
+                  "public/assets/app-community.css",
+                  "public/assets/app-home.css",
+                  "public/assets/app-servers.css",
                   "release-manifest.json",
-                  "resources/views/admin/integrations/index.php",
-                  "resources/views/layouts/admin.php",
+                  "resources/styles/app.css",
                   "storage/logs/app.log",
                   "tests/run.php",
+                  "themes/default/assets/theme.css",
                   "VERSION"
               ],
     "checksums":  {
-                      "docs/releases/1.0.58.md":  "807efea6a6513ec81386085bdc0e0da7680e5bf05d1f18b05480e37a4d65a927",
-                      "public/assets/admin-enhancements.css":  "c6f5d9eecb4b891f9e675c7f182fea74d57b19b8b3c0fd07588067050d9bc938",
-                      "release-manifest.json":  "40368fec08badf35cc0749ceaaf2923202f0c8c63124b20534fddf502cf50ba1",
-                      "resources/views/admin/integrations/index.php":  "699afb4d3eedf747918d783b5dda42ffb6223dc00693a19c9d4e0e9f00b5347f",
-                      "resources/views/layouts/admin.php":  "e22772f2943775ee66e08d59e95491c391d32d03721d93a90b43d5b925a2041a",
-                      "storage/logs/app.log":  "0edc42ed8a0103f15b8068c1282cb3507fc8bcce33c2a88dbc19acd0826334bd",
-                      "tests/run.php":  "f00c12492ac5e6185d78317d935e3eee8b59c3a36d2da4178d6030769fe914cb",
-                      "VERSION":  "2b4d4ed3c00ad2cb76aeaf75bdcea18be094ddbf1a5336aa8414cc98f26f586b"
+                      "docs/releases/1.0.59.md":  "761c75965118f7d409332bf7f09902a8228713d8948cdc9f9530f9cd63d5c461",
+                      "public/assets/admin-enhancements.css":  "6bb3d275b5f176414d1ffeeb72d7f58683353793592d1e3b5bf40541535a6730",
+                      "public/assets/app.css":  "1af3355813bb9e8f504e4a5b41b9df011e44fb1e6f9c154f575de6a069cf9c27",
+                      "public/assets/app-account.css":  "16a0699f010f0a336a07bfa4b2b6008eca15a45a7e182165f6e0e73f5dfde5d0",
+                      "public/assets/app-admin.css":  "3e29a322fde365d1a3429cc3da65022a084e0a865cf45d07a77f4dee898a78c0",
+                      "public/assets/app-commerce.css":  "2a3b088a2628542d083ad9f82065359e1d953df9fb0cd8a2b4a76a7fafb7232a",
+                      "public/assets/app-community.css":  "25042498c0c3b33bde2c6d228d3bde199b668e3dd65b5bab2f569170f14440a4",
+                      "public/assets/app-home.css":  "7723998253a004d90d4433113508b11be3e13fc5a18ce40883a7e599ba1a4fe0",
+                      "public/assets/app-servers.css":  "c142152f5799ee014eabcb015149c15c38e639b2d6669a59e12eaf871cba8549",
+                      "release-manifest.json":  "3cd534c61b9a249a636b68f0c4d5af26dda85aadf12194034d5c3a22f4606ce3",
+                      "resources/styles/app.css":  "ab6b7ef2211735d7b64d45dec5843bcb240012b6fbf03317294d99c677c7fbbc",
+                      "storage/logs/app.log":  "3777ae8744a67a38a8f390c365b65e9351f0241a54cd7d5e7da7b44d0fb96b4a",
+                      "tests/run.php":  "7400a820b925d8d5334adc8e349461fa5c6cce23190e127656aa1e3a406b7f51",
+                      "themes/default/assets/theme.css":  "a05a92eb009d5890039b2ea7114076ea90561dfa1db238913687030e51e018a0",
+                      "VERSION":  "c71335e9f50a2d7861f37dfd0fddf9c91f62e2c06c0d4800821909abab760b9d"
                   }
 }

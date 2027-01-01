@@ -2,7 +2,7 @@
     "package_type":  "full",
     "manifest_version":  1,
     "requires_php":  "\u003e=8.4.26 \u003c8.5.0 || \u003e=8.5.11",
-    "version":  "1.0.58",
+    "version":  "1.0.59",
     "product":  "warext-minecraft-web-script-free",
-    "generated_at":  "2027-01-01T13:59:52Z"
+    "generated_at":  "2027-01-01T14:13:10Z"
 }

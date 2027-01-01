@@ -238,5 +238,12 @@ $assert(str_contains($adminLayoutSrc, "'exactQuery'=>true"), 'Free admin sidebar
 $freeIntSrc = (string) file_get_contents($basePath . '/resources/views/admin/integrations/index.php');
 $assert(str_contains($freeIntSrc, 'admin-integration-directory') && str_contains($freeIntSrc, "section=social-google"), 'Free integrations admin splits providers and webhooks into dedicated pages');
 
+$commerceCss = (string) file_get_contents($basePath . '/public/assets/app-commerce.css');
+$defaultThemeCss = (string) file_get_contents($basePath . '/themes/default/assets/theme.css');
+$assert(str_contains($commerceCss, '.store-product-assurances') && str_contains($commerceCss, '.store-product-actions>.store-buy-box>.store-product-qty-stepper') && str_contains($commerceCss, '.store-related-card>picture'), 'Free built commerce CSS includes product assurances, stepper, and related-card rules');
+$assert(str_contains($defaultThemeCss, '.store-delivery-help{border-color:#46515d!important') && str_contains($defaultThemeCss, 'a.btn:not(.btn-primary)'), 'Free default theme CSS dark-styles delivery help and secondary buttons');
+$assert(str_contains($adminEnhCss, 'width: 196px !important;') && str_contains($adminEnhCss, '.admin-crud-table__action-form'), 'Free admin enhancements CSS keeps edit and delete action buttons side-by-side');
+$assert(!is_file($basePath . '/resources/views/components/vip-compare-table.php'), 'Free excludes Pro VIP comparison table partial');
+
 printf("Tests: %d passed, %d failed\n", $passed, $failed);
 exit($failed === 0 ? 0 : 1);

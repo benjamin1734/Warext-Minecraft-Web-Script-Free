@@ -812,3 +812,51 @@ html[data-admin-theme="dark"] .admin-v3-main input[type="file"]::-webkit-file-up
   gap: 8px;
   margin-bottom: 16px;
 }
+
+/* 1.1.730 / 1.0.59 inline table actions (Düzenle + Sil side-by-side) */
+@media (min-width: 761px) {
+  .admin-data-table th:last-child,
+  .admin-data-table td:last-child,
+  .admin-crud-table th:last-child,
+  .admin-crud-table td:last-child,
+  .admin-crud-table td.admin-crud-table__actions {
+    width: 196px !important;
+    min-width: 180px !important;
+    white-space: nowrap !important;
+    text-align: right !important;
+    display: table-cell !important;
+    vertical-align: middle !important;
+  }
+}
+@media (max-width: 760px) {
+  .admin-crud-table td.admin-crud-table__actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+}
+.admin-crud-table td.admin-crud-table__actions > a.btn,
+.admin-crud-table td.admin-crud-table__actions > .admin-crud-table__action-form,
+.admin-crud-table td.admin-crud-table__actions > .admin-crud-table__action-form > button.btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  padding: 6px 12px !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  font-size: .78rem !important;
+  line-height: 1.2 !important;
+}
+.admin-crud-table td.admin-crud-table__actions > .admin-crud-table__action-form {
+  padding: 0 !important;
+  margin-left: 6px !important;
+}
+.admin-crud-table td.admin-crud-table__actions > a.btn + a.btn {
+  margin-left: 6px !important;
+}
