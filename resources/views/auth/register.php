@@ -2,7 +2,7 @@
 $values = is_array($values ?? null) ? $values : [];
 $manifest = is_array($theme['manifest'] ?? null) ? $theme['manifest'] : [];
 $authUi = is_array($manifest['auth'] ?? null) ? $manifest['auth'] : [];
-$isDefaultTheme = (string) ($theme['key'] ?? '') === 'default';
+$isDefaultTheme = false;
 $layout = $isDefaultTheme ? 'split' : (in_array(($authUi['layout'] ?? null), ['centered','split'], true) ? (string) $authUi['layout'] : 'centered');
 $visual = $isDefaultTheme ? 'network' : (in_array(($authUi['visual'] ?? null), ['minimal','network','artwork'], true) ? (string) $authUi['visual'] : 'minimal');
 $showBrand = $isDefaultTheme || ($authUi['show_brand_panel'] ?? false) === true;

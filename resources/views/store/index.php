@@ -50,7 +50,7 @@ $hasCatalogFilters = $filters['q'] !== ''
     || $filters['featured'] !== 'all'
     || $filters['sort'] !== 'featured';
 $hasCatalogFilters = $hasCatalogFilters || $filters['price_min'] !== '' || $filters['price_max'] !== '';
-$isDefaultStoreTheme = (string) ($theme['key'] ?? '') === 'default';
+$isDefaultStoreTheme = false;
 ?>
 <section class="content-shell store-v2" data-category-nav="<?= htmlspecialchars($categoryNav, ENT_QUOTES, 'UTF-8') ?>" style="--store-artwork-ratio:<?= $ratioCss ?>;--store-desktop-columns:<?= $columns ?>">
   <?= $this->render('components.ui.page-hero', [
@@ -92,7 +92,7 @@ $isDefaultStoreTheme = (string) ($theme['key'] ?? '') === 'default';
       </nav>
     <?php endif; ?>
 
-    <?php if ($categories !== [] && ($categoryNav !== 'sidebar' || (string) ($theme['key'] ?? '') === 'default')): ?>
+    <?php if ($categories !== [] && $categoryNav !== 'sidebar'): ?>
       <nav class="store-category-chips" aria-label="Mağaza kategorilerine hızlı erişim">
         <a class="<?= $activeCategoryId === 0 ? 'is-active' : '' ?>" href="<?= htmlspecialchars($catalogLink('/magaza'), ENT_QUOTES, 'UTF-8') ?>"<?= $activeCategoryId === 0 ? ' aria-current="page"' : '' ?>>Tümü</a>
         <?php foreach ($categories as $category): $active=(int)$category['id']===$activeCategoryId; ?>

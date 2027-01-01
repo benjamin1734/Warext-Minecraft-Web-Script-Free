@@ -77,17 +77,7 @@ $memberShellPrefixes = [
 ];
 $isMemberPaymentFlow = is_string($currentPath ?? null)
     && (preg_match('#^/siparisler/\d+/odeme(?:/[^/]+)?$#', $currentPath) === 1 || str_starts_with($currentPath, '/odemeler/'));
-$showMemberSidebar = !$isMemberPaymentFlow
-    && ($theme['key'] ?? '') === 'default'
-    && empty($theme['is_preview'])
-    && is_array($shellUser ?? null)
-    && is_string($currentPath ?? null)
-    && $currentPath !== '/'
-    && array_reduce(
-        $memberShellPrefixes,
-        static fn(bool $matched, string $prefix): bool => $matched || $currentPath === $prefix || str_starts_with($currentPath, $prefix . '/'),
-        false
-    );
+$showMemberSidebar = false;
 $showMemberAppShell = false;
 $memberAppShellMode = 'profile';
 if (is_string($currentPath ?? null) && (

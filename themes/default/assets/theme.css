@@ -61,3 +61,13 @@ html[data-theme="default"][data-theme-mode="dark"] main .home-server-ip > .conta
   color: #f2f5f8 !important;
   box-shadow: 0 1px 3px rgb(0 0 0 / 20%) !important;
 }
+/* Release 1.2.2: Ensure dark-mode breadcrumb readability on inner pages */
+html[data-theme="default"][data-theme-mode="dark"] main :is(.ui-breadcrumbs, .breadcrumbs) {
+  color: #b9c5d1 !important;
+}
+html[data-theme="default"][data-theme-mode="dark"] main :is(.ui-breadcrumbs a, .breadcrumbs a) {
+  color: #82c8ff !important;
+}
+html[data-theme="default"][data-theme-mode="dark"] main :is(.ui-breadcrumbs [aria-current], .breadcrumbs [aria-current], .ui-breadcrumbs span:last-child) {
+  color: #eef4fa !important;
+}
