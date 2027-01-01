@@ -19,7 +19,7 @@ final class AdminOperationsService
         'social' => ['discord_url', 'discord_guild_id', 'facebook_url', 'twitter_url', 'youtube_url', 'instagram_url', 'tiktok_url'],
         'security' => ['login_max_attempts', 'login_window_seconds', 'remember_days'],
         'cloudflare' => ['trusted_proxy_cidrs'],
-        'appearance' => ['site_name', 'brand_short', 'tagline', 'logo_url', 'logo_light_url', 'logo_dark_url', 'favicon_url', 'server_icon_url', 'hero_title', 'hero_text'],
+        'appearance' => ['site_name', 'brand_short', 'tagline', 'logo_url', 'favicon_url', 'server_icon_url', 'hero_title', 'hero_text'],
         'minecraft' => ['status_label'],
         'store' => ['tax_rate_percent'],
         'admin' => ['dashboard_recent_limit', 'log_view_limit'],
@@ -677,7 +677,7 @@ final class AdminOperationsService
 
     private function validateSetting(string $group, string $key, string $value): void
     {
-        if ($group === 'appearance' && in_array($key, ['logo_url', 'logo_light_url', 'logo_dark_url', 'favicon_url', 'server_icon_url'], true)) {
+        if ($group === 'appearance' && in_array($key, ['logo_url', 'favicon_url', 'server_icon_url'], true)) {
             if ($value !== '') {
                 if (mb_strlen($value) > 500 || str_contains($value, '..') || str_contains($value, "\0")) {
                     throw new \InvalidArgumentException('Görsel yolu geçersiz.');

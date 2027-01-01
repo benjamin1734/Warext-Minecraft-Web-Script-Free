@@ -464,4 +464,12 @@ body.admin-v3-body {
 .admin-form-grid[hidden] {
   display: none !important;
 }
+.admin-media-field-group {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.admin-settings-v3__fields {
+  align-items: start;
+}
 

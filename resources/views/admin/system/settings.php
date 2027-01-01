@@ -7,7 +7,7 @@ $keyLabels=[
   'enabled'=>'Etkin','email_verification'=>'E-posta doğrulama','terms_required'=>'Koşullar zorunlu',
   'login_max_attempts'=>'Maksimum giriş denemesi','login_window_seconds'=>'Giriş pencere süresi','remember_days'=>'Beni hatırla günü',
   'site_name'=>'Tam site adı','brand_short'=>'Kısa marka adı','tagline'=>'Site sloganı (alt bilgi & SEO)',
-  'logo_url'=>'Genel site logosu (%logo%)','logo_light_url'=>'Açık mod logosu (%logo_light%)','logo_dark_url'=>'Koyu mod logosu (%logo_dark%)',
+  'logo_url'=>'Site logosu (%logo%)',
   'favicon_url'=>'Site simgesi / Favicon (%favicon%)','server_icon_url'=>'Sunucu kutusu logosu',
   'hero_title'=>'Hero başlığı','hero_text'=>'Hero metni',
   'status_label'=>'Sunucu durum etiketi','dashboard_recent_limit'=>'Dashboard son kayıt limiti','log_view_limit'=>'Log görüntüleme limiti',
@@ -53,9 +53,9 @@ $adminPermissions=is_array($adminPermissions??null)?$adminPermissions:[];
           <summary class="admin-workspace-disclosure__summary"><span><strong><?= htmlspecialchars($groupLabels[(string)$group]??(string)$group,ENT_QUOTES,'UTF-8') ?></strong><small><?= count($values) ?> ayar</small></span><span class="admin-workspace-disclosure__meta">Ayarları Aç</span></summary>
           <div class="admin-settings-v3__fields">
             <?php if($group==='appearance'): ?>
-              <p class="muted" style="grid-column:1/-1;margin:0 0 4px;">Buradaki site adı, logo ve favicon ayarları <strong>tüm temalardan bağımsız</strong> olarak sistem genelinde kullanılır. Tema ve özel sayfalarda <code>%logo%</code>, <code>%logo_light%</code>, <code>%logo_dark%</code>, <code>%favicon%</code>, <code>%site_name%</code>, <code>%brand_short%</code>, <code>%tagline%</code>, <code>%server_ip%</code> ve <code>%server_name%</code> yer tutucularını kullanabilirsin.</p>
+              <p class="muted" style="grid-column:1/-1;margin:0 0 4px;">Buradaki site adı, logo ve favicon ayarları <strong>tüm temalardan bağımsız</strong> olarak sistem genelinde kullanılır. Tema ve özel sayfalarda <code>%logo%</code>, <code>%favicon%</code>, <code>%site_name%</code>, <code>%brand_short%</code>, <code>%tagline%</code>, <code>%server_ip%</code> ve <code>%server_name%</code> yer tutucularını kullanabilirsin.</p>
             <?php endif; ?>
-            <?php $mediaKeys=['logo_url'=>'Genel logo — özel açık/koyu logo girilmezse varsayılan olarak kullanılır. Sürükle-bırak ile yükleyebilirsin.','logo_light_url'=>'Açık tema üst menü ve alt bilgide gösterilen logo.','logo_dark_url'=>'Koyu tema üst menü ve alt bilgide gösterilen logo.','favicon_url'=>'Tarayıcı sekmesi ikonu ve webmanifest simgesi (%favicon%).','server_icon_url'=>'Karşılama/sunucu durum kartında görünen simge.']; ?>
+            <?php $mediaKeys=['logo_url'=>'Site üst menüsü, alt bilgi ve yönetim panelinde kullanılacak tek logo. Sürükle-bırak ile yükleyebilirsin.','favicon_url'=>'Tarayıcı sekmesi ikonu ve webmanifest simgesi (%favicon%).','server_icon_url'=>'Karşılama/sunucu durum kartında görünen simge.']; ?>
             <?php foreach($values as $key=>$value): ?>
               <?php if($group==='appearance'&&isset($mediaKeys[(string)$key])): ?>
                 <?= $this->render('components.admin.media-field',['name'=>(string)$group.'__'.(string)$key,'label'=>$keyLabels[(string)$key]??(string)$key,'value'=>(string)$value,'help'=>$mediaKeys[(string)$key]]) ?>

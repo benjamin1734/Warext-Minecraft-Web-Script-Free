@@ -23,12 +23,7 @@ $footerSiteName = trim((string) ($siteName ?? ''));
   <div class="ui-container site-footer-v3__grid site-footer-v3__grid--<?= $footerColumns ?>">
     <section class="site-footer-v3__brand">
       <a class="site-footer-v3__logo" href="/" aria-label="<?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?> ana sayfa">
-        <?php if ($footerLogoLight !== '' || $footerLogoDark !== ''): ?>
-          <span class="site-footer-v3__brand-logos" aria-hidden="true">
-            <?php if ($footerLogoLight !== ''): ?><img class="site-footer-v3__brand-image site-footer-v3__brand-image--light" src="<?= htmlspecialchars($footerLogoLight, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/brand/warext-server-logo-v1.png';"><?php endif; ?>
-            <?php if ($footerLogoDark !== ''): ?><img class="site-footer-v3__brand-image site-footer-v3__brand-image--dark" src="<?= htmlspecialchars($footerLogoDark, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/brand/warext-server-logo-v1.png';"><?php endif; ?>
-          </span>
-        <?php else: ?><span class="site-footer-v3__brand-logos" aria-hidden="true"><img class="site-footer-v3__brand-image" src="<?= htmlspecialchars($footerLogoDefault, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async"></span><?php endif; ?>
+        <span class="site-footer-v3__brand-logos" aria-hidden="true"><img class="site-footer-v3__brand-image" src="<?= htmlspecialchars($footerLogoDefault, ENT_QUOTES, 'UTF-8') ?>" alt="" width="56" height="48" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/brand/warext-server-logo-v1.png';"></span>
         <span><strong><?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></strong><small><?= htmlspecialchars($footerTagline, ENT_QUOTES, 'UTF-8') ?></small></span>
       </a>
       <?php if ($showServerFooter && is_array($serverStatus ?? null)): ?>

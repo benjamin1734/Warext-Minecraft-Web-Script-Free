@@ -174,14 +174,14 @@ final class ShellContext
             $siteTagline = trim((string) (($theme['studio_settings']['branding.tagline'] ?? '') ?: '')) ?: 'Minecraft topluluğunun merkezi';
         }
         $brandLogo = self::safeWebAssetUrl($this->settings->get('appearance', 'logo_url'))
-            ?? self::safeWebAssetUrl(is_string($themeBranding['logo'] ?? null) ? $themeBranding['logo'] : null);
-        $brandLogoLight = self::safeWebAssetUrl($this->settings->get('appearance', 'logo_light_url'))
-            ?? self::safeWebAssetUrl(is_string($themeBranding['logo_light'] ?? null) ? $themeBranding['logo_light'] : null)
-            ?? $brandLogo;
-        $brandLogoDark = self::safeWebAssetUrl($this->settings->get('appearance', 'logo_dark_url'))
+            ?? self::safeWebAssetUrl($this->settings->get('appearance', 'logo_dark_url'))
+            ?? self::safeWebAssetUrl($this->settings->get('appearance', 'logo_light_url'))
+            ?? self::safeWebAssetUrl(is_string($themeBranding['logo'] ?? null) ? $themeBranding['logo'] : null)
             ?? self::safeWebAssetUrl(is_string($themeBranding['logo_dark'] ?? null) ? $themeBranding['logo_dark'] : null)
-            ?? $brandLogo;
-        $brandLogoDefault = $brandLogo ?? $brandLogoDark ?? $brandLogoLight ?? $defaultFallbackLogo;
+            ?? self::safeWebAssetUrl(is_string($themeBranding['logo_light'] ?? null) ? $themeBranding['logo_light'] : null);
+        $brandLogoLight = $brandLogo;
+        $brandLogoDark = $brandLogo;
+        $brandLogoDefault = $brandLogo ?? $defaultFallbackLogo;
         $siteFavicon = self::safeWebAssetUrl($this->settings->get('appearance', 'favicon_url'))
             ?? self::safeWebAssetUrl(is_string($themeBranding['favicon'] ?? null) ? $themeBranding['favicon'] : null)
             ?? $brandLogoDefault;
@@ -192,15 +192,15 @@ final class ShellContext
             'brand_short' => $brandShort,
             'tagline' => $siteTagline,
             'logo' => $brandLogoDefault,
-            'logo_light' => $brandLogoLight ?? $brandLogoDefault,
-            'logo_dark' => $brandLogoDark ?? $brandLogoDefault,
+            'logo_light' => $brandLogoDefault,
+            'logo_dark' => $brandLogoDefault,
             'favicon' => $siteFavicon,
             'server_icon' => $serverIconUrl,
         ];
         $systemTokens = [
             '%logo%' => $brandLogoDefault,
-            '%logo_light%' => $brandLogoLight ?? $brandLogoDefault,
-            '%logo_dark%' => $brandLogoDark ?? $brandLogoDefault,
+            '%logo_light%' => $brandLogoDefault,
+            '%logo_dark%' => $brandLogoDefault,
             '%favicon%' => $siteFavicon,
             '%site_name%' => $siteName,
             '%brand_short%' => $brandShort,

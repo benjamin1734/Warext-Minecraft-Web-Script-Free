@@ -21,13 +21,6 @@ $brandLogoDefault = is_string($brandLogoDefault ?? null) && trim($brandLogoDefau
     ? trim($brandLogoDefault) : '/assets/brand/warext-server-logo-v1.png';
 ?>
 <a class="<?= htmlspecialchars($brandClass, ENT_QUOTES, 'UTF-8') ?>" href="/" aria-label="<?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?> ana sayfa" data-logo-variant="<?= htmlspecialchars($logoVariant, ENT_QUOTES, 'UTF-8') ?>">
-  <?php if ($logoVariant !== 'text' && ($brandLogoLight !== null || $brandLogoDark !== null)): ?>
-    <span class="brand-logo-pair" aria-hidden="true">
-      <?php if ($brandLogoLight !== null): ?><img class="brand-logo brand-logo--light" src="<?= htmlspecialchars($brandLogoLight, ENT_QUOTES, 'UTF-8') ?>" alt="" width="150" height="40"><?php endif; ?>
-      <?php if ($brandLogoDark !== null): ?><img class="brand-logo brand-logo--dark" src="<?= htmlspecialchars($brandLogoDark, ENT_QUOTES, 'UTF-8') ?>" alt="" width="150" height="40"><?php endif; ?>
-    </span>
-  <?php else: ?>
-    <span class="<?= htmlspecialchars($brandMarkClass, ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"><img class="brand-mark-image" src="<?= htmlspecialchars($brandLogoDefault, ENT_QUOTES, 'UTF-8') ?>" alt="" width="38" height="38"></span>
-  <?php endif; ?>
+  <span class="<?= htmlspecialchars($brandMarkClass, ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"><img class="brand-mark-image" src="<?= htmlspecialchars($brandLogoDefault, ENT_QUOTES, 'UTF-8') ?>" alt="" width="38" height="38"></span>
   <span class="<?= htmlspecialchars($brandTextClass, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $brandShort, ENT_QUOTES, 'UTF-8') ?></span>
 </a>
