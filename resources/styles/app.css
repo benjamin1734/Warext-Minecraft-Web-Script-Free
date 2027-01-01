@@ -55,3 +55,8 @@
 @media(max-width:760px){.store-product-assurances{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media(max-width:640px){.store-product-actions>.store-buy-box{grid-template-columns:auto minmax(0,1fr)}.store-product-actions>.store-buy-box>label{grid-column:1/-1;grid-row:1}.store-product-actions>.store-buy-box>.store-product-qty-stepper{grid-column:1;grid-row:2}.store-product-actions>.store-buy-box>button[type="submit"]{grid-column:2;grid-row:2}}
 .store-v2 .store-product-card__footer{flex-wrap:wrap;align-items:center;gap:.65rem}
+
+/* 1.1.731 / 1.0.60 stepper grid reset + hero play widget */
+.store-product-actions>.store-buy-box>.store-product-qty-stepper>button,.store-product-actions>.store-buy-box>.store-product-qty-stepper>input{grid-column:auto!important;grid-row:auto!important}
+.global-page-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.global-page-hero__play-widget{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}

@@ -234,6 +234,22 @@ $globalHeroServerState = is_array($serverStatus ?? null) ? (string) ($serverStat
 if (!in_array($globalHeroServerState, ['online', 'offline', 'unknown'], true)) $globalHeroServerState = 'unknown';
 $globalHeroServerAddress = is_array($serverStatus ?? null) && is_string($serverStatus['address'] ?? null)
     ? trim((string) $serverStatus['address']) : '';
+$globalHeroServerVersion = is_string($serverVersion ?? null) && trim($serverVersion) !== ''
+    ? trim($serverVersion)
+    : (is_array($serverStatus ?? null) && is_string($serverStatus['version'] ?? null) ? trim((string) $serverStatus['version']) : '');
+$globalHeroOnlinePlayers = is_array($serverStatus ?? null) && is_numeric($serverStatus['online_players'] ?? null)
+    ? max(0, (int) $serverStatus['online_players'])
+    : null;
+$globalHeroMaxPlayers = is_array($serverStatus ?? null) && is_numeric($serverStatus['max_players'] ?? null)
+    ? max(0, (int) $serverStatus['max_players'])
+    : null;
+$globalHeroStatusText = $globalHeroServerState === 'online'
+    ? ($globalHeroOnlinePlayers !== null
+        ? ($globalHeroMaxPlayers !== null && $globalHeroMaxPlayers > 0
+            ? $globalHeroOnlinePlayers . ' / ' . $globalHeroMaxPlayers . ' Çevrimiçi'
+            : $globalHeroOnlinePlayers . ' Aktif Oyuncu')
+        : 'Çevrimiçi')
+    : 'Çevrimdışı';
 ?>
 <?php if ($showGlobalPageHero && $globalHeroSlides !== []): ?>
 <section class="global-page-hero" aria-label="<?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?>" data-global-hero data-interval="<?= $globalHeroInterval ?>">
@@ -249,7 +265,22 @@ $globalHeroServerAddress = is_array($serverStatus ?? null) && is_string($serverS
               <?php endif; ?>
               <?php if (($currentPath ?? '/') === '/'): ?><h1 class="global-page-hero__title"><?= htmlspecialchars($slide['title'], ENT_QUOTES, 'UTF-8') ?></h1><?php else: ?><h2 class="global-page-hero__title"><?= htmlspecialchars($slide['title'], ENT_QUOTES, 'UTF-8') ?></h2><?php endif; ?>
               <p><?= htmlspecialchars($slide['subtitle'], ENT_QUOTES, 'UTF-8') ?></p>
-              <?php if ($slide['cta_label'] !== '' && $slide['cta_url'] !== ''): ?><a class="ui-button ui-button--primary" href="<?= htmlspecialchars($slide['cta_url'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($slide['cta_label'], ENT_QUOTES, 'UTF-8') ?> <?= $this->render('components.ui.icon', ['name' => 'arrow-right']) ?></a><?php endif; ?>
+              <div class="global-page-hero__actions">
+                <?php if ($slide['cta_label'] !== '' && $slide['cta_url'] !== ''): ?><a class="ui-button ui-button--primary" href="<?= htmlspecialchars($slide['cta_url'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($slide['cta_label'], ENT_QUOTES, 'UTF-8') ?> <?= $this->render('components.ui.icon', ['name' => 'arrow-right']) ?></a><?php endif; ?>
+                <div class="global-page-hero__play-widget">
+                  <button type="button" class="global-page-hero__play-btn"<?php if ($globalHeroServerAddress !== ''): ?> data-copy-ip="<?= htmlspecialchars($globalHeroServerAddress, ENT_QUOTES, 'UTF-8') ?>" data-copy-label="Hemen Oyna"<?php endif; ?>>
+                    <span class="global-page-hero__play-copy-wrap">
+                      <strong>Hemen Oyna</strong>
+                      <small data-copy-text><?= htmlspecialchars($globalHeroServerAddress !== '' ? $globalHeroServerAddress : 'IP Ayarlanmadı', ENT_QUOTES, 'UTF-8') ?></small>
+                    </span>
+                    <span class="global-page-hero__play-icon" aria-hidden="true"><?= $this->render('components.ui.icon', ['name' => 'copy']) ?></span>
+                  </button>
+                  <div class="global-page-hero__play-meta">
+                    <?php if ($globalHeroServerVersion !== ''): ?><span class="global-page-hero__play-version"><?= htmlspecialchars($globalHeroServerVersion, ENT_QUOTES, 'UTF-8') ?></span><?php endif; ?>
+                    <span class="global-page-hero__play-status" data-state="<?= htmlspecialchars($globalHeroServerState, ENT_QUOTES, 'UTF-8') ?>"><i aria-hidden="true"></i><?= htmlspecialchars($globalHeroStatusText, ENT_QUOTES, 'UTF-8') ?></span>
+                  </div>
+                </div>
+              </div>
             </div>
             <?php if ($globalHeroServerAddress !== '' && \Warext\MinecraftWeb\Support\StudioText::enabled($theme, 'global_hero.show_server')): ?>
             <aside class="global-page-hero__server" aria-label="<?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme, 'global_hero.server_label', 'Sunucu durumu'), ENT_QUOTES, 'UTF-8') ?>">
@@ -267,9 +298,9 @@ $globalHeroServerAddress = is_array($serverStatus ?? null) && is_string($serverS
     </div>
     <?php if (count($globalHeroSlides) > 1): ?>
       <div class="global-page-hero__controls" aria-label="Karşılama slaytları">
-        <button type="button" data-global-hero-prev aria-label="Önceki slayt">‹</button>
+        <button type="button" data-global-hero-prev aria-label="Önceki slayt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div><?php foreach ($globalHeroSlides as $slideIndex => $_slide): ?><button type="button" data-global-hero-dot="<?= $slideIndex ?>" aria-label="<?= $slideIndex + 1 ?>. slaytı göster" aria-current="<?= $slideIndex === 0 ? 'true' : 'false' ?>"></button><?php endforeach; ?></div>
-        <button type="button" data-global-hero-next aria-label="Sonraki slayt">›</button>
+        <button type="button" data-global-hero-next aria-label="Sonraki slayt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
     <?php endif; ?>
   </section>

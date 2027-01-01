@@ -203,11 +203,10 @@ final class StoreProductController
         if ($category === null || ((int)($category['server_id'] ?? 0) > 0 && (int)$category['server_id'] !== $serverId)) {
             throw new \InvalidArgumentException('Seçilen kategori ürünün sunucusuna bağlı olmalı.');
         }
-        $command = trim((string)($input['console_command'] ?? ''));
-        if ($command === '' || strlen($command) > 1000 || !str_contains($command, '%player%')
-            || preg_match('/[;\x00-\x1f\x7f]/', $command) === 1
-            || preg_match('/%(?!player%)[a-z_]+%/i', $command) === 1) {
-            throw new \InvalidArgumentException('Komutta %player% kullanın; tek ve geçerli bir komut yazın.');
+        $command = ltrim(trim((string)($input['console_command'] ?? '')), '/');
+        if ($command === '' || strlen($command) > 1000
+            || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', $command) === 1) {
+            throw new \InvalidArgumentException('Geçerli bir konsol komutu yazın (en fazla 1000 karakter).');
         }
     }
 

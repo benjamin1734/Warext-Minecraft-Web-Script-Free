@@ -244,6 +244,13 @@ $assert(str_contains($commerceCss, '.store-product-assurances') && str_contains(
 $assert(str_contains($defaultThemeCss, '.store-delivery-help{border-color:#46515d!important') && str_contains($defaultThemeCss, 'a.btn:not(.btn-primary)'), 'Free default theme CSS dark-styles delivery help and secondary buttons');
 $assert(str_contains($adminEnhCss, 'width: 196px !important;') && str_contains($adminEnhCss, '.admin-crud-table__action-form'), 'Free admin enhancements CSS keeps edit and delete action buttons side-by-side');
 $assert(!is_file($basePath . '/resources/views/components/vip-compare-table.php'), 'Free excludes Pro VIP comparison table partial');
+$assert(str_contains($commerceCss, 'grid-column:auto!important;grid-row:auto!important'), 'Free built commerce CSS resets stepper child grid placement');
+$assert(!str_contains($contentViewSrc, '<nav class="admin-content-hub"'), 'Free content admin removes redundant top hub tabs');
+$prodCtrlSrc = (string) file_get_contents($basePath . '/app/Controllers/Admin/StoreProductController.php');
+$assert(!str_contains($prodCtrlSrc, '!str_contains($command, \'%player%\')'), 'Free StoreProductController allows commands without %player%');
+$opsSvcSrc = (string) file_get_contents($basePath . '/app/Services/Admin/AdminOperationsService.php');
+$publicLayoutSrc = (string) file_get_contents($basePath . '/resources/views/layouts/public.php');
+$assert(str_contains($opsSvcSrc, "'server_ip'") && str_contains($opsSvcSrc, "'server_version'") && str_contains($publicLayoutSrc, 'Hemen Oyna') && str_contains($publicLayoutSrc, 'global-page-hero__play-status'), 'Free system appearance settings expose server IP/version and hero renders Hemen Oyna status widget');
 
 printf("Tests: %d passed, %d failed\n", $passed, $failed);
 exit($failed === 0 ? 0 : 1);

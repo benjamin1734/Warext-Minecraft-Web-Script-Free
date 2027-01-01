@@ -42,6 +42,8 @@ $keyLabels = [
     'site_name' => 'Tam site adı',
     'brand_short' => 'Kısa marka adı',
     'tagline' => 'Site sloganı (alt bilgi & SEO)',
+    'server_ip' => 'Sunucu IP adresi (%server_ip%)',
+    'server_version' => 'Sunucu sürüm aralığı (%server_version%)',
     'logo_url' => 'Site logosu (%logo%)',
     'favicon_url' => 'Site simgesi / Favicon (%favicon%)',
     'server_icon_url' => 'Sunucu kutusu logosu',
@@ -198,7 +200,15 @@ $activeTab = in_array($requestedTab, $validTabs, true) ? $requestedTab : (isset(
                   'label' => $keyLabels[$key] ?? $key,
                   'value' => (string) $value,
               ];
-              if ($group === 'store' && $key === 'tax_rate_percent') {
+              if ($group === 'appearance' && $key === 'server_ip') {
+                  $field['type'] = 'text';
+                  $field['placeholder'] = 'play.sunucun.com';
+                  $field['help'] = 'Slider alanındaki "Hemen Oyna" kopyalama düğmesinde ve %server_ip% yer tutucusunda gösterilir.';
+              } elseif ($group === 'appearance' && $key === 'server_version') {
+                  $field['type'] = 'text';
+                  $field['placeholder'] = '1.16.5 - 1.21.4';
+                  $field['help'] = '"Hemen Oyna" bölümünün yanında sunucu sürüm aralığı olarak görünür (%server_version%).';
+              } elseif ($group === 'store' && $key === 'tax_rate_percent') {
                   $field['type'] = 'number';
                   $field['min'] = 0;
                   $field['max'] = 100;
@@ -280,7 +290,7 @@ $activeTab = in_array($requestedTab, $validTabs, true) ? $requestedTab : (isset(
             <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
 
             <?php if ($isAppearance): ?>
-              <p class="notice" style="margin:0 0 14px;">Bu ayarlar <strong>tüm temalardan bağımsız</strong> olarak sistem genelinde geçerlidir. Tema görünümlerinde ve özel sayfalarda <code>%logo%</code>, <code>%favicon%</code>, <code>%site_name%</code>, <code>%brand_short%</code>, <code>%tagline%</code>, <code>%server_ip%</code> ve <code>%server_name%</code> yer tutucularını kullanabilirsin.</p>
+              <p class="notice" style="margin:0 0 14px;">Bu ayarlar <strong>tüm temalardan bağımsız</strong> olarak sistem genelinde geçerlidir. Tema görünümlerinde ve özel sayfalarda <code>%logo%</code>, <code>%favicon%</code>, <code>%site_name%</code>, <code>%brand_short%</code>, <code>%tagline%</code>, <code>%server_ip%</code>, <code>%server_version%</code> ve <code>%server_name%</code> yer tutucularını kullanabilirsin.</p>
               <div class="admin-settings-v3__fields">
                 <?php foreach ($values as $key => $value): if (isset($mediaKeys[(string) $key])) continue; ?>
                   <?= $this->render('components.admin.form-field', $buildField((string) $group, (string) $key, $value)) ?>

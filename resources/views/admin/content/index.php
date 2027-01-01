@@ -119,16 +119,6 @@ $showComments = $contentArea === '' || $contentArea === 'comments';
     <a class="btn" href="/haberler"><?= $this->render('components.ui.icon', ['name' => 'external-link']) ?> Haberleri Aç</a>
   </header>
 
-  <nav class="admin-content-hub" aria-label="İçerik bölümleri">
-    <a href="/admin/content" class="btn<?= $contentArea === '' ? ' btn-primary' : '' ?>">Genel bakış</a>
-    <a href="/admin/content?area=categories" class="btn<?= $contentArea === 'categories' ? ' btn-primary' : '' ?>">Kategoriler (<?= count($categoryRows) ?>)</a>
-    <a href="/admin/content?area=posts" class="btn<?= $contentArea === 'posts' ? ' btn-primary' : '' ?>">Haberler (<?= count($postRows) ?>)</a>
-    <a href="/admin/content?area=pages" class="btn<?= $contentArea === 'pages' ? ' btn-primary' : '' ?>">Sayfalar (<?= count($pageRows) ?>)</a>
-    <a href="/admin/content?area=announcements" class="btn<?= $contentArea === 'announcements' ? ' btn-primary' : '' ?>">Duyurular (<?= count($announcementRows) ?>)</a>
-    <a href="/admin/content?area=tags" class="btn<?= $contentArea === 'tags' ? ' btn-primary' : '' ?>">Etiketler (<?= count($tags) ?>)</a>
-    <a href="/admin/content?area=comments" class="btn<?= $contentArea === 'comments' ? ' btn-primary' : '' ?>">Yorumlar (<?= count($comments) + count($announcementComments) ?>)</a>
-  </nav>
-
   <?php if ($contentArea === '' && $editType === ''): ?>
     <div class="admin-content-action" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
       <a class="btn btn-primary" href="/admin/content?area=posts&amp;action=create#content-post-editor">+ Yeni Haber Ekle</a>

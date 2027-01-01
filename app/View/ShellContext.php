@@ -127,6 +127,12 @@ final class ShellContext
             ? (string) $server['health_status']
             : 'unknown';
 
+        $configuredServerIp = trim((string) ($this->settings->get('appearance', 'server_ip', '') ?? ''));
+        $configuredServerVersion = trim((string) ($this->settings->get('appearance', 'server_version', '') ?? ''));
+        $resolvedPublicAddress = $configuredServerIp !== ''
+            ? $configuredServerIp
+            : ($server !== null ? ($server['public_address'] ?? $server['address'] ?? null) : null);
+
         $serverStatus = $server === null
             ? [
                 'state' => 'unknown',
@@ -134,7 +140,8 @@ final class ShellContext
                 'label' => 'Henüz public sunucu tanımlanmadı',
                 'latency_ms' => null,
                 'checked_at' => null,
-                'address' => null,
+                'address' => $resolvedPublicAddress,
+                'version' => $configuredServerVersion,
                 'online_players' => null,
                 'max_players' => null,
             ]
@@ -148,7 +155,8 @@ final class ShellContext
                 },
                 'latency_ms' => $serverLatency,
                 'checked_at' => $hasMeasuredServerHealth ? $serverCheckedAt : null,
-                'address' => $server['public_address'] ?? $server['address'] ?? null,
+                'address' => $resolvedPublicAddress,
+                'version' => $configuredServerVersion,
                 'online_players' => $serverHealthState === 'online' && is_numeric($server['online_players'] ?? null)
                     ? max(0, (int) $server['online_players'])
                     : null,
@@ -191,6 +199,8 @@ final class ShellContext
             'site_name' => $siteName,
             'brand_short' => $brandShort,
             'tagline' => $siteTagline,
+            'server_ip' => is_string($serverStatus['address'] ?? null) ? (string) $serverStatus['address'] : '',
+            'server_version' => $configuredServerVersion,
             'logo' => $brandLogoDefault,
             'logo_light' => $brandLogoDefault,
             'logo_dark' => $brandLogoDefault,
@@ -206,11 +216,14 @@ final class ShellContext
             '%brand_short%' => $brandShort,
             '%tagline%' => $siteTagline,
             '%server_ip%' => is_string($serverStatus['address'] ?? null) ? (string) $serverStatus['address'] : '',
+            '%server_version%' => $configuredServerVersion,
             '%server_name%' => (string) ($serverStatus['name'] ?? 'Minecraft'),
         ];
         $theme['system_tokens'] = $systemTokens;
 
         return [
+            'serverIp' => is_string($serverStatus['address'] ?? null) ? (string) $serverStatus['address'] : '',
+            'serverVersion' => $configuredServerVersion,
             'locale' => $locale,
             'availableLocales' => $this->locales->available(),
             't' => static fn(string $source): string => $translator->translate($source),

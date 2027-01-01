@@ -127,7 +127,8 @@ final class ThemeSdk
             '%site_name%' => self::firstNonEmpty([$brand['site_name'] ?? null, $contextOrTheme['siteName'] ?? null], 'Warext Minecraft'),
             '%brand_short%' => self::firstNonEmpty([$brand['brand_short'] ?? null, $contextOrTheme['brandShort'] ?? null], 'WAREXT'),
             '%tagline%' => self::firstNonEmpty([$brand['tagline'] ?? null, $contextOrTheme['siteTagline'] ?? null], 'Minecraft topluluğunun merkezi'),
-            '%server_ip%' => self::firstNonEmpty([$server['address'] ?? null], ''),
+            '%server_ip%' => self::firstNonEmpty([$brand['server_ip'] ?? null, $contextOrTheme['serverIp'] ?? null, $server['address'] ?? null], ''),
+            '%server_version%' => self::firstNonEmpty([$brand['server_version'] ?? null, $contextOrTheme['serverVersion'] ?? null, $server['version'] ?? null], ''),
             '%server_name%' => self::firstNonEmpty([$server['name'] ?? null], 'Minecraft'),
         ];
     }
