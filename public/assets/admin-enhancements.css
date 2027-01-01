@@ -15,7 +15,18 @@ html[data-admin-theme="dark"] .admin-v3-panel,
 html[data-admin-theme="dark"] .admin-crud-card,
 html[data-admin-theme="dark"] .admin-crud-panel,
 html[data-admin-theme="dark"] .admin-v3-topbar,
-html[data-admin-theme="dark"] .admin-section > section { background: var(--admin-surface); color: var(--admin-text); border-color: var(--admin-line); }
+html[data-admin-theme="dark"] .admin-section > section.card,
+html[data-admin-theme="dark"] .admin-section > section.admin-settings-tools,
+html[data-admin-theme="dark"] .admin-section > section.admin-security-panel,
+html[data-admin-theme="dark"] .admin-section > section.admin-community-meta { background: var(--admin-surface); color: var(--admin-text); border-color: var(--admin-line); }
+html[data-admin-theme="dark"] .theme-studio > section,
+html[data-admin-theme="dark"] .homepage-builder-v3 > section,
+html[data-admin-theme="dark"] .admin-health-v3__stats,
+html[data-admin-theme="dark"] .admin-support-v4__stats,
+html[data-admin-theme="dark"] .admin-community-profile {
+  background: transparent !important;
+  border-color: transparent !important;
+}
 html[data-admin-theme="dark"] input,
 html[data-admin-theme="dark"] select,
 html[data-admin-theme="dark"] textarea { color-scheme: dark; background: var(--admin-surface-soft); color: var(--admin-text); border-color: var(--admin-line); }
@@ -602,7 +613,33 @@ body.admin-v3-body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
+}
+.admin-settings-media-grid .admin-media-field-group {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-content: stretch;
+  gap: 10px;
+}
+.admin-settings-media-grid .admin-media-field {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: stretch;
+  gap: 8px;
+  margin: 0;
+}
+.admin-settings-media-grid .admin-media-field > small {
+  align-self: start;
+  line-height: 1.45;
+  margin: 0;
+}
+.admin-settings-media-grid .admin-media-field__preview {
+  height: 130px;
+  min-height: 130px;
+  max-height: 130px;
+}
+.admin-settings-media-grid .admin-image-upload {
+  margin-top: 0;
 }
 .admin-settings-panel__footer {
   display: flex;
@@ -627,3 +664,8 @@ body.admin-v3-body {
   }
 }
 
+
+.admin-v3-brand-mark:has(img) {
+  background: transparent !important;
+  border-color: transparent !important;
+}

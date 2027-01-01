@@ -375,3 +375,18 @@
   max-width:700px;
   grid-column:1/-1;
 }
+
+
+/* Remove backing fill/border/shadow behind uploaded navbar brand logos */
+:root[data-theme="default"] .site-brand .brand-mark.brand-mark--image,
+:root[data-theme="default"] .site-brand .brand-mark:has(.brand-mark-image),
+:root[data-theme="default"] .brand-mark.brand-mark--image,
+:root[data-theme="default"] .brand-mark:has(.brand-mark-image) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+:root[data-theme="default"] .brand-mark-image {
+  object-fit: contain !important;
+}

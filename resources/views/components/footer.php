@@ -82,7 +82,18 @@ $footerSiteName = trim((string) ($siteName ?? ''));
   </div>
   <div class="ui-container site-footer-v3__bottom">
     <span>© <?= date('Y') ?> <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></span>
-    <strong class="site-footer-credit">Bu site <a href="https://www.portfolio.warext.com/" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars(\Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t209ea96c3222', 'benjamin17'), ENT_QUOTES, 'UTF-8') ?></a> tarafından tasarlandı ve geliştirildi.</strong>
+    <?php
+      $footerCreditName = \Warext\MinecraftWeb\Support\StudioText::text($theme ?? [], 'copyextra5.t209ea96c3222', 'Warext Studios');
+      if (trim($footerCreditName) === '' || strcasecmp(trim($footerCreditName), 'benjamin17') === 0) {
+          $footerCreditName = 'Warext Studios';
+      }
+      $footerCreditLocale = strtolower((string) ($locale ?? $_COOKIE['warext_locale'] ?? 'tr'));
+    ?>
+    <?php if ($footerCreditLocale === 'tr'): ?>
+      <strong class="site-footer-credit">Bu site <a href="https://studios.warext.com" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars($footerCreditName, ENT_QUOTES, 'UTF-8') ?></a> tarafından tasarlandı ve geliştirildi.</strong>
+    <?php else: ?>
+      <strong class="site-footer-credit"><span>This site was designed and developed by</span> <a href="https://studios.warext.com" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars($footerCreditName, ENT_QUOTES, 'UTF-8') ?></a>.</strong>
+    <?php endif; ?>
     <?php if ($showCredit): ?><span>Warext Minecraft Web Script · Warext Studios</span><?php endif; ?>
   </div>
 </footer>

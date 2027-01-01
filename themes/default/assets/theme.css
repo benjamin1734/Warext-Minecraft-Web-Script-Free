@@ -110,3 +110,6 @@ html[data-theme="default"] .global-page-hero__slide.is-leaving {
 html[data-theme="default"] .global-page-hero[data-slide-dir="prev"] .global-page-hero__slide.is-leaving {
   transform: translate3d(28px, 0, 0) !important;
 }
+
+html[data-theme="default"] .brand-mark.brand-mark--image,html[data-theme="default"] .brand-mark:has(.brand-mark-image),.brand-mark.brand-mark--image,.brand-mark:has(.brand-mark-image){background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;}
+html[data-theme="default"] .brand-mark-image,.brand-mark-image{object-fit:contain!important;}

@@ -181,9 +181,15 @@ $schemaGroupKeys = array_map(static fn(array $g): string => (string) ($g['key'] 
 $assert(!in_array('branding', $schemaGroupKeys, true), 'Default theme schema delegates site branding to system settings');
 $adminEnhCss = (string) file_get_contents($basePath . '/public/assets/admin-enhancements.css');
 $assert(str_contains($adminEnhCss, '.admin-form-grid[hidden]'), 'Admin enhancements CSS enforces hidden attribute on form grids');
+$assert(!str_contains($adminEnhCss, '.admin-section > section {'), 'Admin enhancements CSS does not paint sharp box backgrounds on wrapper sections');
+$assert(str_contains($adminEnhCss, '.admin-settings-media-grid .admin-media-field'), 'Admin enhancements CSS aligns settings media upload columns vertically');
 $settingsViewSrc = (string) file_get_contents($basePath . '/resources/views/admin/system/settings.php');
 $assert(str_contains($settingsViewSrc, "'disabled'") && str_contains($settingsViewSrc, "'optional'") && str_contains($settingsViewSrc, "'required'"), 'Settings view uses valid enum options for email_verification');
 $assert(str_contains($settingsViewSrc, 'data-settings-tab') && str_contains($settingsViewSrc, 'data-settings-panel'), 'Settings view renders categorized tab workspace');
+$brandViewSrc = (string) file_get_contents($basePath . '/resources/views/components/navbar/brand.php');
+$footerViewSrc = (string) file_get_contents($basePath . '/resources/views/components/footer.php');
+$assert(str_contains($brandViewSrc, 'brand-mark--image'), 'Navbar brand logo uses transparent image wrapper class');
+$assert(str_contains($footerViewSrc, 'https://studios.warext.com') && str_contains($footerViewSrc, 'This site was designed and developed by') && str_contains($footerViewSrc, 'Warext Studios'), 'Footer credit links to studios.warext.com and localizes to English');
 
 printf("Tests: %d passed, %d failed\n", $passed, $failed);
 exit($failed === 0 ? 0 : 1);
