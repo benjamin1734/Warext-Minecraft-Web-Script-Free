@@ -27,6 +27,13 @@ foreach ($studioGroups as $studioGroup) {
     $studioFieldCount += count((array) ($studioGroup['settings'] ?? []));
 }
 $draftFieldCount = is_array($studio['draft'] ?? null) ? count($studio['draft']) : 0;
+$previewingTheme = null;
+foreach (($themes ?? []) as $themeRow) {
+    if (is_array($themeRow) && !empty($themeRow['preview'])) {
+        $previewingTheme = $themeRow;
+        break;
+    }
+}
 ?>
 
 <section class="admin-section theme-studio theme-studio-v3">
@@ -37,9 +44,12 @@ $draftFieldCount = is_array($studio['draft'] ?? null) ? count($studio['draft']) 
       <p>Tema paketlerini yönet, şemaya bağlı ayarları taslakta düzenle, site önizlemesini aç ve hazır olduğunda yayınla.</p>
     </div>
     <div class="theme-studio-hero__actions">
+      <?php if (is_array($previewingTheme)): ?>
+        <span class="theme-studio-preview-pill">Önizleme: <?= htmlspecialchars((string) ($previewingTheme['name'] ?? $previewingTheme['key'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+      <?php endif; ?>
       <form method="post" action="/admin/themes/preview/clear">
         <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
-        <button class="btn" type="submit"><?= $this->render('components.ui.icon',['name'=>'close']) ?> Önizlemeyi Kapat</button>
+        <button class="btn<?= is_array($previewingTheme) ? ' btn-danger-outline' : '' ?>" type="submit"<?= !is_array($previewingTheme) ? ' disabled title="Şu anda aktif bir tema önizlemesi yok"' : '' ?>><?= $this->render('components.ui.icon',['name'=>'close']) ?> Önizlemeyi Kapat</button>
       </form>
       <a class="btn" href="/" target="_blank" rel="noopener"><?= $this->render('components.ui.icon',['name'=>'external-link']) ?> Siteyi Aç</a>
     </div>
@@ -110,6 +120,12 @@ $draftFieldCount = is_array($studio['draft'] ?? null) ? count($studio['draft']) 
                   <button class="btn btn-primary" type="submit"<?= !$compatible ? ' disabled' : '' ?>>Aktif Yap</button>
                 </form>
               <?php endif; ?>
+              <?php if ($key !== 'default' && empty($item['current'])): ?>
+                <form method="post" action="/admin/themes/<?= rawurlencode($key) ?>/package/delete" data-confirm="Bu temayı kaldırmak istiyor musun?">
+                  <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
+                  <button class="btn btn-danger-outline" type="submit">Temayı Sil</button>
+                </form>
+              <?php endif; ?>
             </div>
           </div>
         </article>
@@ -143,21 +159,13 @@ $draftFieldCount = is_array($studio['draft'] ?? null) ? count($studio['draft']) 
           </nav>
         <?php endif; ?>
         <div class="theme-editor__side-actions">
-          <?php if (empty($selectedTheme['is_system'])): ?>
-            <details>
-              <summary>Paketi güncelle</summary>
-              <form method="post" action="/admin/themes/<?= rawurlencode($selectedKey) ?>/package/update" enctype="multipart/form-data">
-                <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
-                <input type="file" name="theme_zip" accept=".zip,application/zip" required>
-                <button class="btn" type="submit">ZIP ile Güncelle</button>
-              </form>
-            </details>
-            <form method="post" action="/admin/themes/<?= rawurlencode($selectedKey) ?>/package/delete" data-confirm="Bu üçüncü taraf tema paketini kaldırmak istiyor musun?">
+          <?php if ($selectedKey !== 'default'): ?>
+            <form method="post" action="/admin/themes/<?= rawurlencode($selectedKey) ?>/package/delete" data-confirm="Bu temayı kaldırmak istiyor musun?">
               <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
-              <button class="btn" type="submit"<?= !empty($selectedTheme['current']) ? ' disabled' : '' ?>>Temayı Kaldır</button>
+              <button class="btn btn-danger-outline" type="submit"<?= !empty($selectedTheme['current']) ? ' disabled' : '' ?>>Temayı Sil</button>
             </form>
           <?php else: ?>
-            <p class="muted">Sistem temaları core release ile güncellenir.</p>
+            <p class="muted">Varsayılan (Default) tema silinemez; core release ile güncellenir.</p>
           <?php endif; ?>
         </div>
       </aside>

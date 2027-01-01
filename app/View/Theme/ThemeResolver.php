@@ -53,6 +53,7 @@ final class ThemeResolver
             throw new \RuntimeException('Theme preview is unavailable.');
         }
         $this->preview->start($key);
+        $this->activeCache = null;
     }
 
     public function clearPreview(): void
@@ -61,6 +62,7 @@ final class ThemeResolver
             throw new \RuntimeException('Theme preview is unavailable.');
         }
         $this->preview->clear();
+        $this->activeCache = null;
     }
 
     public function invalidate(): void

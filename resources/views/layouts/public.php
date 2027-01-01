@@ -205,7 +205,7 @@ $bodyClassAttribute = $bodyClassNames === [] ? '' : ' class="' . htmlspecialchar
 <?php
 $hasThemeHomeOverride = is_array($theme['manifest']['view_overrides'] ?? null)
     && isset($theme['manifest']['view_overrides']['home']);
-$showGlobalPageHero = ($hasThemeHomeOverride || ($theme['key'] ?? '') === 'nameless-revamp')
+$showGlobalPageHero = ($hasThemeHomeOverride || in_array(($theme['key'] ?? ''), ['default', 'nameless-revamp'], true))
     && ($currentPath ?? '/') === '/'
     && empty($showMemberSidebar)
     && \Warext\MinecraftWeb\Support\StudioText::enabled($theme, 'global_hero.show');

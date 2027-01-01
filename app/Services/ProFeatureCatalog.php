@@ -30,6 +30,15 @@ final class ProFeatureCatalog
 
     public static function selectedName(string $key): ?string
     {
+        if ($key === 'global-vip') {
+            return 'Global VIP Sistemi';
+        }
+        if ($key === 'vip-features') {
+            return 'VIP Özellik ve Karşılaştırma Sistemi';
+        }
+        if ($key === 'vip-deliveries') {
+            return 'Global VIP Çoklu Sunucu Teslimatı';
+        }
         $aliases = [
             'daily-rewards' => 'rewards',
             'reward-definitions' => 'rewards',

@@ -15,6 +15,7 @@ $groupIcons = [
     'İçerik Yönetimi' => 'file-text',
     'Topluluk' => 'users',
     'Mağaza Sistemi' => 'package',
+    'VIP Sistemi' => 'trophy',
     'Minecraft' => 'server',
     'Bağlantılar' => 'external-link',
     'Güvenlik & Denetim' => 'shield',
@@ -46,6 +47,14 @@ $groups = [
         ['label'=>'Ödemeler','href'=>'/admin/payments','icon'=>'wallet','permission'=>'payments.view'],
         ['label'=>'Cüzdan','href'=>'/admin/wallet','icon'=>'wallet','permission'=>'wallet.view'],
         ['label'=>'Teslimatlar','href'=>'/admin/delivery','icon'=>'send','permission'=>'delivery.jobs.view'],
+    ],
+    'VIP Sistemi' => [
+        ['label'=>'VIP Listesi','href'=>'/pro?feature=global-vip','pro'=>true,'icon'=>'trophy','permission'=>'admin.access'],
+        ['label'=>'VIP Ekle','href'=>'/pro?feature=global-vip','pro'=>true,'icon'=>'plus','permission'=>'admin.access'],
+        ['label'=>'Özellik Listesi','href'=>'/pro?feature=vip-features','pro'=>true,'icon'=>'layers','permission'=>'admin.access'],
+        ['label'=>'Özellik Ekle','href'=>'/pro?feature=vip-features','pro'=>true,'icon'=>'plus','permission'=>'admin.access'],
+        ['label'=>'Global VIP Sistemi','href'=>'/pro?feature=global-vip','pro'=>true,'icon'=>'globe','permission'=>'admin.access'],
+        ['label'=>'VIP Teslimleri','href'=>'/pro?feature=vip-deliveries','pro'=>true,'icon'=>'send','permission'=>'admin.access'],
     ],
     'Minecraft' => [
         ['label'=>'Sunucular','href'=>'/admin/minecraft/servers','icon'=>'server','permission'=>'minecraft.servers.view'],
@@ -149,7 +158,7 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
   <title><?= htmlspecialchars($pageTitleText, ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) $siteName, ENT_QUOTES, 'UTF-8') ?></title>
   <link rel="stylesheet" href="/assets/app-admin.css?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app-admin.css') ?: 0)) ?>">
   <link rel="stylesheet" href="/assets/admin-workspace-fixes.css?v=686">
-  <link rel="stylesheet" href="/assets/admin-enhancements.css?v=1.0.48">
+  <link rel="stylesheet" href="/assets/admin-enhancements.css?v=1.0.49">
 </head>
 <body class="admin-body admin-v3-body">
 <a class="skip-link" href="#admin-content">İçeriğe geç</a>
@@ -256,9 +265,9 @@ $initial = mb_strtoupper(mb_substr($displayName, 0, 1));
 <script src="/assets/rich-editor-jodit.js?v=1" defer></script>
 <script src="/assets/app.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/app.js') ?: 0)) ?>" defer></script>
 <script src="/assets/admin-auto-slug.js?v=<?= rawurlencode((string) (@filemtime(dirname(__DIR__, 3) . '/public/assets/admin-auto-slug.js') ?: 0)) ?>" defer></script>
-<script src="/assets/admin-toast.js?v=1.0.48" defer></script>
-<script src="/assets/admin-media-upload.js?v=1.0.48" defer></script>
-<script src="/assets/admin-product-editor.js?v=1.0.48" defer></script>
-<script src="/assets/admin-enhancements.js?v=1.0.48" defer></script>
+<script src="/assets/admin-toast.js?v=1.0.49" defer></script>
+<script src="/assets/admin-media-upload.js?v=1.0.49" defer></script>
+<script src="/assets/admin-product-editor.js?v=1.0.49" defer></script>
+<script src="/assets/admin-enhancements.js?v=1.0.49" defer></script>
 </body>
 </html>

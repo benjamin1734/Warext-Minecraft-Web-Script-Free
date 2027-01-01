@@ -22,7 +22,7 @@ $actionUrl = ($actionUrlValue !== '' && str_starts_with($actionUrlValue, '/') &&
   <?php if ($actionLabel !== '' && $actionUrl !== null): ?><div class="ui-empty-state__action"><?= $this->render('components.ui.button', ['label' => $actionLabel, 'href' => $actionUrl, 'variant' => 'primary', 'icon' => 'arrow-right']) ?></div><?php endif; ?>
 </section>
 <?php else: ?>
-<div class="ui-alert ui-alert--<?= $variant ?>" role="<?= $variant === 'danger' ? 'alert' : 'status' ?>">
+<div class="ui-alert ui-alert--<?= $variant ?>" data-variant="<?= $variant ?>" role="<?= $variant === 'danger' ? 'alert' : 'status' ?>">
   <?= $this->render('components.ui.icon', ['name' => $variant === 'warning' || $variant === 'danger' ? 'warning' : ($variant === 'success' ? 'check' : 'info')]) ?>
   <div><?php if ($title !== ''): ?><strong><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></strong><?php endif; ?><?php if ($message !== ''): ?><div><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?></div>
 </div>

@@ -375,17 +375,25 @@ final class ThemePackageManager
     public function delete(string $themeKey, int $actorUserId): array
     {
         return $this->withLock(function () use ($themeKey, $actorUserId): array {
-            $row = $this->requireTheme($themeKey);
-            if ((int) $row['is_system'] === 1) {
-                throw new \InvalidArgumentException('System themes cannot be deleted.');
+            $themeKey = trim($themeKey);
+            if ($themeKey === '' || $themeKey === 'default') {
+                throw new \InvalidArgumentException('Varsayılan (Default) tema silinemez.');
+            }
+            if (preg_match('/^[a-z][a-z0-9-]{1,63}$/', $themeKey) !== 1) {
+                throw new \InvalidArgumentException('Theme key is invalid.');
             }
 
-            $active = $this->settings->get('appearance', 'theme', 'dark') ?? 'dark';
-            if ($active === $themeKey) {
-                throw new \InvalidArgumentException('Active theme cannot be deleted. Activate another theme first.');
-            }
-
+            $row = $this->themeRow($themeKey);
             $target = $this->themeTarget($themeKey);
+            if ($row === null && !is_dir($target)) {
+                throw new \InvalidArgumentException('Theme was not found.');
+            }
+
+            $active = $this->settings->get('appearance', 'theme', 'default') ?? 'default';
+            if ($active === $themeKey) {
+                throw new \InvalidArgumentException('Aktif tema silinemez. Önce başka bir temayı aktif yapın.');
+            }
+
             $manifest = null;
             if (is_dir($target)) {
                 try {
@@ -400,14 +408,14 @@ final class ThemePackageManager
                 $publicId,
                 $themeKey,
                 'delete',
-                (string) ($row['package_version'] ?? ''),
+                (string) ($row['package_version'] ?? ($manifest?->version ?? '')),
                 null,
                 null,
                 null,
                 $manifest?->toArray() ?? [
                     'key' => $themeKey,
-                    'name' => (string) $row['name'],
-                    'version' => (string) ($row['package_version'] ?? ''),
+                    'name' => (string) ($row['name'] ?? $manifest?->name ?? $themeKey),
+                    'version' => (string) ($row['package_version'] ?? ($manifest?->version ?? '')),
                 ],
                 is_dir($target) ? $this->checksumsForDirectory($target) : [],
                 is_dir($target) && $this->containsPhpViews($target),
@@ -428,21 +436,23 @@ final class ThemePackageManager
                     $moved = true;
                 }
 
-                $this->pdo->beginTransaction();
-                try {
-                    $statement = $this->pdo->prepare(
-                        'DELETE FROM themes WHERE theme_key = ? AND is_system = 0'
-                    );
-                    $statement->execute([$themeKey]);
-                    if ($statement->rowCount() !== 1) {
-                        throw new \RuntimeException('Theme database record could not be deleted.');
+                if ($row !== null) {
+                    $this->pdo->beginTransaction();
+                    try {
+                        $statement = $this->pdo->prepare(
+                            'DELETE FROM themes WHERE theme_key = ? AND theme_key <> ?'
+                        );
+                        $statement->execute([$themeKey, 'default']);
+                        if ($statement->rowCount() !== 1) {
+                            throw new \RuntimeException('Theme database record could not be deleted.');
+                        }
+                        $this->pdo->commit();
+                    } catch (\Throwable $exception) {
+                        if ($this->pdo->inTransaction()) {
+                            $this->pdo->rollBack();
+                        }
+                        throw $exception;
                     }
-                    $this->pdo->commit();
-                } catch (\Throwable $exception) {
-                    if ($this->pdo->inTransaction()) {
-                        $this->pdo->rollBack();
-                    }
-                    throw $exception;
                 }
 
                 $this->history->complete($historyId, $moved ? $backupPath : null);
@@ -451,7 +461,7 @@ final class ThemePackageManager
                 return [
                     'history_id' => $historyId,
                     'key' => $themeKey,
-                    'from_version' => (string) ($row['package_version'] ?? ''),
+                    'from_version' => (string) ($row['package_version'] ?? ($manifest?->version ?? '')),
                 ];
             } catch (\Throwable $exception) {
                 if ($this->pdo->inTransaction()) {

@@ -403,3 +403,61 @@ html[data-admin-theme="dark"] .admin-nav-accordion__items a.is-active { backgrou
 .admin-v3-body .badge-label,
 .admin-v3-body .theme-badge { padding: 4px 10px !important; }
 
+/* Lock desktop sidebar to viewport height while scrolling main admin content */
+html,
+body.admin-v3-body {
+  overflow-x: clip !important;
+}
+@media (min-width: 1025px) {
+  .admin-v3-body .admin-v3-shell {
+    align-items: start !important;
+  }
+  .admin-v3-body .admin-v3-sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    align-self: start !important;
+    overflow: hidden !important;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto !important;
+  }
+  .admin-v3-body .admin-v3-sidebar .admin-v3-nav {
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Tema Stüdyosu active preview indicator & card button polish */
+.theme-studio-preview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 185, 70, .48);
+  background: rgba(245, 158, 11, .16);
+  color: #ffd773;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.theme-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.theme-card__actions form {
+  margin: 0;
+}
+.btn-danger-outline {
+  border-color: rgba(248, 113, 113, .45) !important;
+  background: rgba(220, 53, 69, .14) !important;
+  color: #fca5a5 !important;
+}
+.btn-danger-outline:hover:not(:disabled) {
+  background: rgba(220, 53, 69, .26) !important;
+  color: #ffe4e6 !important;
+}
+

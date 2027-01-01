@@ -254,7 +254,7 @@ final class SystemController
                 $request->ip(),
                 $request->userAgent()
             );
-            return $this->renderThemes('Aktif tema değiştirildi: ' . $key . '.', null, 200, $key);
+            return Response::redirect('/admin/themes?theme=' . rawurlencode($key) . '&toast_saved=' . rawurlencode('Aktif tema değiştirildi: ' . $key . '.'));
         } catch (\Throwable $exception) {
             return $this->renderThemes(null, $exception->getMessage(), 422, $key);
         }
@@ -290,13 +290,14 @@ final class SystemController
     public function previewTheme(Request $request, array $params = []): Response
     {
         try {
+            $previewKey = trim((string) $request->body('theme_key', ''));
             $this->operations->previewTheme(
-                trim((string) $request->body('theme_key', '')),
+                $previewKey,
                 $this->actorId(),
                 $request->ip(),
                 $request->userAgent()
             );
-            return $this->renderThemes('Tema önizlemesi etkinleştirildi. Public sayfalar yalnız bu yönetici oturumunda önizleme temasını kullanır.', null);
+            return Response::redirect('/admin/themes?theme=' . rawurlencode($previewKey) . '&toast_saved=' . rawurlencode('Tema önizlemesi etkinleştirildi. Public sayfalar yalnız bu yönetici oturumunda önizleme temasını kullanır.'));
         } catch (\InvalidArgumentException|\RuntimeException $exception) {
             return $this->renderThemes(null, $exception->getMessage(), 422);
         }
@@ -311,7 +312,7 @@ final class SystemController
                 $request->ip(),
                 $request->userAgent()
             );
-            return $this->renderThemes('Tema önizlemesi kapatıldı.', null);
+            return Response::redirect('/admin/themes?toast_saved=' . rawurlencode('Tema önizlemesi kapatıldı.'));
         } catch (\RuntimeException $exception) {
             return $this->renderThemes(null, $exception->getMessage(), 422);
         }
@@ -404,7 +405,7 @@ final class SystemController
                 $request->ip(),
                 $request->userAgent()
             );
-            return $this->renderThemes('Tema kaldırıldı: ' . $key . '.', null);
+            return Response::redirect('/admin/themes?toast_saved=' . rawurlencode('Tema kaldırıldı: ' . $key . '.'));
         } catch (\Throwable $exception) {
             return $this->renderThemes(null, $exception->getMessage(), 422);
         }
