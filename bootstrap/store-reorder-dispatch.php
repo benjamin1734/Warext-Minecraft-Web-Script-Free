@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use Warext\MinecraftWeb\Database\DatabaseManager;
+use Warext\MinecraftWeb\Database\SchemaInspector;
 use Warext\MinecraftWeb\Security\Csrf;
 use Warext\MinecraftWeb\Services\Admin\AdminToastLogger;
 use Warext\MinecraftWeb\Services\Store\StoreSortService;
@@ -54,6 +55,10 @@ return static function (string $basePath): bool {
             'charset' => $env->get('DB_CHARSET', 'utf8mb4') ?? 'utf8mb4',
         ]);
         $pdo = $db->connection();
+        if (strtolower((string) $pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)) === 'mysql') {
+            SchemaInspector::ensureColumn($pdo, 'store_categories', 'server_id', 'BIGINT UNSIGNED NULL');
+            SchemaInspector::ensureColumn($pdo, 'store_products', 'sort_order', 'INT NOT NULL DEFAULT 0');
+        }
 
         $perm = $pdo->prepare(
             'SELECT 1 FROM user_roles ur

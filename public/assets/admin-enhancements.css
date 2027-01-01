@@ -134,8 +134,10 @@ html[data-admin-theme="dark"] .warext-sortable__item { background: #1b2a36; bord
 html[data-admin-theme="dark"] .warext-sortable__rank { background: rgba(98, 193, 251, .16); color: #7acdff; }
 
 /* Collapsible Accordion Admin Sidebar */
-.admin-v3-nav { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 2px !important; padding: 8px 10px !important; align-items: stretch !important; align-content: flex-start !important; }
-.admin-nav-accordion { margin: 0 !important; flex: 0 0 auto !important; border: 1px solid transparent; border-radius: 10px; transition: border-color .15s ease, background .15s ease; }
+.admin-v3-body .admin-v3-sidebar .admin-v3-nav,
+.admin-v3-nav { display: block !important; overflow-y: auto !important; padding: 8px 10px !important; }
+.admin-v3-body .admin-v3-nav .admin-nav-accordion,
+.admin-nav-accordion { display: block !important; margin: 0 0 4px 0 !important; border: 1px solid transparent; border-radius: 10px; transition: border-color .15s ease, background .15s ease; }
 .admin-nav-accordion__summary {
   list-style: none;
   display: flex;
@@ -143,7 +145,7 @@ html[data-admin-theme="dark"] .warext-sortable__rank { background: rgba(98, 193,
   gap: 10px;
   min-height: 34px !important;
   padding: 5px 10px !important;
-  margin: 0 !important;
+  margin: 0 0 4px 0 !important;
   line-height: 1.25 !important;
   border-radius: 9px;
   border: 1.5px solid transparent;
@@ -209,7 +211,7 @@ html[data-admin-theme="dark"] .warext-sortable__rank { background: rgba(98, 193,
   gap: 10px;
   min-height: 34px !important;
   padding: 5px 10px !important;
-  margin: 0 !important;
+  margin: 0 0 4px 0 !important;
   line-height: 1.25 !important;
   border-radius: 9px;
   border: 1.5px solid transparent;

@@ -1,31 +1,35 @@
 {
-    "package_type": "update",
-    "product": "warext-minecraft-web-script-free",
-    "manifest_version": 1,
-    "generated_at": "2027-01-01T09:00:00Z",
-    "from": "1.0.45",
-    "to": "1.0.46",
-    "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
-    "delete": [],
-    "migrations": [],
-    "files": [
-        ".github/ISSUE_TEMPLATE/bug_report.yml",
-        ".github/ISSUE_TEMPLATE/feature_request.yml",
-        "CONTRIBUTING.md",
-        "README.md",
-        "docs/installation.md",
-        "docs/releases/1.0.45.md",
-        "release-manifest.json",
-        "VERSION"
-    ],
-    "checksums": {
-        ".github/ISSUE_TEMPLATE/bug_report.yml": "780266986c0eb813e071023d179aa0614322d53c9a78befc7ae44f0b50bbac26",
-        ".github/ISSUE_TEMPLATE/feature_request.yml": "5082e6477fc4018a674d5b9af62b29cfd38bd2900d287f2dbd3d355d76c0aeed",
-        "CONTRIBUTING.md": "f3a2c4edbe46abeef9ca564a4cf4108b5eb0441b7ea93bb120e9db7cac47291b",
-        "README.md": "cc6e40f7ae3d3c7cd4d5b4079c8eb5f869df40ca6eb4ebbf846a8ef918a5da64",
-        "docs/installation.md": "9740873e74a753389ab0264d3234cfa5b43baa3f74f0b11c09d51309b58eee05",
-        "docs/releases/1.0.45.md": "bedd8cea0d2627d6f6d59669f97ec4454b1e33aa5e167ab46a5a87a2d1ba0396",
-        "release-manifest.json": "28dbfe851ae05c9ceeb53f6b2b8e2040be8977d2f0634b766dc866c0032e9978",
-        "VERSION": "77ae45153446def3d17005feb211a20abbb150fd9f1e718b0ec2416449084237"
-    }
+    "package_type":  "update",
+    "product":  "warext-minecraft-web-script-free",
+    "manifest_version":  1,
+    "generated_at":  "2027-01-01T08:47:49Z",
+    "delete":  [
+                   "docs/releases/1.0.46.md"
+               ],
+    "from":  "1.0.46",
+    "to":  "1.0.47",
+    "requires_php":  "\u003e=8.4.26 \u003c8.5.0 || \u003e=8.5.11",
+    "migrations":  [
+                       "20261231_000129_server_store_catalog"
+                   ],
+    "files":  [
+                  "bootstrap/store-reorder-dispatch.php",
+                  "database/migrations/20261231_000129_server_store_catalog.php",
+                  "docs/releases/1.0.47.md",
+                  "public/assets/admin-enhancements.css",
+                  "release-manifest.json",
+                  "resources/views/layouts/admin.php",
+                  "storage/logs/app.log",
+                  "VERSION"
+              ],
+    "checksums":  {
+                      "bootstrap/store-reorder-dispatch.php":  "b3471afa02ab571942971aaddd146820c219985c66d3634f9f113bf10612a07e",
+                      "database/migrations/20261231_000129_server_store_catalog.php":  "e7850e5f3333da9fc97e6dbf2a07f141c4ed3477949f7add1a3011307ca51928",
+                      "docs/releases/1.0.47.md":  "2fa108f09bd2ff20ecf7b02f58708ba9e160a848de54757f658c828ce7e357f9",
+                      "public/assets/admin-enhancements.css":  "139d961a602c560154143c854ae5d0a5d45ff40b05b939501d64815a1386bb42",
+                      "release-manifest.json":  "3017aa9ec647b00bb6602032739c1562a4c8052adcba392d9e44cc22b908ade6",
+                      "resources/views/layouts/admin.php":  "08c598f979ef8bfc4ac133c535cdc31a07fd248443f25aa439ec6ac20ea836db",
+                      "storage/logs/app.log":  "4c7d083d113b0ed7589eca37adfacc0665dc4159965f2e8a3c2b625fbf2f3f5a",
+                      "VERSION":  "74c988fcae310210502e0fb926a53c67e3600b31aa230f6a281d1fb8d4b30e39"
+                  }
 }
