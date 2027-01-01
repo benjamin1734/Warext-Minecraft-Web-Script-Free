@@ -2,7 +2,7 @@
     "package_type":  "update",
     "product":  "warext-minecraft-web-script-free",
     "manifest_version":  1,
-    "generated_at":  "2027-01-01T16:14:24Z",
+    "generated_at":  "2027-01-01T16:19:02Z",
     "delete":  [
 
                ],
@@ -22,7 +22,6 @@
                   "resources/styles/app.css",
                   "resources/styles/public-showcase-design.css",
                   "resources/views/layouts/admin.php",
-                  "storage/logs/app.log",
                   "tests/run.php",
                   "themes/default/assets/theme.css",
                   "VERSION"
@@ -33,11 +32,10 @@
                       "public/assets/admin-enhancements.js":  "07d14cfdf6fc0945d0790eb677371c85099f04cd4852c64afedf3ed84a9201aa",
                       "public/assets/app-commerce.css":  "cdd91fa192068e93f7646e95a2c6bc59cc47edd990a150ab210badaf34d35d85",
                       "public/assets/public-showcase-commerce.css":  "db4dae89e1f1334519b167997f49dc576c2d3fd11fbba584fab99e57bcbab4b7",
-                      "release-manifest.json":  "232128e3a6c04cc66d94bfabebab07857168e75a9e2aa7ac2224b771e1c4545a",
+                      "release-manifest.json":  "03508d4876e2c493994c9c29677c2899e1f379e213a5c802e1908f364006d4a2",
                       "resources/styles/app.css":  "add728afb639005fb4598acf27c93e32e8d8cdfa24b914a902cfe0f5d42e0e75",
                       "resources/styles/public-showcase-design.css":  "3b12bf08a3234ae0d2d0fc64f3334c6c15255747195447ba0608c827e627665e",
                       "resources/views/layouts/admin.php":  "2dae75ce9bc2eb22788ebda527964b279e97f475f765b4aea03b61d0ffd8f20a",
-                      "storage/logs/app.log":  "dce0df79fef86a122d6418958077504da716e87355b2f9423ef3a20426052a2b",
                       "tests/run.php":  "9e7951c8860a60d478e44f8a1ce767aa73afa525ac8a54d94d0b2eb983fa1b94",
                       "themes/default/assets/theme.css":  "ae0878eca0f2fd4ba907b7f33c436b36982e0c3db4286ee247990f25ac06c3bb",
                       "VERSION":  "773eba583c31f6e4851a4d609e3532113283539dbeca3ef706d7f8a902cde68e"
