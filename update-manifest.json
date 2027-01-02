@@ -1,43 +1,27 @@
 {
-    "package_type":  "update",
-    "product":  "warext-minecraft-web-script-free",
-    "manifest_version":  1,
-    "generated_at":  "2027-01-01T16:19:02Z",
-    "delete":  [
-
-               ],
-    "from":  "1.0.60",
-    "to":  "1.0.61",
-    "requires_php":  "\u003e=8.4.26 \u003c8.5.0 || \u003e=8.5.11",
-    "migrations":  [
-
-                   ],
-    "files":  [
-                  "docs/releases/1.0.61.md",
-                  "public/assets/admin-enhancements.css",
-                  "public/assets/admin-enhancements.js",
-                  "public/assets/app-commerce.css",
-                  "public/assets/public-showcase-commerce.css",
-                  "release-manifest.json",
-                  "resources/styles/app.css",
-                  "resources/styles/public-showcase-design.css",
-                  "resources/views/layouts/admin.php",
-                  "tests/run.php",
-                  "themes/default/assets/theme.css",
-                  "VERSION"
-              ],
-    "checksums":  {
-                      "docs/releases/1.0.61.md":  "dcc27771a782b23738b0908c3dd8ae07b2c29397ece5167453416d6850c68ab6",
-                      "public/assets/admin-enhancements.css":  "769d751783d440c5bc2a1c19bcd26568d049e516e07e130d278c6ea44754e640",
-                      "public/assets/admin-enhancements.js":  "07d14cfdf6fc0945d0790eb677371c85099f04cd4852c64afedf3ed84a9201aa",
-                      "public/assets/app-commerce.css":  "cdd91fa192068e93f7646e95a2c6bc59cc47edd990a150ab210badaf34d35d85",
-                      "public/assets/public-showcase-commerce.css":  "db4dae89e1f1334519b167997f49dc576c2d3fd11fbba584fab99e57bcbab4b7",
-                      "release-manifest.json":  "03508d4876e2c493994c9c29677c2899e1f379e213a5c802e1908f364006d4a2",
-                      "resources/styles/app.css":  "add728afb639005fb4598acf27c93e32e8d8cdfa24b914a902cfe0f5d42e0e75",
-                      "resources/styles/public-showcase-design.css":  "3b12bf08a3234ae0d2d0fc64f3334c6c15255747195447ba0608c827e627665e",
-                      "resources/views/layouts/admin.php":  "2dae75ce9bc2eb22788ebda527964b279e97f475f765b4aea03b61d0ffd8f20a",
-                      "tests/run.php":  "9e7951c8860a60d478e44f8a1ce767aa73afa525ac8a54d94d0b2eb983fa1b94",
-                      "themes/default/assets/theme.css":  "ae0878eca0f2fd4ba907b7f33c436b36982e0c3db4286ee247990f25ac06c3bb",
-                      "VERSION":  "773eba583c31f6e4851a4d609e3532113283539dbeca3ef706d7f8a902cde68e"
-                  }
+    "package_type": "update",
+    "product": "warext-minecraft-web-script-free",
+    "manifest_version": 1,
+    "generated_at": "2027-01-02T07:18:04Z",
+    "delete": [
+        "themes/default/preview.svg"
+    ],
+    "from": "1.0.62",
+    "to": "1.0.63",
+    "requires_php": ">=8.4.26 <8.5.0 || >=8.5.11",
+    "migrations": [],
+    "files": [
+        "VERSION",
+        "docs/releases/1.0.63.md",
+        "release-manifest.json",
+        "themes/default/preview.jpg",
+        "themes/default/theme.json"
+    ],
+    "checksums": {
+        "VERSION": "3200db7ea4de6602e4b919d498f27e0368a6b20d7f97467cdb50d2ff92cdc108",
+        "docs/releases/1.0.63.md": "3354c2c81f227f3181df0123ecb45b4bae869c97bc8497f608fe354312dab3cc",
+        "release-manifest.json": "54ac2e55498e1363a2710ef36a0c8d459afcf042ded982b8c78af726bfb74e21",
+        "themes/default/preview.jpg": "53d5339ea94c28eff9b831ec65660118d89545d77e15273b95e36b996a6c078a",
+        "themes/default/theme.json": "e56620907d2325bc02a0d8d5b54f085b8d9223f23c988ce317aa3f0097793988"
+    }
 }

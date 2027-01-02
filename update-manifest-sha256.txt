@@ -1,1 +1,1 @@
-e487fe4dd8b4f8de58bfef07773349337e60fee2aa9b52076af150dbc22b3aa2  update-manifest.json
+0ac67f9b5afb66eec0c868aa3e69a342b4f9ace5c3f101715fbec7a4928edc76  update-manifest.json

@@ -14,7 +14,7 @@
         ],
         "js": []
     },
-    "preview": "preview.svg",
+    "preview": "preview.jpg",
     "settings_schema": "settings.schema.json",
     "capabilities": [
         "legacy_tokens",
