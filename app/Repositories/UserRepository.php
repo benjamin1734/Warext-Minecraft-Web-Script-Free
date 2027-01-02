@@ -201,6 +201,15 @@ final class UserRepository
              VALUES (?, 'TRY', 0)"
         )->execute([$userId]);
 
+        $memberRoleId = (int) ($this->pdo->query("SELECT id FROM roles WHERE role_key = 'member' LIMIT 1")?->fetchColumn() ?: 0);
+        if ($memberRoleId > 0) {
+            $existsStmt = $this->pdo->prepare('SELECT 1 FROM user_roles WHERE user_id = ? AND role_id = ? LIMIT 1');
+            $existsStmt->execute([$userId, $memberRoleId]);
+            if (!$existsStmt->fetchColumn()) {
+                $this->pdo->prepare('INSERT INTO user_roles (user_id, role_id) VALUES (?, ?)')->execute([$userId, $memberRoleId]);
+            }
+        }
+
         return $userId;
     }
 

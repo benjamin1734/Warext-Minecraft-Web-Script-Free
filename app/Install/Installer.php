@@ -574,6 +574,10 @@ final class Installer
                 'INSERT IGNORE INTO roles (role_key, name) VALUES (?, ?)'
             )->execute(['administrator', 'Administrator']);
 
+            $pdo->prepare(
+                'INSERT IGNORE INTO roles (role_key, name) VALUES (?, ?)'
+            )->execute(['member', 'Oyuncu']);
+
             $permissions = [
                 'admin.access',
                 'users.view',

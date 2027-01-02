@@ -12,6 +12,7 @@ $can = static function (string|array $required) use ($permissions): bool {
 };
 $groupIcons = [
     'Genel' => 'circle',
+    'Kullanıcı Yönetimi' => 'users',
     'İçerik & Haberler' => 'file-text',
     'Forum Sistemi' => 'message-square',
     'Topluluk' => 'users',
@@ -20,12 +21,23 @@ $groupIcons = [
     'Minecraft' => 'server',
     'Bağlantılar' => 'external-link',
     'Güvenlik & Denetim' => 'shield',
-    'Yapılandırma' => 'edit-3',
+    'Tema Yönetimi' => 'sparkles',
 ];
 $groups = [
     'Genel' => [
         ['label'=>'Genel Bakış','href'=>'/admin','icon'=>'circle','permission'=>'admin.access','exact'=>true],
+        ['label'=>'Ayarlar','href'=>'/admin/settings','icon'=>'edit-3','permission'=>'settings.view'],
+        ['label'=>'Diller ve Çeviriler','href'=>'/admin/languages','icon'=>'globe','permission'=>'settings.languages.manage'],
+        ['label'=>'Yedekleme ve Güncelleme','href'=>'/admin/updates','icon'=>'download','permission'=>['updates.view','backups.view']],
+    ],
+    'Kullanıcı Yönetimi' => [
         ['label'=>'Kullanıcılar','href'=>'/admin/users','icon'=>'users','permission'=>'users.view'],
+        ['label'=>'Roller ve İzinler','icon'=>'shield','children'=>[
+            ['label'=>'Rol Listesi','href'=>'/admin/roles','icon'=>'users','permission'=>'roles.view','exact'=>true],
+            ['label'=>'Rol Ekle','href'=>'/admin/roles/new','icon'=>'plus','permission'=>'roles.create','exact'=>true],
+            ['label'=>'Toplu İzin Yönetimi','href'=>'/admin/roles?tab=bulk','icon'=>'shield','permission'=>'roles.permissions.bulk_assign','exactQuery'=>true],
+        ]],
+        ['label'=>'Permission QA','href'=>'/admin/permissions/qa','icon'=>'shield','permission'=>'permissions.catalog.view'],
     ],
     'İçerik & Haberler' => [
         ['label'=>'Genel Bakış','href'=>'/admin/content','icon'=>'file-text','permission'=>'content.view','exact'=>true],
@@ -125,22 +137,13 @@ $groups = [
     ],
     'Güvenlik & Denetim' => [
         ['label'=>'Sistem Sağlığı','href'=>'/admin/system/health','icon'=>'shield','permission'=>'system.health.view'],
-        ['label'=>'Roller ve İzinler','icon'=>'users','children'=>[
-            ['label'=>'Rol Listesi','href'=>'/admin/roles','icon'=>'users','permission'=>'roles.view','exact'=>true],
-            ['label'=>'Rol Ekle','href'=>'/admin/roles/new','icon'=>'plus','permission'=>'roles.create','exact'=>true],
-            ['label'=>'Toplu İzin Yönetimi','href'=>'/admin/roles?tab=bulk','icon'=>'shield','permission'=>'roles.permissions.bulk_assign','exactQuery'=>true],
-        ]],
         ['label'=>'Turnstile / Bot Koruması','href'=>'/admin/security','icon'=>'shield','permission'=>'security.turnstile.manage'],
         ['label'=>'Audit Kayıtları','href'=>'/admin/audit','icon'=>'file-text','permission'=>'audit.view'],
         ['label'=>'Uygulama Logları','href'=>'/admin/logs','icon'=>'file-text','permission'=>'system.logs.view'],
     ],
-    'Yapılandırma' => [
-        ['label'=>'Ayarlar','href'=>'/admin/settings','icon'=>'edit-3','permission'=>'settings.view'],
-        ['label'=>'Diller ve Çeviriler','href'=>'/admin/languages','icon'=>'globe','permission'=>'settings.languages.manage'],
+    'Tema Yönetimi' => [
         ['label'=>'Theme Studio','href'=>'/admin/themes','icon'=>'sparkles','permission'=>'themes.view'],
         ['label'=>'Ana Sayfa Builder','href'=>'/admin/homepage','icon'=>'folder','permission'=>'homepage.manage'],
-        ['label'=>'Permission QA','href'=>'/admin/permissions/qa','icon'=>'shield','permission'=>'permissions.catalog.view'],
-        ['label'=>'Yedekleme ve Güncelleme','href'=>'/admin/updates','icon'=>'download','permission'=>['updates.view','backups.view']],
     ],
 ];
 
