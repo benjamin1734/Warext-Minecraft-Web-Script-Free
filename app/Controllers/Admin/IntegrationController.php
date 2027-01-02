@@ -16,6 +16,7 @@ use Warext\MinecraftWeb\Services\Notifications\NotificationDeliveryService;
 use Warext\MinecraftWeb\Services\Integrations\DiscordRoleSyncService;
 use Warext\MinecraftWeb\Services\Integrations\SocialLoginService;
 use Warext\MinecraftWeb\Services\Integrations\CloudflareTurnstileService;
+use Warext\MinecraftWeb\Services\Mail\MailSettingsService;
 use Warext\MinecraftWeb\View\ViewRenderer;
 
 final class IntegrationController
@@ -31,7 +32,8 @@ final class IntegrationController
         private readonly ViewRenderer $views,
         private readonly Csrf $csrf,
         private readonly ?SocialLoginService $socialLogin = null,
-        private readonly ?CloudflareTurnstileService $turnstile = null
+        private readonly ?CloudflareTurnstileService $turnstile = null,
+        private readonly ?MailSettingsService $mailSettings = null
     ) {
     }
 
@@ -235,6 +237,82 @@ final class IntegrationController
             return $this->renderSecurity(null, 'Cloudflare Turnstile ayarları kaydedildi.');
         } catch (\Throwable $exception) {
             return $this->renderSecurity($exception->getMessage(), null, 422);
+        }
+    }
+
+    /** @param array<string,string> $params */
+    public function saveSmtpConfiguration(Request $request, array $params = []): Response
+    {
+        $actorId = $this->actorId();
+        try {
+            if ($this->mailSettings === null) {
+                throw new \RuntimeException('SMTP ayarları şu anda kullanılamıyor.');
+            }
+            $host = $request->body('host', '');
+            $portRaw = $request->body('port', '587');
+            $encryption = $request->body('encryption', 'tls');
+            $username = $request->body('username', '');
+            $password = $request->body('password', '');
+            $fromEmail = $request->body('from_email', '');
+            $fromName = $request->body('from_name', 'Warext');
+            if (!is_scalar($host) || !is_scalar($portRaw) || !is_scalar($encryption) || !is_scalar($username) || !is_scalar($password) || !is_scalar($fromEmail) || !is_scalar($fromName)) {
+                throw new \InvalidArgumentException('SMTP form değerleri geçersiz.');
+            }
+            $enabled = (string) $request->body('enabled', '0') === '1';
+            $verifyPeer = (string) $request->body('verify_peer', '1') !== '0';
+            $this->mailSettings->saveConfiguration(
+                $enabled,
+                (string) $host,
+                (int) $portRaw,
+                (string) $encryption,
+                (string) $username,
+                (string) $password,
+                (string) $fromEmail,
+                (string) $fromName,
+                $verifyPeer
+            );
+            $this->audit->record(
+                $actorId,
+                'integration.smtp.configure',
+                'mail',
+                'smtp',
+                $request->ip(),
+                $request->userAgent(),
+                null,
+                ['enabled' => $enabled, 'host' => trim((string) $host), 'port' => (int) $portRaw, 'password_updated' => trim((string) $password) !== '']
+            );
+            return $this->render(null, 'SMTP e-posta ayarları kaydedildi.');
+        } catch (\Throwable $exception) {
+            return $this->render($exception->getMessage(), null, 422);
+        }
+    }
+
+    /** @param array<string,string> $params */
+    public function testSmtpConnection(Request $request, array $params = []): Response
+    {
+        $actorId = $this->actorId();
+        try {
+            if ($this->mailSettings === null) {
+                throw new \RuntimeException('SMTP servisi şu anda kullanılamıyor.');
+            }
+            $recipient = $request->body('test_recipient', '');
+            if (!is_scalar($recipient)) {
+                throw new \InvalidArgumentException('Test alıcı e-postası geçersiz.');
+            }
+            $this->mailSettings->sendTestEmail((string) $recipient);
+            $this->audit->record(
+                $actorId,
+                'integration.smtp.test',
+                'mail',
+                'smtp',
+                $request->ip(),
+                $request->userAgent(),
+                null,
+                ['recipient' => trim((string) $recipient)]
+            );
+            return $this->render(null, 'Test e-postası gönderildi: ' . trim((string) $recipient));
+        } catch (\Throwable $exception) {
+            return $this->render($exception->getMessage(), null, 422);
         }
     }
 
@@ -446,6 +524,7 @@ final class IntegrationController
                 'issuedDiscordToken' => $issuedDiscordToken,
                 'discordConfiguration' => $discordConfiguration,
                 'turnstileConfiguration' => $turnstileConfiguration,
+                'smtpConfiguration' => $this->mailSettings?->configurationView() ?? ['enabled' => false, 'host' => '', 'port' => 587, 'encryption' => 'tls', 'username' => '', 'password_configured' => false, 'from_email' => '', 'from_name' => 'Warext', 'verify_peer' => true],
                 'socialLoginConfigurations' => $socialLoginConfigurations,
                 'discordConnectionResult' => $discordConnectionResult,
                 'discordSyncResult' => $discordSyncResult,

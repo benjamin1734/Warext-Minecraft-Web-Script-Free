@@ -21,6 +21,7 @@ $integrationPages = [
     'social-discord' => 'Discord ile giriş',
     'social-github' => 'GitHub ile giriş',
     'discord-bot' => 'Discord rol eşitleme',
+    'smtp-mail' => 'SMTP E-posta Ayarları',
     'webhooks' => 'Olay bildirimleri & Webhook',
     'notifications' => 'Bildirim şablonları',
 ];
@@ -52,6 +53,7 @@ $selectedSocialProvider = match ($section) { 'social-google' => 'google', 'socia
       <a class="admin-security-shortcut" href="/admin/integrations?section=social-discord"><span class="admin-integration-shortcut__mark">D</span><span><strong>Discord ile giriş</strong><small>Discord OAuth ile site hesabına giriş.</small></span><span class="admin-workspace-disclosure__meta">Ayarla →</span></a>
       <a class="admin-security-shortcut" href="/admin/integrations?section=social-github"><span class="admin-integration-shortcut__mark">GH</span><span><strong>GitHub ile giriş</strong><small>GitHub OAuth bağlantı ayarları.</small></span><span class="admin-workspace-disclosure__meta">Ayarla →</span></a>
       <a class="admin-security-shortcut" href="/admin/integrations?section=discord-bot"><span class="admin-integration-shortcut__mark">BOT</span><span><strong>Discord rol eşitleme</strong><small>Warext rollerini Discord sunucusundaki rollere bağla.</small></span><span class="admin-workspace-disclosure__meta">Ayarla →</span></a>
+      <a class="admin-security-shortcut" href="/admin/integrations?section=smtp-mail"><span class="admin-integration-shortcut__mark">@</span><span><strong>SMTP E-posta</strong><small>Kayıt doğrulama ve parola sıfırlama mailleri için SMTP sunucusu ve test gönderimi.</small></span><span class="admin-workspace-disclosure__meta">Ayarla →</span></a>
       <a class="admin-security-shortcut" href="/admin/integrations?section=webhooks"><span class="admin-integration-shortcut__mark">↗</span><span><strong>Webhook teslimatı</strong><small>Olayları güvenli HTTPS uçlarına gönder ve teslimatları izle.</small></span><span class="admin-workspace-disclosure__meta">Ayarla →</span></a>
       <a class="admin-security-shortcut" href="/admin/integrations?section=notifications"><span class="admin-integration-shortcut__mark">✉</span><span><strong>Bildirim şablonları</strong><small>E-posta, Discord ve webhook mesaj şablonlarını düzenle.</small></span><span class="admin-workspace-disclosure__meta">Ayarla →</span></a>
       <a class="admin-security-shortcut" href="/admin/security"><span class="admin-integration-shortcut__mark">✓</span><span><strong>Bot koruması</strong><small>Cloudflare Turnstile ayarları Güvenlik bölümünde yönetilir.</small></span><span class="admin-workspace-disclosure__meta">Güvenliğe git →</span></a>
@@ -104,6 +106,40 @@ $selectedSocialProvider = match ($section) { 'social-google' => 'google', 'socia
           </form>
           <form method="post" action="/admin/integrations/discord-roles/sync?section=discord-bot" class="admin-detail-v3__form" style="margin-top:12px;"><input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>"><input type="hidden" name="after_id" value="<?= is_array($discordSyncResult ?? null) ? (int) $discordSyncResult['next_after_id'] : 0 ?>"><button class="btn btn-primary" type="submit"><?= is_array($discordSyncResult ?? null) && !empty($discordSyncResult['has_more']) ? 'Sonraki 5 üyeyi eşitle' : 'İlk 5 üyeyi eşitle' ?></button></form>
           <?php if (is_array($discordSyncResult ?? null)): ?><div class="admin-integration-safe-hint">İşlenen: <?= (int) $discordSyncResult['processed'] ?> · Güncellenen: <?= (int) $discordSyncResult['updated'] ?> · Değişmeyen: <?= (int) $discordSyncResult['unchanged'] ?> · Sunucuda olmayan: <?= (int) $discordSyncResult['not_in_server'] ?></div><?php endif; ?>
+        </section>
+      <?php endif; ?>
+
+      <?php if ($section === 'smtp-mail'): ?>
+        <?php $smtpConfig = is_array($smtpConfiguration ?? null) ? $smtpConfiguration : ['enabled' => false, 'host' => '', 'port' => 587, 'encryption' => 'tls', 'username' => '', 'password_configured' => false, 'from_email' => '', 'from_name' => 'Warext', 'verify_peer' => true]; ?>
+        <section class="admin-v3-panel">
+          <header class="admin-v3-panel__head"><div><div class="eyebrow">E-POSTA GÖNDERİMİ</div><h2>SMTP Sunucu Ayarları</h2></div></header>
+          <p>Kayıt doğrulama, parola sıfırlama ve bildirim e-postalarının sorunsuz iletilmesi için SMTP bilgilerini gir. Parola APP_KEY ile şifrelenerek saklanır.</p>
+          <form method="post" action="/admin/integrations/smtp-mail/save?section=smtp-mail" class="admin-detail-v3__form" data-admin-form>
+            <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
+            <?= $this->render('components.admin.form-field', ['name' => 'enabled', 'label' => 'SMTP gönderimi', 'value' => !empty($smtpConfig['enabled']) ? '1' : '0', 'type' => 'select', 'options' => ['0' => 'Kapalı (PHP mail() yedek)', '1' => 'Açık (SMTP kullan)']]) ?>
+            <div class="admin-integrations-v3__pair">
+              <?= $this->render('components.admin.form-field', ['name' => 'host', 'label' => 'SMTP sunucu (Host)', 'value' => (string) ($smtpConfig['host'] ?? ''), 'maxlength' => 255, 'placeholder' => 'Örn. smtp.gmail.com veya mail.site.com']) ?>
+              <?= $this->render('components.admin.form-field', ['name' => 'port', 'label' => 'Port', 'type' => 'number', 'value' => (string) ($smtpConfig['port'] ?? 587), 'min' => 1, 'max' => 65535]) ?>
+            </div>
+            <?= $this->render('components.admin.form-field', ['name' => 'encryption', 'label' => 'Şifreleme', 'value' => (string) ($smtpConfig['encryption'] ?? 'tls'), 'type' => 'select', 'options' => ['tls' => 'STARTTLS (Önerilen · 587)', 'ssl' => 'SSL / TLS (465)', 'none' => 'Şifresiz (25)']]) ?>
+            <div class="admin-integrations-v3__pair">
+              <?= $this->render('components.admin.form-field', ['name' => 'username', 'label' => 'SMTP kullanıcı adı', 'value' => (string) ($smtpConfig['username'] ?? ''), 'maxlength' => 255, 'placeholder' => 'noreply@site.com']) ?>
+              <label class="admin-form-field"><span>SMTP parolası</span><input type="password" name="password" autocomplete="new-password" maxlength="2048"><small><?= !empty($smtpConfig['password_configured']) ? 'Şifreli parola kayıtlı. Değiştirmek istemiyorsan boş bırak.' : 'Henüz parola kaydedilmedi.' ?></small></label>
+            </div>
+            <div class="admin-integrations-v3__pair">
+              <?= $this->render('components.admin.form-field', ['name' => 'from_email', 'label' => 'Gönderen e-posta', 'type' => 'email', 'value' => (string) ($smtpConfig['from_email'] ?? ''), 'maxlength' => 255, 'placeholder' => 'noreply@site.com']) ?>
+              <?= $this->render('components.admin.form-field', ['name' => 'from_name', 'label' => 'Gönderen adı', 'value' => (string) ($smtpConfig['from_name'] ?? 'Warext'), 'maxlength' => 120]) ?>
+            </div>
+            <?= $this->render('components.admin.form-field', ['name' => 'verify_peer', 'label' => 'SSL sertifika doğrulaması', 'value' => ($smtpConfig['verify_peer'] ?? true) ? '1' : '0', 'type' => 'select', 'options' => ['1' => 'Doğrula (Önerilen)', '0' => 'Self-signed / Gevşek']]) ?>
+            <button class="btn btn-primary" type="submit">SMTP ayarlarını kaydet</button>
+          </form>
+          <hr style="border:0;border-top:1px solid var(--admin-line,#2a3c4e);margin:20px 0;">
+          <header class="admin-v3-panel__head"><div><div class="eyebrow">BAĞLANTI TESTİ</div><h3>Test e-postası gönder</h3></div></header>
+          <form method="post" action="/admin/integrations/smtp-mail/test?section=smtp-mail" class="admin-detail-v3__form" data-admin-form>
+            <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
+            <?= $this->render('components.admin.form-field', ['name' => 'test_recipient', 'label' => 'Test alıcı e-postası', 'type' => 'email', 'maxlength' => 255, 'placeholder' => 'ornek@eposta.com', 'required' => true]) ?>
+            <button class="btn" type="submit">Test e-postası gönder</button>
+          </form>
         </section>
       <?php endif; ?>
 

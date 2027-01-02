@@ -94,6 +94,7 @@ use Warext\MinecraftWeb\Services\Integrations\SocialLoginService;
 use Warext\MinecraftWeb\Services\Integrations\CloudflareTurnstileService;
 use Warext\MinecraftWeb\Services\BanService;
 use Warext\MinecraftWeb\Services\LoginRateLimiter;
+use Warext\MinecraftWeb\Services\Mail\MailSettingsService;
 use Warext\MinecraftWeb\Services\Mail\PhpMailSender;
 use Warext\MinecraftWeb\Services\Minecraft\MinecraftCommandRenderer;
 use Warext\MinecraftWeb\Services\Minecraft\MinecraftDeliveryQueueService;
@@ -216,9 +217,10 @@ $rateLimiter = new LoginRateLimiter(
     $settings->int('security', 'login_max_attempts', 5),
     $settings->int('security', 'login_window_seconds', 900)
 );
-$mail = new PhpMailSender();
 $appKey = $env->get('APP_KEY', '') ?? '';
 $cipher = new AppKeyCipher($appKey);
+$mailSettingsService = new MailSettingsService($settings, $cipher);
+$mail = new PhpMailSender($mailSettingsService);
 $discordRoleSyncService = new DiscordRoleSyncService($discordRoleMappings, $permissions, $settings, $cipher);
 $twoFactor = new TwoFactorService($pdo, $cipher, $audit);
 
@@ -706,7 +708,8 @@ $adminIntegrationController = new AdminIntegrationController(
     $views,
     $csrf,
     $socialLoginService,
-    $cloudflareTurnstileService
+    $cloudflareTurnstileService,
+    $mailSettingsService
 );
 
 $router->get(

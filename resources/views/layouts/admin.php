@@ -131,6 +131,7 @@ $groups = [
             ['label'=>'Discord Rol Eşitleme','href'=>'/admin/integrations?section=discord-bot','icon'=>'users','permission'=>'integrations.view','exactQuery'=>true],
         ]],
         ['label'=>'Webhook & Bildirim','icon'=>'send','children'=>[
+            ['label'=>'SMTP E-posta Ayarları','href'=>'/admin/integrations?section=smtp-mail','icon'=>'mail','permission'=>'integrations.view','exactQuery'=>true],
             ['label'=>'Webhook Teslimatı','href'=>'/admin/integrations?section=webhooks','icon'=>'send','permission'=>'integrations.view','exactQuery'=>true],
             ['label'=>'Bildirim Şablonları','href'=>'/admin/integrations?section=notifications','icon'=>'file-text','permission'=>'integrations.view','exactQuery'=>true],
         ]],

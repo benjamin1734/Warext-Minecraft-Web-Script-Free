@@ -5,6 +5,12 @@ namespace Warext\MinecraftWeb\Services\Mail;
 
 final class PhpMailSender implements MailSenderInterface
 {
+    public function __construct(
+        private readonly ?MailSettingsService $mailSettings = null,
+        private readonly ?SmtpClient $smtpClient = null
+    ) {
+    }
+
     public function send(
         string $to,
         string $subject,
@@ -14,15 +20,29 @@ final class PhpMailSender implements MailSenderInterface
             return false;
         }
 
-        if (!\function_exists('mail')) {
-            return false;
-        }
-
         $cleanSubject = str_replace(
             ["\r", "\n"],
             '',
             $subject
         );
+
+        if ($this->mailSettings !== null && $this->mailSettings->isSmtpEnabled()) {
+            try {
+                ($this->smtpClient ?? new SmtpClient())->send(
+                    $this->mailSettings->runtimeConfig(),
+                    $to,
+                    $cleanSubject,
+                    $body
+                );
+                return true;
+            } catch (\Throwable) {
+                return false;
+            }
+        }
+
+        if (!\function_exists('mail')) {
+            return false;
+        }
 
         try {
             return @\mail(

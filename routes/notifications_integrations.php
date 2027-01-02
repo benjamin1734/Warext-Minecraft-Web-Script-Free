@@ -54,6 +54,8 @@ return static function (
             $router->post('/discord-tokens/create', [$adminIntegrations, 'createDiscordSyncToken'], 'admin.integrations.discord_tokens.create', [$csrf]);
             $router->post('/discord-tokens/revoke', [$adminIntegrations, 'revokeDiscordSyncToken'], 'admin.integrations.discord_tokens.revoke', [$csrf]);
             $router->post('/deliveries/process', [$adminIntegrations, 'process'], 'admin.integrations.deliveries.process', [$csrf]);
+            $router->post('/smtp-mail/save', [$adminIntegrations, 'saveSmtpConfiguration'], 'admin.integrations.smtp_mail.save', [$csrf]);
+            $router->post('/smtp-mail/test', [$adminIntegrations, 'testSmtpConnection'], 'admin.integrations.smtp_mail.test', [$csrf]);
         }
     );
 };
