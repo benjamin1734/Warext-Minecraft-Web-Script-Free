@@ -160,6 +160,11 @@ final class AuthService
                 $userId,
                 $email
             );
+            if ($status === 'pending_verification' && !$mailSent) {
+                $this->pdo->prepare(
+                    "UPDATE users SET status = 'active', updated_at = UTC_TIMESTAMP() WHERE id = ?"
+                )->execute([$userId]);
+            }
         }
 
         $this->audit->record(

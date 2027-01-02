@@ -3,8 +3,9 @@ $brandLogoLight = is_string($brandLogoLight ?? null) && trim($brandLogoLight) !=
     ? trim($brandLogoLight) : null;
 $brandLogoDark = is_string($brandLogoDark ?? null) && trim($brandLogoDark) !== ''
     ? trim($brandLogoDark) : null;
-$logoVariant = in_array(($logoVariant ?? 'auto'), ['auto', 'light', 'dark', 'text'], true)
-    ? (string) $logoVariant : 'auto';
+$logoVariantCandidate = is_scalar($logoVariant ?? null) ? (string) $logoVariant : 'auto';
+$logoVariant = in_array($logoVariantCandidate, ['auto', 'light', 'dark', 'text'], true)
+    ? $logoVariantCandidate : 'auto';
 // Avoid an invisible brand when a single logo file exists, or an admin selects
 // the opposite variant. Never render <img src="">.
 if ($logoVariant === 'light' && $brandLogoLight === null && $brandLogoDark !== null) {

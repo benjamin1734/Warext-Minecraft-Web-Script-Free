@@ -14,20 +14,28 @@ final class PhpMailSender implements MailSenderInterface
             return false;
         }
 
+        if (!\function_exists('mail')) {
+            return false;
+        }
+
         $cleanSubject = str_replace(
             ["\r", "\n"],
             '',
             $subject
         );
 
-        return mail(
-            $to,
-            $cleanSubject,
-            $body,
-            [
-                'Content-Type' => 'text/plain; charset=UTF-8',
-                'X-Mailer' => 'Warext Minecraft Web Script',
-            ]
-        );
+        try {
+            return @\mail(
+                $to,
+                $cleanSubject,
+                $body,
+                [
+                    'Content-Type' => 'text/plain; charset=UTF-8',
+                    'X-Mailer' => 'Warext Minecraft Web Script',
+                ]
+            );
+        } catch (\Throwable) {
+            return false;
+        }
     }
 }
