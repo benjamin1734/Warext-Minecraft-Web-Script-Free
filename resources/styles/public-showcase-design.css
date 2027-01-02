@@ -3164,3 +3164,7 @@
 :root[data-theme-mode="dark"] [class~="profile-v4__security"]>a.btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:12px 18px;text-align:start;color:var(--w-text);background:var(--w-surface);border-color:var(--w-border)}
 :root[data-theme-mode="dark"] [class~="profile-v4__security"]>a.btn:hover{color:var(--w-text);background:color-mix(in srgb,var(--w-primary) 12%,var(--w-surface));border-color:color-mix(in srgb,var(--w-primary) 42%,var(--w-border));text-decoration:none}
 :root[data-theme-mode="dark"] [class~="profile-v4__security"]>a.btn>.ui-icon{flex:0 0 18px;margin-inline-start:auto;color:var(--w-primary)}
+
+/* Keep help category count on a single line */
+:root[data-theme="default"][data-theme-preview="0"] .help-center-v3__category-card>small{white-space:nowrap;word-break:keep-all;justify-self:start;grid-column:1 / -1}
+@media(max-width:640px){:root[data-theme="default"][data-theme-preview="0"] .help-center-v3__category-grid{grid-template-columns:minmax(0,1fr)!important}}

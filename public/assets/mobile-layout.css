@@ -121,11 +121,9 @@ html .header-locale-menu > summary.header-language-action {
   align-items: center !important;
   justify-content: center !important;
   gap: 5px !important;
-  width: 60px !important;
-  min-width: 60px !important;
-  max-width: 60px !important;
+  width: auto !important; min-width: max-content !important; max-width: none !important;
   height: 44px;
-  padding: 0 5px !important;
+  padding: 0 10px !important;
   white-space: nowrap !important;
   line-height: 1 !important;
 }
@@ -184,8 +182,7 @@ html:has(.header-mobile-overlay[data-open="true"]) body { overflow: hidden; }
   html .site-header-v2 .header-tools .header-community-action,
   html .site-header-v2 .header-tools .member-header-search,
   html .site-header-v2 .header-tools .header-search { display: none !important; }
-  html .site-header-v2 .header-tools .header-locale-menu > summary,
-  html .site-header-v2 .header-tools .header-icon-action { min-width: 38px !important; width: 38px !important; }
+  html .site-header-v2 .header-tools .header-icon-action:not(.header-language-action) { min-width: 38px !important; width: 38px !important; }
 }
 html .site-header-v2 .header-search, html .site-header-v2 .member-header-search {
   flex: 1 1 14rem; min-width: 0; max-width: 24rem;
@@ -325,11 +322,9 @@ html .header-locale-menu > summary.header-language-action {
   align-items: center !important;
   justify-content: center !important;
   gap: 5px !important;
-  width: 60px !important;
-  min-width: 60px !important;
-  max-width: 60px !important;
+  width: auto !important; min-width: max-content !important; max-width: none !important;
   height: 44px;
-  padding: 0 5px !important;
+  padding: 0 10px !important;
   white-space: nowrap !important;
   line-height: 1 !important;
 }
@@ -363,3 +358,21 @@ html .header-locale-menu > summary.header-language-action {
   .ui-server-badge { padding: .4rem .65rem; }
 }
 
+
+/* Prevent horizontal overflow and full-bleed mobile drawer without left gutter gap */
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 640px) {
+  html .header-mobile-drawer {
+    width: 100% !important;
+    max-width: 100vw !important;
+    border-left: 0 !important;
+  }
+  html .help-center-v3__category-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+html .help-center-v3__category-card > small {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
