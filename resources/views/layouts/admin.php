@@ -125,7 +125,11 @@ $groups = [
     ],
     'Güvenlik & Denetim' => [
         ['label'=>'Sistem Sağlığı','href'=>'/admin/system/health','icon'=>'shield','permission'=>'system.health.view'],
-        ['label'=>'Roller ve İzinler','href'=>'/admin/roles','icon'=>'users','permission'=>'roles.view'],
+        ['label'=>'Roller ve İzinler','icon'=>'users','children'=>[
+            ['label'=>'Rol Listesi','href'=>'/admin/roles','icon'=>'users','permission'=>'roles.view','exact'=>true],
+            ['label'=>'Rol Ekle','href'=>'/admin/roles/new','icon'=>'plus','permission'=>'roles.create','exact'=>true],
+            ['label'=>'Toplu İzin Yönetimi','href'=>'/admin/roles?tab=bulk','icon'=>'shield','permission'=>'roles.permissions.bulk_assign','exactQuery'=>true],
+        ]],
         ['label'=>'Turnstile / Bot Koruması','href'=>'/admin/security','icon'=>'shield','permission'=>'security.turnstile.manage'],
         ['label'=>'Audit Kayıtları','href'=>'/admin/audit','icon'=>'file-text','permission'=>'audit.view'],
         ['label'=>'Uygulama Logları','href'=>'/admin/logs','icon'=>'file-text','permission'=>'system.logs.view'],
@@ -175,7 +179,7 @@ $isNavItemActive = static function (array $item) use ($currentAdminPath): bool {
         if ($currentAdminPath !== $hrefPath) {
             return false;
         }
-        foreach (['area', 'action', 'section', 'network_page', 'new', 'edit', 'edit_type', 'form'] as $guardKey) {
+        foreach (['area', 'action', 'section', 'network_page', 'new', 'edit', 'edit_type', 'form', 'tab'] as $guardKey) {
             if (trim((string) ($_GET[$guardKey] ?? '')) !== '') {
                 return false;
             }

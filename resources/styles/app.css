@@ -152,3 +152,32 @@ main.member-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr);
 @media (max-width: 640px) {
   .help-center-v3__category-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+.admin-roles-head__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.admin-roles-head__actions form { display: inline-flex; margin: 0; }
+.admin-user-roles-checkboxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: .55rem; margin-bottom: .9rem; }
+.admin-user-role-check { display: flex !important; align-items: flex-start; gap: .6rem; padding: .65rem .75rem; border: 1px solid var(--w-color-border); border-radius: var(--w-radius-md); background: var(--w-color-bg); cursor: pointer; font-weight: 600; transition: border-color .15s ease, background .15s ease; }
+.admin-user-role-check:hover { border-color: color-mix(in srgb, var(--w-color-accent) 45%, var(--w-color-border)); }
+.admin-user-role-check:has(input:checked) { border-color: color-mix(in srgb, var(--w-color-accent) 65%, transparent); background: color-mix(in srgb, var(--w-color-accent) 10%, var(--w-color-bg)); }
+.admin-user-role-check input[type=checkbox] { margin-top: .15rem; }
+.admin-user-role-check span { display: grid; gap: .12rem; min-width: 0; }
+.admin-user-role-check strong { font-size: .88rem; color: var(--w-color-text); word-break: break-word; }
+.admin-user-role-check small { font-size: .74rem; color: var(--w-color-text-muted); word-break: break-word; }
+.admin-user-permissions-card { margin-top: 1.25rem; }
+.admin-user-permissions-form { display: grid; gap: .95rem; }
+.admin-user-perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: .55rem; padding: .25rem .75rem .8rem; }
+.admin-user-perm-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; padding: .6rem .7rem; border: 1px solid var(--w-color-border); border-radius: var(--w-radius-md); background: var(--w-color-surface); }
+.admin-user-perm-row[data-state="allow"] { border-color: color-mix(in srgb, var(--w-color-success, #35d39a) 60%, transparent); background: color-mix(in srgb, var(--w-color-success, #35d39a) 8%, var(--w-color-surface)); }
+.admin-user-perm-row[data-state="deny"] { border-color: color-mix(in srgb, var(--w-color-danger, #ff647c) 60%, transparent); background: color-mix(in srgb, var(--w-color-danger, #ff647c) 8%, var(--w-color-surface)); }
+.admin-user-perm-row__info { display: grid; gap: .15rem; min-width: 0; flex: 1 1 170px; }
+.admin-user-perm-row__info code { font-size: .78rem; color: var(--w-color-text); word-break: break-all; }
+.admin-user-perm-row__info small { font-size: .73rem; color: var(--w-color-text-muted); line-height: 1.35; }
+.admin-user-perm-row__controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; flex: 0 0 auto; }
+.admin-perm-choice { display: inline-flex !important; align-items: center; gap: .35rem; padding: .3rem .52rem; border-radius: 8px; border: 1px solid var(--w-color-border); background: var(--w-color-bg); font-size: .74rem; font-weight: 700; cursor: pointer; user-select: none; }
+.admin-perm-choice input[type=checkbox] { width: 15px; height: 15px; min-width: 15px; }
+.admin-perm-choice--allow:has(input:checked) { border-color: color-mix(in srgb, var(--w-color-success, #35d39a) 70%, transparent); color: var(--w-color-success, #35d39a); }
+.admin-perm-choice--deny:has(input:checked) { border-color: color-mix(in srgb, var(--w-color-danger, #ff647c) 70%, transparent); color: var(--w-color-danger, #ff647c); }
+@media (max-width: 640px) {
+  .admin-user-perm-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-user-roles-checkboxes { grid-template-columns: minmax(0, 1fr); }
+}

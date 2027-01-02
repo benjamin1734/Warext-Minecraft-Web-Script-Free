@@ -819,6 +819,9 @@ $notificationIntegrationRoutes(
 $mediaRoutes = require $basePath . '/routes/admin-media.php';
 $mediaRoutes($router, $authService, $permissions, $authMiddleware, $csrfMiddleware, $basePath);
 
+$accessRoutes = require $basePath . '/routes/admin-access.php';
+$accessRoutes($router, $pdo, $authService, $users, $permissions, $bans, $audit, $views, $csrf, $authMiddleware, $csrfMiddleware);
+
 return new Application(
     $router,
     $logger,

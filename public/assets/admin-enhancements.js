@@ -210,3 +210,122 @@
 
   applyActiveTab();
 })();
+
+
+// Role expand/collapse + categorized per-user permission checkboxes
+(() => {
+  'use strict';
+
+  document.querySelectorAll('.admin-roles-editor__form').forEach((form) => {
+    const categories = [...form.querySelectorAll('[data-role-permission-category]')];
+    form.querySelectorAll('[data-role-permission-expand]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const shouldOpen = btn.getAttribute('data-role-permission-expand') === 'open';
+        categories.forEach((cat) => { cat.open = shouldOpen; });
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-user-permissions-editor]').forEach((form) => {
+    const rows = [...form.querySelectorAll('[data-user-perm-row]')];
+    const categories = [...form.querySelectorAll('[data-user-perm-category]')];
+    const search = form.querySelector('[data-user-perm-search]');
+    const summaryEl = form.closest('#admin-user-permissions')?.querySelector('[data-user-perm-summary]');
+
+    const syncState = () => {
+      let totalAllow = 0;
+      let totalDeny = 0;
+      rows.forEach((row) => {
+        const allowBox = row.querySelector('[data-perm-allow]');
+        const denyBox = row.querySelector('[data-perm-deny]');
+        const isAllow = Boolean(allowBox instanceof HTMLInputElement && allowBox.checked);
+        const isDeny = Boolean(denyBox instanceof HTMLInputElement && denyBox.checked);
+        const state = isAllow ? 'allow' : (isDeny ? 'deny' : 'inherit');
+        row.setAttribute('data-state', state);
+        if (isAllow) totalAllow++;
+        if (isDeny) totalDeny++;
+      });
+      if (summaryEl) {
+        summaryEl.textContent = `${totalAllow} izin ver · ${totalDeny} reddet`;
+      }
+      categories.forEach((cat) => {
+        const catRows = [...cat.querySelectorAll('[data-user-perm-row]')];
+        let catAllow = 0;
+        let catDeny = 0;
+        catRows.forEach((r) => {
+          const st = r.getAttribute('data-state');
+          if (st === 'allow') catAllow++;
+          else if (st === 'deny') catDeny++;
+        });
+        const badge = cat.querySelector('[data-user-perm-cat-count]');
+        if (badge) {
+          badge.textContent = `${catAllow} izin · ${catDeny} red / ${catRows.length}`;
+        }
+      });
+    };
+
+    rows.forEach((row) => {
+      const allowBox = row.querySelector('[data-perm-allow]');
+      const denyBox = row.querySelector('[data-perm-deny]');
+      allowBox?.addEventListener('change', () => {
+        if (allowBox.checked && denyBox instanceof HTMLInputElement) {
+          denyBox.checked = false;
+        }
+        syncState();
+      });
+      denyBox?.addEventListener('change', () => {
+        if (denyBox.checked && allowBox instanceof HTMLInputElement) {
+          allowBox.checked = false;
+        }
+        syncState();
+      });
+    });
+
+    form.querySelectorAll('[data-user-perm-expand]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('data-user-perm-expand') === 'open';
+        categories.forEach((cat) => { cat.open = open; });
+      });
+    });
+
+    form.querySelectorAll('[data-user-perm-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.getAttribute('data-user-perm-action') || '';
+        const category = btn.closest('[data-user-perm-category]');
+        const targets = action === 'clear-all'
+          ? rows
+          : [...(category?.querySelectorAll('[data-user-perm-row]') || [])];
+        targets.forEach((row) => {
+          if (action !== 'clear-all' && action !== 'clear-category' && row.hidden) return;
+          const allowBox = row.querySelector('[data-perm-allow]');
+          const denyBox = row.querySelector('[data-perm-deny]');
+          if (action === 'allow-category') {
+            if (allowBox instanceof HTMLInputElement) allowBox.checked = true;
+            if (denyBox instanceof HTMLInputElement) denyBox.checked = false;
+          } else if (action === 'deny-category') {
+            if (allowBox instanceof HTMLInputElement) allowBox.checked = false;
+            if (denyBox instanceof HTMLInputElement) denyBox.checked = true;
+          } else {
+            if (allowBox instanceof HTMLInputElement) allowBox.checked = false;
+            if (denyBox instanceof HTMLInputElement) denyBox.checked = false;
+          }
+        });
+        syncState();
+      });
+    });
+
+    search?.addEventListener('input', () => {
+      const q = search.value.trim().toLocaleLowerCase('tr-TR');
+      rows.forEach((row) => {
+        row.hidden = q !== '' && !row.textContent.toLocaleLowerCase('tr-TR').includes(q);
+      });
+      if (q !== '') {
+        categories.forEach((cat) => {
+          cat.open = [...cat.querySelectorAll('[data-user-perm-row]')].some((row) => !row.hidden);
+        });
+      }
+    });
+
+    syncState();
+  });
+})();

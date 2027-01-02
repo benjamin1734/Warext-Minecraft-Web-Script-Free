@@ -1,10 +1,57 @@
 <?php
 $status=(string)($user['status']??'');
 $statusLabels=['active'=>'Aktif','pending_verification'=>'Doğrulama Bekliyor','suspended'=>'Askıda','disabled'=>'Devre Dışı'];
-$roleOptions=[];
-foreach($allRoles as $role){$roleOptions[(string)$role['role_key']]=(string)$role['name'];}
-$permissionOptions=[];
-foreach($allPermissions as $permission){$permissionOptions[(string)$permission['permission_key']]=(string)$permission['permission_key'];}
+$assignedRoleKeys=[];
+foreach($roles as $role){
+  $rk=trim((string)($role['role_key']??''));
+  if($rk!==''){ $assignedRoleKeys[$rk]=true; }
+}
+$overrideMap=[];
+foreach($permissionOverrides as $ov){
+  $ok=trim((string)($ov['permission_key']??''));
+  $oe=trim((string)($ov['effect']??''));
+  if($ok!==''&&in_array($oe,['allow','deny'],true)){
+    $overrideMap[$ok]=$oe;
+  }
+}
+$permGroupNames=[
+  'admin'=>'Yönetim',
+  'applications'=>'Başvurular',
+  'audit'=>'Denetim',
+  'backups'=>'Yedekleme',
+  'content'=>'İçerik',
+  'delivery'=>'Teslimatlar',
+  'forum'=>'Forum',
+  'gamification'=>'Ödül Sistemi',
+  'gift_cards'=>'Hediye Kartları',
+  'homepage'=>'Ana Sayfa',
+  'integrations'=>'Entegrasyonlar',
+  'minecraft'=>'Minecraft',
+  'modules'=>'Modüller',
+  'orders'=>'Siparişler',
+  'payments'=>'Ödemeler',
+  'permissions'=>'İzin Kataloğu',
+  'roles'=>'Roller ve İzinler',
+  'security'=>'Güvenlik',
+  'settings'=>'Ayarlar',
+  'store'=>'Mağaza',
+  'support'=>'Destek',
+  'system'=>'Sistem',
+  'themes'=>'Temalar',
+  'updates'=>'Güncellemeler',
+  'users'=>'Kullanıcılar',
+  'vote'=>'Oy Sistemi',
+  'wallet'=>'Cüzdan',
+];
+$groupedPermissions=[];
+foreach($allPermissions as $permission){
+  $pk=(string)($permission['permission_key']??'');
+  if($pk===''){ continue; }
+  $prefix=strstr($pk,'.',true)?:'other';
+  $groupedPermissions[$prefix][]=$permission;
+}
+ksort($groupedPermissions);
+
 $displayName=(string)($user['username']??'');
 $minecraftName=(string)($user['username']??'');
 $emailVerified=!empty($user['email_verified_at']);
@@ -56,7 +103,7 @@ $accountProfilePublic=array_key_exists('profile_public',$formValues)?!empty($for
     <a href="#admin-user-account">Hesap bilgileri</a>
     <a href="#admin-user-password">Şifre ve güvenlik</a>
     <a href="#admin-user-roles">Roller</a>
-    <a href="#admin-user-permissions">İzinler</a>
+    <a href="#admin-user-permissions">Özel İzinler</a>
     <a href="#admin-user-moderation">Ban yönetimi</a>
   </nav>
 
@@ -67,7 +114,7 @@ $accountProfilePublic=array_key_exists('profile_public',$formValues)?!empty($for
       <?= $this->render('components.admin.form-field',['name'=>'username','label'=>'Kullanıcı adı (Minecraft)','value'=>$accountUsername,'maxlength'=>16,'required'=>true]) ?>
       <?= $this->render('components.admin.form-field',['name'=>'email','label'=>'E-posta','type'=>'email','value'=>$accountEmail,'maxlength'=>190,'required'=>true]) ?>
       <?= $this->render('components.admin.form-field',['name'=>'status','label'=>'Hesap durumu','value'=>$accountStatus,'type'=>'select','options'=>$statusLabels]) ?>
-<label class="admin-user-account-editor__check"><input type="checkbox" name="email_verified" value="1"<?= $accountEmailVerified?' checked':'' ?>> E-posta doğrulandı</label>
+      <label class="admin-user-account-editor__check"><input type="checkbox" name="email_verified" value="1"<?= $accountEmailVerified?' checked':'' ?>> E-posta doğrulandı</label>
       <label class="admin-user-account-editor__check"><input type="checkbox" name="profile_public" value="1"<?= $accountProfilePublic?' checked':'' ?>> Profili herkese açık</label>
       <button class="btn btn-primary" type="submit">Hesap bilgilerini kaydet</button>
     </form>
@@ -92,24 +139,21 @@ $accountProfilePublic=array_key_exists('profile_public',$formValues)?!empty($for
   <div class="admin-crud-card-grid">
     <section id="admin-user-roles" class="admin-crud-card">
       <div class="admin-crud-card__head"><div><div class="eyebrow">ERİŞİM</div><h2>Roller</h2></div><span><?= count($roles) ?> atanmış</span></div>
-      <div class="admin-role-chips"><?php foreach($roles as $role): ?><span><?= htmlspecialchars((string)($role['name']??''),ENT_QUOTES,'UTF-8') ?></span><?php endforeach; ?><?php if($roles===[]):?><small>Atanmış rol yok.</small><?php endif;?></div>
-      <form method="post" action="/admin/users/<?= (int)$user['id'] ?>/role" data-admin-form>
+      <p class="admin-crud-card__hint">Kutucukları işaretleyerek kullanıcıya birden fazla rol atayabilir veya kaldırabilirsin.</p>
+      <form method="post" action="/admin/users/<?= (int)$user['id'] ?>/roles-sync" data-admin-form>
         <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>">
-        <?= $this->render('components.admin.form-field',['name'=>'role','label'=>'Rol','type'=>'select','options'=>$roleOptions]) ?>
-        <?= $this->render('components.admin.form-field',['name'=>'operation','label'=>'İşlem','type'=>'select','options'=>['assign'=>'Ata','remove'=>'Kaldır']]) ?>
-        <button class="btn btn-primary" type="submit">Rolü Güncelle</button>
-      </form>
-    </section>
-
-    <section id="admin-user-permissions" class="admin-crud-card">
-      <div class="admin-crud-card__head"><div><div class="eyebrow">OVERRIDE</div><h2>Hesap İzni</h2></div><span><?= count($permissionOverrides) ?> özel izin</span></div>
-      <p class="admin-crud-card__hint">Hesap bazlı allow/deny sonucu rol izinlerinden önce değerlendirilir. “Rolü miras al” override kaydını kaldırır.</p>
-      <?php if($permissionOverrides!==[]): ?><div class="admin-user-overrides"><h3>Mevcut özel izinler</h3><?php foreach($permissionOverrides as $override): ?><div><code><?= htmlspecialchars((string)$override['permission_key'],ENT_QUOTES,'UTF-8') ?></code><span class="admin-user-overrides__effect" data-effect="<?= htmlspecialchars((string)$override['effect'],ENT_QUOTES,'UTF-8') ?>"><?= (string)$override['effect']==='allow'?'İzin ver':'Reddedildi' ?></span></div><?php endforeach; ?></div><?php else: ?><p class="admin-crud-card__hint">Özel hesap izni yok; hesap rol izinlerini kullanıyor.</p><?php endif; ?>
-      <form method="post" action="/admin/users/<?= (int)$user['id'] ?>/permission" data-admin-form>
-        <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>">
-        <?= $this->render('components.admin.form-field',['name'=>'permission','label'=>'İzin','type'=>'select','options'=>$permissionOptions]) ?>
-        <?= $this->render('components.admin.form-field',['name'=>'effect','label'=>'Etki','type'=>'select','options'=>['inherit'=>'Rolü miras al','allow'=>'İzin ver','deny'=>'Reddet']]) ?>
-        <button class="btn btn-primary" type="submit">İzni Güncelle</button>
+        <div class="admin-user-roles-checkboxes">
+          <?php foreach($allRoles as $role): $rk=(string)($role['role_key']??''); $rn=(string)($role['name']??$rk); $isChecked=isset($assignedRoleKeys[$rk]); $isSys=in_array(strtolower($rk),['administrator','admin','member'],true); ?>
+            <label class="admin-user-role-check">
+              <input type="checkbox" name="roles[]" value="<?= htmlspecialchars($rk,ENT_QUOTES,'UTF-8') ?>"<?= $isChecked?' checked':'' ?>>
+              <span>
+                <strong><?= htmlspecialchars($rn,ENT_QUOTES,'UTF-8') ?></strong>
+                <small><?= htmlspecialchars($rk,ENT_QUOTES,'UTF-8') ?><?= $isSys?' · Sistem rolü':'' ?></small>
+              </span>
+            </label>
+          <?php endforeach; ?>
+        </div>
+        <button class="btn btn-primary" type="submit">Rolleri Kaydet</button>
       </form>
     </section>
 
@@ -138,4 +182,71 @@ $accountProfilePublic=array_key_exists('profile_public',$formValues)?!empty($for
       <?php endif; ?>
     </section>
   </div>
+
+  <section id="admin-user-permissions" class="admin-crud-card admin-user-permissions-card">
+    <div class="admin-crud-card__head">
+      <div><div class="eyebrow">ROLDEN BAĞIMSIZ ÖZEL İZİNLER</div><h2>Kullanıcı İzin İstisnaları</h2></div>
+      <span data-user-perm-summary><?= count(array_filter($overrideMap, static fn($e) => $e === 'allow')) ?> izin ver · <?= count(array_filter($overrideMap, static fn($e) => $e === 'deny')) ?> reddet</span>
+    </div>
+    <p class="admin-crud-card__hint">Kullanıcıya rollerinden bağımsız olarak tek tek veya kategori bazında özel izin verebilir (✓) ya da reddedebilirsin (✕). İkisi de işaretli değilse kullanıcının rol izinleri geçerli olur.</p>
+    <form method="post" action="/admin/users/<?= (int)$user['id'] ?>/permissions-batch" class="admin-user-permissions-form" data-user-permissions-editor data-admin-form>
+      <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string)$csrf,ENT_QUOTES,'UTF-8') ?>">
+      <div class="admin-roles-permission-tools">
+        <label><span class="sr-only">İzin ara</span><input type="search" placeholder="İzin anahtarı veya açıklama ara…" data-user-perm-search></label>
+        <button class="btn btn-sm" type="button" data-user-perm-expand="open">Tümünü Aç</button>
+        <button class="btn btn-sm" type="button" data-user-perm-expand="close">Tümünü Kapat</button>
+        <button class="btn btn-sm" type="button" data-user-perm-action="clear-all">Tüm Özel İzinleri Sıfırla</button>
+      </div>
+      <div class="admin-role-permission-categories">
+        <?php $firstCat=true; foreach($groupedPermissions as $prefix=>$items):
+          $allowCat=0; $denyCat=0;
+          foreach($items as $pItem){
+            $ovEff=$overrideMap[(string)($pItem['permission_key']??'')]??'';
+            if($ovEff==='allow') $allowCat++;
+            elseif($ovEff==='deny') $denyCat++;
+          }
+          $openCat=$firstCat||$allowCat>0||$denyCat>0;
+        ?>
+          <details class="admin-role-permission-category admin-user-perm-category" data-user-perm-category<?= $openCat?' open':'' ?>>
+            <summary>
+              <span><?= htmlspecialchars($permGroupNames[$prefix]??ucfirst(str_replace('_',' ',$prefix)),ENT_QUOTES,'UTF-8') ?></span>
+              <small data-user-perm-cat-count><?= $allowCat ?> izin · <?= $denyCat ?> red / <?= count($items) ?></small>
+            </summary>
+            <div class="admin-role-permission-category__tools">
+              <button class="btn btn-sm" type="button" data-user-perm-action="allow-category">Tümüne İzin Ver</button>
+              <button class="btn btn-sm" type="button" data-user-perm-action="deny-category">Tümünü Reddet</button>
+              <button class="btn btn-sm" type="button" data-user-perm-action="clear-category">Kategoriyi Sıfırla</button>
+            </div>
+            <div class="admin-user-perm-grid">
+              <?php foreach($items as $permission):
+                $pkey=(string)($permission['permission_key']??'');
+                $pdesc=(string)($permission['description']??'');
+                $eff=$overrideMap[$pkey]??'';
+              ?>
+                <div class="admin-user-perm-row" data-user-perm-row data-state="<?= htmlspecialchars($eff?:'inherit',ENT_QUOTES,'UTF-8') ?>">
+                  <div class="admin-user-perm-row__info">
+                    <strong><code><?= htmlspecialchars($pkey,ENT_QUOTES,'UTF-8') ?></code></strong>
+                    <?php if($pdesc!==''): ?><small><?= htmlspecialchars($pdesc,ENT_QUOTES,'UTF-8') ?></small><?php endif; ?>
+                  </div>
+                  <div class="admin-user-perm-row__controls">
+                    <label class="admin-perm-choice admin-perm-choice--allow">
+                      <input type="checkbox" name="allow_permissions[]" value="<?= htmlspecialchars($pkey,ENT_QUOTES,'UTF-8') ?>" data-perm-allow<?= $eff==='allow'?' checked':'' ?>>
+                      <span>İzin Ver</span>
+                    </label>
+                    <label class="admin-perm-choice admin-perm-choice--deny">
+                      <input type="checkbox" name="deny_permissions[]" value="<?= htmlspecialchars($pkey,ENT_QUOTES,'UTF-8') ?>" data-perm-deny<?= $eff==='deny'?' checked':'' ?>>
+                      <span>Reddet</span>
+                    </label>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          </details>
+        <?php $firstCat=false; endforeach; ?>
+      </div>
+      <div class="admin-roles-editor__footer">
+        <button class="btn btn-primary" type="submit">Özel İzinleri Kaydet</button>
+      </div>
+    </form>
+  </section>
 </section>
