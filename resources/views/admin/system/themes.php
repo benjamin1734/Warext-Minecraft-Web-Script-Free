@@ -1,6 +1,6 @@
 <?php
 $selectedKey = is_array($selectedTheme ?? null) ? (string) ($selectedTheme['key'] ?? '') : '';
-$studioGroups = is_array($studio['schema']['groups'] ?? null) ? $studio['schema']['groups'] : [];
+$studioGroups = is_array($studio['schema']['groups'] ?? null) ? array_values($studio['schema']['groups']) : [];
 $studioValues = [];
 if (is_array($studio ?? null)) {
     $studioValues = !empty($studio['has_draft'])
@@ -26,7 +26,6 @@ $studioFieldCount = 0;
 foreach ($studioGroups as $studioGroup) {
     $studioFieldCount += count((array) ($studioGroup['settings'] ?? []));
 }
-$draftFieldCount = is_array($studio['draft'] ?? null) ? count($studio['draft']) : 0;
 $previewingTheme = null;
 foreach (($themes ?? []) as $themeRow) {
     if (is_array($themeRow) && !empty($themeRow['preview'])) {
@@ -34,6 +33,78 @@ foreach (($themes ?? []) as $themeRow) {
         break;
     }
 }
+
+$categorySpecs = [
+    'appearance' => [
+        'label' => 'Görünüm & Tasarım',
+        'icon' => 'sparkles',
+        'keys' => ['general', 'colors', 'typography', 'cards', 'mode', 'motion', 'texture', 'background', 'theme', 'palette'],
+    ],
+    'chrome' => [
+        'label' => 'Üst Alan & Alt Bilgi',
+        'icon' => 'layers',
+        'keys' => ['header', 'navbar', 'hero', 'global_hero', 'slider', 'footer', 'sidebar'],
+    ],
+    'pages' => [
+        'label' => 'Sayfa & Bölüm Yapıları',
+        'icon' => 'book-open',
+        'keys' => ['homepage', 'store', 'forum', 'profile', 'imagery', 'advanced', 'news', 'support', 'applications', 'servers', 'members', 'marketplace', 'legal'],
+    ],
+    'copy' => [
+        'label' => 'Metin & Çeviriler',
+        'icon' => 'file-text',
+        'keys' => ['navigation', 'copy'],
+    ],
+    'custom' => [
+        'label' => 'Tema Özel Ayarları',
+        'icon' => 'package',
+        'keys' => [],
+    ],
+];
+$categorizedGroups = [];
+foreach ($categorySpecs as $catKey => $catSpec) {
+    $categorizedGroups[$catKey] = [
+        'key' => $catKey,
+        'label' => $catSpec['label'],
+        'icon' => $catSpec['icon'],
+        'items' => [],
+    ];
+}
+$groupToCategory = [];
+foreach ($studioGroups as $group) {
+    $gKey = (string) ($group['key'] ?? '');
+    $matchedCat = 'custom';
+    if ($gKey !== '' && (str_starts_with($gKey, 'copy') || in_array($gKey, $categorySpecs['copy']['keys'], true))) {
+        $matchedCat = 'copy';
+    } else {
+        foreach (['appearance', 'chrome', 'pages'] as $candidateCat) {
+            if (in_array($gKey, $categorySpecs[$candidateCat]['keys'], true)) {
+                $matchedCat = $candidateCat;
+                break;
+            }
+        }
+    }
+    $categorizedGroups[$matchedCat]['items'][] = $group;
+    $groupToCategory[$gKey] = [
+        'key' => $matchedCat,
+        'label' => $categorizedGroups[$matchedCat]['label'],
+    ];
+}
+$categorizedGroups = array_values(array_filter($categorizedGroups, static fn(array $cat): bool => $cat['items'] !== []));
+
+$requestedGroup = trim((string) ($_POST['active_group'] ?? $_GET['group'] ?? ''));
+$validGroupKeys = array_map(static fn(array $group): string => (string) ($group['key'] ?? ''), $studioGroups);
+$activeGroupKey = in_array($requestedGroup, $validGroupKeys, true) ? $requestedGroup : (string) ($validGroupKeys[0] ?? '');
+$activeGroupMeta = null;
+foreach ($studioGroups as $group) {
+    if ((string) ($group['key'] ?? '') === $activeGroupKey) {
+        $activeGroupMeta = $group;
+        break;
+    }
+}
+$activeCatLabel = $groupToCategory[$activeGroupKey]['label'] ?? 'Tema Ayarları';
+$activeGroupLabel = (string) ($activeGroupMeta['label'] ?? $activeGroupKey);
+$activeGroupFieldCount = count((array) ($activeGroupMeta['settings'] ?? []));
 ?>
 
 <section class="admin-section theme-studio theme-studio-v3">
@@ -41,7 +112,7 @@ foreach (($themes ?? []) as $themeRow) {
     <div>
       <div class="eyebrow">TEMA SİSTEMİ 2.0</div>
       <h1>Tema Stüdyosu</h1>
-      <p>Tema paketlerini yönet, şemaya bağlı ayarları taslakta düzenle, site önizlemesini aç ve hazır olduğunda yayınla.</p>
+      <p>Tema ayarlarını sol kategorilerden seçerek düzenle ve doğrudan canlı temaya kaydet.</p>
     </div>
     <div class="theme-studio-hero__actions">
       <?php if (is_array($previewingTheme)): ?>
@@ -55,14 +126,13 @@ foreach (($themes ?? []) as $themeRow) {
     </div>
   </header>
 
-  <section class="theme-studio-v3__summary" aria-label="Tema Stüdyosu özeti">
+  <section class="theme-studio-v3__summary theme-studio-v3__summary--compact" aria-label="Tema Stüdyosu özeti">
     <article><small>Kurulu tema</small><strong><?= count($themes ?? []) ?></strong></article>
     <article><small>Ayar grubu</small><strong><?= count($studioGroups) ?></strong></article>
-    <article><small>Ayar sayısı</small><strong><?= $studioFieldCount ?></strong></article>
-    <article><small>Taslak alanı</small><strong><?= $draftFieldCount ?></strong></article>
+    <article><small>Toplam ayar</small><strong><?= $studioFieldCount ?></strong></article>
   </section>
 
-  <?php if (!empty($message)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'success','title'=>'Tema Stüdyosu güncellendi','message'=>(string)$message]) ?><?php endif; ?>
+  <?php if (!empty($message)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'success','title'=>'Tema ayarları güncellendi','message'=>(string)$message]) ?><?php endif; ?>
   <?php if (!empty($error)): ?><?= $this->render('components.ui.feedback',['kind'=>'alert','variant'=>'danger','title'=>'Tema Stüdyosu işlemi başarısız','message'=>(string)$error]) ?><?php endif; ?>
 
   <p class="notice">Ücretsiz sürüm varsayılan Default temasını içerir. Yeni tema paketi ekleme bu sürümde kapalıdır.</p>
@@ -81,7 +151,7 @@ foreach (($themes ?? []) as $themeRow) {
           $compatible = !empty($item['compatible']);
         ?>
         <article class="theme-card<?= $isSelected ? ' is-selected' : '' ?><?= !empty($item['current']) ? ' is-active' : '' ?>">
-          <a class="theme-card__preview" href="/admin/themes?theme=<?= rawurlencode($key) ?>" aria-label="<?= htmlspecialchars((string) $item['name'], ENT_QUOTES, 'UTF-8') ?> ayarlarını aç">
+          <a class="theme-card__preview" href="/admin/themes?theme=<?= rawurlencode($key) ?>#theme-editor" aria-label="<?= htmlspecialchars((string) $item['name'], ENT_QUOTES, 'UTF-8') ?> ayarlarını aç">
             <?php if (!empty($item['preview_url'])): ?>
               <img src="<?= htmlspecialchars((string) $item['preview_url'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars((string) $item['name'], ENT_QUOTES, 'UTF-8') ?> tema önizlemesi" loading="lazy" decoding="async">
             <?php else: ?>
@@ -104,11 +174,10 @@ foreach (($themes ?? []) as $themeRow) {
               <span><?= htmlspecialchars((string) ($item['author'] ?? 'Bilinmiyor'), ENT_QUOTES, 'UTF-8') ?></span>
               <span class="<?= $compatible ? 'is-ok' : 'is-bad' ?>"><?= $compatible ? 'Uyumlu' : 'Uyumsuz / varsayılan temaya dönüş' ?></span>
               <?php if (!empty($item['trusted_php'])): ?><span>Güvenilir PHP görünümü</span><?php endif; ?>
-              <?php if (!empty($item['studio']['has_draft'])): ?><span class="is-draft">Taslak var</span><?php endif; ?>
             </div>
             <?php if (!empty($item['studio_error'])): ?><p class="notice error"><?= htmlspecialchars((string) $item['studio_error'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
             <div class="theme-card__actions">
-              <a class="btn" href="/admin/themes?theme=<?= rawurlencode($key) ?>">Düzenle</a>
+              <a class="btn" href="/admin/themes?theme=<?= rawurlencode($key) ?>#theme-editor">Düzenle</a>
               <form method="post" action="/admin/themes/preview">
                 <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="theme_key" value="<?= htmlspecialchars($key, ENT_QUOTES, 'UTF-8') ?>">
@@ -134,7 +203,7 @@ foreach (($themes ?? []) as $themeRow) {
   </section>
 
   <?php if (is_array($selectedTheme ?? null)): ?>
-    <section class="theme-editor" id="theme-editor">
+    <section class="theme-editor" id="theme-editor" data-theme-active-group="<?= htmlspecialchars($activeGroupKey, ENT_QUOTES, 'UTF-8') ?>">
       <aside class="theme-editor__sidebar">
         <div class="theme-editor__identity">
           <div class="eyebrow">Düzenlenen Tema</div>
@@ -143,51 +212,78 @@ foreach (($themes ?? []) as $themeRow) {
           <div class="theme-editor__status">
             <?php if (!empty($selectedTheme['current'])): ?><span class="theme-badge theme-badge--active">Aktif</span><?php endif; ?>
             <?php if (!empty($selectedTheme['preview'])): ?><span class="theme-badge">Önizleniyor</span><?php endif; ?>
-            <?php if (!empty($studio['has_draft'])): ?><span class="theme-badge theme-badge--draft">Yayınlanmamış taslak</span><?php endif; ?>
           </div>
         </div>
+
         <?php if (!empty($studioGroups)): ?>
           <div class="theme-editor__find" role="search">
-            <label for="theme-settings-search">Tema ayarlarında ara</label>
-            <input id="theme-settings-search" type="search" placeholder="Renk, logo, başlık…" autocomplete="off" data-theme-studio-search>
+            <label for="theme-settings-search">Ayar veya bölüm ara</label>
+            <input id="theme-settings-search" type="search" placeholder="Renk, logo, başlık, hero…" autocomplete="off" data-theme-studio-search>
             <output data-theme-search-status aria-live="polite"><?= $studioFieldCount ?> ayar · <?= count($studioGroups) ?> grup</output>
           </div>
-          <nav class="theme-editor__nav" aria-label="Tema ayar grupları">
-            <?php foreach ($studioGroups as $group): ?>
-              <a href="#theme-group-<?= htmlspecialchars((string) $group['key'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $group['label'], ENT_QUOTES, 'UTF-8') ?></a>
+
+          <nav class="theme-editor__nav theme-sidebar-cats" aria-label="Tema ayar kategorileri">
+            <?php foreach ($categorizedGroups as $category): ?>
+              <?php
+                $catContainsActive = false;
+                foreach ($category['items'] as $catGroupItem) {
+                    if ((string) ($catGroupItem['key'] ?? '') === $activeGroupKey) {
+                        $catContainsActive = true;
+                        break;
+                    }
+                }
+              ?>
+              <details class="theme-sidebar-cat" data-theme-cat="<?= htmlspecialchars((string) $category['key'], ENT_QUOTES, 'UTF-8') ?>"<?= $catContainsActive ? ' open' : '' ?>>
+                <summary class="theme-sidebar-cat__summary">
+                  <span class="theme-sidebar-cat__icon" aria-hidden="true"><?= $this->render('components.ui.icon', ['name' => (string) $category['icon']]) ?></span>
+                  <span class="theme-sidebar-cat__label"><?= htmlspecialchars((string) $category['label'], ENT_QUOTES, 'UTF-8') ?></span>
+                  <span class="theme-sidebar-cat__chevron" aria-hidden="true"><?= $this->render('components.ui.icon', ['name' => 'chevron-down']) ?></span>
+                </summary>
+                <div class="theme-sidebar-cat__items">
+                  <?php foreach ($category['items'] as $group): ?>
+                    <?php
+                      $gKey = (string) ($group['key'] ?? '');
+                      $gLabel = (string) ($group['label'] ?? $gKey);
+                      $gCount = count((array) ($group['settings'] ?? []));
+                      $isActiveBtn = $gKey === $activeGroupKey;
+                    ?>
+                    <button
+                      type="button"
+                      class="theme-sidebar-link<?= $isActiveBtn ? ' is-active' : '' ?>"
+                      data-theme-group-trigger="<?= htmlspecialchars($gKey, ENT_QUOTES, 'UTF-8') ?>"
+                      data-theme-cat-label="<?= htmlspecialchars((string) $category['label'], ENT_QUOTES, 'UTF-8') ?>"
+                      data-theme-group-label="<?= htmlspecialchars($gLabel, ENT_QUOTES, 'UTF-8') ?>"
+                      data-theme-group-count="<?= $gCount ?>"
+                      aria-current="<?= $isActiveBtn ? 'page' : 'false' ?>"
+                    >
+                      <span><?= htmlspecialchars($gLabel, ENT_QUOTES, 'UTF-8') ?></span>
+                      <small><?= $gCount ?></small>
+                    </button>
+                  <?php endforeach; ?>
+                </div>
+              </details>
             <?php endforeach; ?>
           </nav>
         <?php endif; ?>
-        <div class="theme-editor__side-actions">
-          <?php if ($selectedKey !== 'default'): ?>
+
+        <?php if ($selectedKey !== 'default' && empty($selectedTheme['current'])): ?>
+          <div class="theme-editor__side-actions">
             <form method="post" action="/admin/themes/<?= rawurlencode($selectedKey) ?>/package/delete" data-confirm="Bu temayı kaldırmak istiyor musun?">
               <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
-              <button class="btn btn-danger-outline" type="submit"<?= !empty($selectedTheme['current']) ? ' disabled' : '' ?>>Temayı Sil</button>
+              <button class="btn btn-danger-outline" type="submit">Temayı Sil</button>
             </form>
-          <?php else: ?>
-            <p class="muted">Varsayılan (Default) tema silinemez; core release ile güncellenir.</p>
-          <?php endif; ?>
-        </div>
+          </div>
+        <?php endif; ?>
       </aside>
 
       <div class="theme-editor__main">
-        <?php if (!empty($selectedTheme['compatible']) && is_array($studio ?? null)): ?>
+        <?php if (!empty($selectedTheme['compatible']) && is_array($studio ?? null) && !empty($studioGroups)): ?>
           <div class="theme-editor__toolbar">
             <div>
-              <strong><?= !empty($studio['has_draft']) ? 'Taslak düzenleniyor' : 'Yayınlanmış ayarlar' ?></strong>
-              <span class="muted"><?= !empty($studio['has_draft']) ? 'Ziyaretçilerin gördüğü site değişmedi; taslağı önizleyebilir veya yayınlayabilirsin.' : 'Yaptığın değişiklikler önce taslak olarak kaydedilir.' ?></span>
+              <strong data-theme-active-crumb><?= htmlspecialchars($activeCatLabel . ' / ' . $activeGroupLabel . ' · ' . $activeGroupFieldCount . ' ayar', ENT_QUOTES, 'UTF-8') ?></strong>
+              <span class="muted">Değişiklikler kaydedildiği anda doğrudan tema ayarlarına uygulanır.</span>
             </div>
             <div class="theme-editor__toolbar-actions">
-              <?php if (!empty($studio['has_draft'])): ?>
-                <form method="post" action="/admin/themes/<?= rawurlencode($selectedKey) ?>/publish">
-                  <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
-                  <button class="btn btn-primary" type="submit">Taslağı Yayınla</button>
-                </form>
-                <form method="post" action="/admin/themes/<?= rawurlencode($selectedKey) ?>/draft/revert" data-confirm="Yayınlanmamış tüm tema değişiklikleri geri alınacak.">
-                  <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
-                  <button class="btn" type="submit">Taslağı Geri Al</button>
-                </form>
-              <?php endif; ?>
               <form method="post" action="/admin/themes/<?= rawurlencode($selectedKey) ?>/settings/reset" data-confirm="Tema ayarları paket varsayılanlarına dönecek.">
                 <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
                 <button class="btn" type="submit">Varsayılana Dön</button>
@@ -195,88 +291,107 @@ foreach (($themes ?? []) as $themeRow) {
             </div>
           </div>
 
-          <form class="theme-settings-form" method="post" action="/admin/themes/<?= rawurlencode($selectedKey) ?>/draft" data-theme-studio-form>
-            <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
+          <div class="empty-state" data-theme-search-empty hidden>
+            <strong>Aramayla eşleşen tema ayarı bulunamadı.</strong>
+            <span>Arama kutusunu temizleyip sol menüden bir kategori seçebilirsin.</span>
+          </div>
 
-            <?php foreach ($studioGroups as $groupIndex => $group): ?>
-              <details class="theme-settings-group" data-theme-search-group id="theme-group-<?= htmlspecialchars((string) $group['key'], ENT_QUOTES, 'UTF-8') ?>"<?= ($groupIndex === 0 || !empty($error)) ? ' open' : '' ?>>
-                <summary>
-                  <span><strong><?= htmlspecialchars((string) $group['label'], ENT_QUOTES, 'UTF-8') ?></strong><?php if (!empty($group['description'])): ?><small><?= htmlspecialchars((string) $group['description'], ENT_QUOTES, 'UTF-8') ?></small><?php endif; ?></span>
-                  <span><?= count((array) ($group['settings'] ?? [])) ?> ayar</span>
-                </summary>
-                <div class="theme-settings-grid">
-                  <?php foreach (($group['settings'] ?? []) as $definition): ?>
-                    <?php
-                      $fieldKey = (string) $definition['key'];
-                      $fieldType = (string) $definition['type'];
-                      $value = (string) ($studioValues[$fieldKey] ?? '');
-                      $fieldId = 'theme-setting-' . preg_replace('/[^a-zA-Z0-9_-]+/', '-', $fieldKey);
-                      $options = is_array($definition['options'] ?? null) ? $definition['options'] : [];
-                    ?>
-                    <div class="theme-setting theme-setting--<?= htmlspecialchars($fieldType, ENT_QUOTES, 'UTF-8') ?>" data-theme-setting="<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>">
-                      <div class="theme-setting__head">
-                        <label for="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $definition['label'], ENT_QUOTES, 'UTF-8') ?></label>
-                        <?php if ($fieldType === 'range'): ?><output for="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" data-theme-range-output><?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?></output><?php endif; ?>
-                      </div>
+          <div class="theme-group-panels" data-theme-panels-wrap>
+            <?php foreach ($studioGroups as $group): ?>
+              <?php
+                $gKey = (string) ($group['key'] ?? '');
+                $gLabel = (string) ($group['label'] ?? $gKey);
+                $gDesc = (string) ($group['description'] ?? '');
+                $gSettings = (array) ($group['settings'] ?? []);
+                $isActivePanel = $gKey === $activeGroupKey;
+              ?>
+              <section class="theme-group-panel<?= $isActivePanel ? ' is-active' : '' ?>" data-theme-group-panel="<?= htmlspecialchars($gKey, ENT_QUOTES, 'UTF-8') ?>" id="theme-group-<?= htmlspecialchars($gKey, ENT_QUOTES, 'UTF-8') ?>"<?= $isActivePanel ? '' : ' hidden' ?>>
+                <form class="theme-settings-form" method="post" action="/admin/themes/<?= rawurlencode($selectedKey) ?>/draft" data-theme-studio-form data-theme-group-form="<?= htmlspecialchars($gKey, ENT_QUOTES, 'UTF-8') ?>">
+                  <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf, ENT_QUOTES, 'UTF-8') ?>">
+                  <input type="hidden" name="active_group" value="<?= htmlspecialchars($gKey, ENT_QUOTES, 'UTF-8') ?>">
 
-                      <?php if ($fieldType === 'color'): ?>
-                        <div class="theme-color-field">
-                          <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="color" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>">
-                          <code><?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?></code>
-                        </div>
-                      <?php elseif (in_array($fieldType, ['select','enum'], true)): ?>
-                        <select id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]">
-                          <?php foreach ($options as $optionKey => $label): ?><option value="<?= htmlspecialchars((string) $optionKey, ENT_QUOTES, 'UTF-8') ?>"<?= $value === (string) $optionKey ? ' selected' : '' ?>><?= htmlspecialchars($optionLabel($label), ENT_QUOTES, 'UTF-8') ?></option><?php endforeach; ?>
-                        </select>
-                      <?php elseif ($fieldType === 'toggle'): ?>
-                        <label class="theme-toggle" for="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>">
-                          <input type="hidden" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="0">
-                          <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="checkbox" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="1"<?= $value === '1' ? ' checked' : '' ?>>
-                          <span aria-hidden="true"></span><strong><?= $value === '1' ? 'Açık' : 'Kapalı' ?></strong>
-                        </label>
-                      <?php elseif ($fieldType === 'range'): ?>
-                        <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="range" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" min="<?= htmlspecialchars((string) ($definition['min'] ?? 0), ENT_QUOTES, 'UTF-8') ?>" max="<?= htmlspecialchars((string) ($definition['max'] ?? 100), ENT_QUOTES, 'UTF-8') ?>" step="<?= htmlspecialchars((string) ($definition['step'] ?? 1), ENT_QUOTES, 'UTF-8') ?>" data-theme-range>
-                      <?php elseif ($fieldType === 'textarea'): ?>
-                        <textarea id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" rows="5" maxlength="<?= (int) ($definition['max_length'] ?? 12000) ?>" placeholder="<?= htmlspecialchars((string) ($definition['placeholder'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?></textarea>
-                      <?php elseif ($fieldType === 'image'): ?>
-                        <div class="theme-image-field">
-                          <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="text" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" placeholder="<?= htmlspecialchars((string) ($definition['placeholder'] ?? '/uploads/... veya theme://assets/...'), ENT_QUOTES, 'UTF-8') ?>" data-theme-image-input>
-                          <button class="btn" type="button" data-theme-image-clear>Temizle</button>
-                          <div class="theme-image-preview" data-theme-image-preview><?php if ($value !== '' && (str_starts_with($value, '/') || str_starts_with($value, 'https://'))): ?><img src="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" alt="Seçili görsel önizlemesi" loading="lazy" decoding="async"><?php else: ?><span class="muted">Görsel yolu seçilmedi.</span><?php endif; ?></div>
-                        </div>
-                      <?php elseif ($fieldType === 'url'): ?>
-                        <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="text" inputmode="url" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" placeholder="<?= htmlspecialchars((string) ($definition['placeholder'] ?? 'https:// veya /site-yolu'), ENT_QUOTES, 'UTF-8') ?>">
-                      <?php elseif ($fieldType === 'section_order'): ?>
-                        <?php $ordered = array_values(array_filter(array_map('trim', explode(',', $value)))); $allKeys = array_values(array_unique(array_merge($ordered, array_map('strval', array_keys($options))))); ?>
-                        <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="hidden" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" data-theme-order-value>
-                        <ol class="theme-order-list" data-theme-order-list>
-                          <?php foreach ($allKeys as $sectionKey): ?>
-                            <li draggable="true" data-theme-order-item="<?= htmlspecialchars($sectionKey, ENT_QUOTES, 'UTF-8') ?>">
-                              <span class="theme-order-handle" aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'move']) ?></span>
-                              <label><input type="checkbox" data-theme-order-enabled<?= in_array($sectionKey, $ordered, true) ? ' checked' : '' ?>> <span><?= htmlspecialchars($optionLabel($options[$sectionKey] ?? $sectionKey), ENT_QUOTES, 'UTF-8') ?></span></label>
-                              <div><button type="button" class="btn" data-theme-order-move="up" aria-label="Yukarı taşı"><?= $this->render('components.ui.icon',['name'=>'arrow-up']) ?></button><button type="button" class="btn" data-theme-order-move="down" aria-label="Aşağı taşı"><?= $this->render('components.ui.icon',['name'=>'arrow-down']) ?></button></div>
-                            </li>
-                          <?php endforeach; ?>
-                        </ol>
-                      <?php else: ?>
-                        <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="text" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" maxlength="<?= (int) ($definition['max_length'] ?? 500) ?>" placeholder="<?= htmlspecialchars((string) ($definition['placeholder'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-                      <?php endif; ?>
-
-                      <?php if (!empty($definition['help'])): ?><small class="theme-setting__help"><?= htmlspecialchars((string) $definition['help'], ENT_QUOTES, 'UTF-8') ?></small><?php endif; ?>
+                  <div class="theme-group-panel__head">
+                    <div>
+                      <span class="eyebrow"><?= htmlspecialchars($groupToCategory[$gKey]['label'] ?? 'Tema Ayarı', ENT_QUOTES, 'UTF-8') ?></span>
+                      <h3><?= htmlspecialchars($gLabel, ENT_QUOTES, 'UTF-8') ?></h3>
+                      <?php if ($gDesc !== ''): ?><p><?= htmlspecialchars($gDesc, ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
                     </div>
-                  <?php endforeach; ?>
-                </div>
-              </details>
-            <?php endforeach; ?>
+                    <span class="badge-label"><?= count($gSettings) ?> ayar</span>
+                  </div>
 
-            <div class="theme-editor__savebar">
-              <span class="muted" data-theme-dirty-state>Kaydedilmemiş değişiklik yok.</span>
-              <div>
-                <button class="btn" type="submit">Taslak Kaydet</button>
-                <button class="btn btn-primary" type="submit" formaction="/admin/themes/<?= rawurlencode($selectedKey) ?>/draft/preview">Taslağı Önizle</button>
-              </div>
-            </div>
-          </form>
+                  <div class="theme-settings-grid">
+                    <?php foreach ($gSettings as $definition): ?>
+                      <?php
+                        $fieldKey = (string) $definition['key'];
+                        $fieldType = (string) $definition['type'];
+                        $value = (string) ($studioValues[$fieldKey] ?? '');
+                        $fieldId = 'theme-setting-' . preg_replace('/[^a-zA-Z0-9_-]+/', '-', $fieldKey);
+                        $options = is_array($definition['options'] ?? null) ? $definition['options'] : [];
+                      ?>
+                      <div class="theme-setting theme-setting--<?= htmlspecialchars($fieldType, ENT_QUOTES, 'UTF-8') ?>" data-theme-setting="<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>">
+                        <div class="theme-setting__head">
+                          <label for="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $definition['label'], ENT_QUOTES, 'UTF-8') ?></label>
+                          <?php if ($fieldType === 'range'): ?><output for="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" data-theme-range-output><?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?></output><?php endif; ?>
+                        </div>
+
+                        <?php if ($fieldType === 'color'): ?>
+                          <div class="theme-color-field">
+                            <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="color" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>">
+                            <code><?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?></code>
+                          </div>
+                        <?php elseif (in_array($fieldType, ['select','enum'], true)): ?>
+                          <select id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]">
+                            <?php foreach ($options as $optionKey => $label): ?><option value="<?= htmlspecialchars((string) $optionKey, ENT_QUOTES, 'UTF-8') ?>"<?= $value === (string) $optionKey ? ' selected' : '' ?>><?= htmlspecialchars($optionLabel($label), ENT_QUOTES, 'UTF-8') ?></option><?php endforeach; ?>
+                          </select>
+                        <?php elseif ($fieldType === 'toggle'): ?>
+                          <label class="theme-toggle" for="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>">
+                            <input type="hidden" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="0">
+                            <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="checkbox" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="1"<?= $value === '1' ? ' checked' : '' ?>>
+                            <span aria-hidden="true"></span><strong><?= $value === '1' ? 'Açık' : 'Kapalı' ?></strong>
+                          </label>
+                        <?php elseif ($fieldType === 'range'): ?>
+                          <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="range" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" min="<?= htmlspecialchars((string) ($definition['min'] ?? 0), ENT_QUOTES, 'UTF-8') ?>" max="<?= htmlspecialchars((string) ($definition['max'] ?? 100), ENT_QUOTES, 'UTF-8') ?>" step="<?= htmlspecialchars((string) ($definition['step'] ?? 1), ENT_QUOTES, 'UTF-8') ?>" data-theme-range>
+                        <?php elseif ($fieldType === 'textarea'): ?>
+                          <textarea id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" rows="5" maxlength="<?= (int) ($definition['max_length'] ?? 12000) ?>" placeholder="<?= htmlspecialchars((string) ($definition['placeholder'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?></textarea>
+                        <?php elseif ($fieldType === 'image'): ?>
+                          <div class="theme-image-field">
+                            <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="text" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" placeholder="<?= htmlspecialchars((string) ($definition['placeholder'] ?? '/uploads/... veya theme://assets/...'), ENT_QUOTES, 'UTF-8') ?>" data-theme-image-input>
+                            <button class="btn" type="button" data-theme-image-clear>Temizle</button>
+                            <div class="theme-image-preview" data-theme-image-preview><?php if ($value !== '' && (str_starts_with($value, '/') || str_starts_with($value, 'https://'))): ?><img src="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" alt="Seçili görsel önizlemesi" loading="lazy" decoding="async"><?php else: ?><span class="muted">Görsel yolu seçilmedi.</span><?php endif; ?></div>
+                          </div>
+                        <?php elseif ($fieldType === 'url'): ?>
+                          <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="text" inputmode="url" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" placeholder="<?= htmlspecialchars((string) ($definition['placeholder'] ?? 'https:// veya /site-yolu'), ENT_QUOTES, 'UTF-8') ?>">
+                        <?php elseif ($fieldType === 'section_order'): ?>
+                          <?php $ordered = array_values(array_filter(array_map('trim', explode(',', $value)))); $allKeys = array_values(array_unique(array_merge($ordered, array_map('strval', array_keys($options))))); ?>
+                          <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="hidden" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" data-theme-order-value>
+                          <ol class="theme-order-list" data-theme-order-list>
+                            <?php foreach ($allKeys as $sectionKey): ?>
+                              <li draggable="true" data-theme-order-item="<?= htmlspecialchars($sectionKey, ENT_QUOTES, 'UTF-8') ?>">
+                                <span class="theme-order-handle" aria-hidden="true"><?= $this->render('components.ui.icon',['name'=>'move']) ?></span>
+                                <label><input type="checkbox" data-theme-order-enabled<?= in_array($sectionKey, $ordered, true) ? ' checked' : '' ?>> <span><?= htmlspecialchars($optionLabel($options[$sectionKey] ?? $sectionKey), ENT_QUOTES, 'UTF-8') ?></span></label>
+                                <div><button type="button" class="btn" data-theme-order-move="up" aria-label="Yukarı taşı"><?= $this->render('components.ui.icon',['name'=>'arrow-up']) ?></button><button type="button" class="btn" data-theme-order-move="down" aria-label="Aşağı taşı"><?= $this->render('components.ui.icon',['name'=>'arrow-down']) ?></button></div>
+                              </li>
+                            <?php endforeach; ?>
+                          </ol>
+                        <?php else: ?>
+                          <input id="<?= htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8') ?>" type="text" name="settings[<?= htmlspecialchars($fieldKey, ENT_QUOTES, 'UTF-8') ?>]" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>" maxlength="<?= (int) ($definition['max_length'] ?? 500) ?>" placeholder="<?= htmlspecialchars((string) ($definition['placeholder'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                        <?php endif; ?>
+
+                        <?php if (!empty($definition['help'])): ?><small class="theme-setting__help"><?= htmlspecialchars((string) $definition['help'], ENT_QUOTES, 'UTF-8') ?></small><?php endif; ?>
+                      </div>
+                    <?php endforeach; ?>
+                  </div>
+
+                  <div class="theme-editor__savebar">
+                    <span class="muted" data-theme-dirty-state>Kaydedilmemiş değişiklik yok.</span>
+                    <div>
+                      <button class="btn btn-primary" type="submit"><?= $this->render('components.ui.icon', ['name' => 'check']) ?> Ayarları Kaydet</button>
+                    </div>
+                  </div>
+                </form>
+              </section>
+            <?php endforeach; ?>
+          </div>
         <?php else: ?>
           <div class="empty-state"><strong>Bu tema Tema Stüdyosu içinde düzenlenemiyor.</strong><span>Tema tanım dosyasını ve ayar şemasını kontrol et.</span></div>
         <?php endif; ?>

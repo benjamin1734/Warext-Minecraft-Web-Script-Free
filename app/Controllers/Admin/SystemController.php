@@ -134,15 +134,22 @@ final class SystemController
         $raw = $request->body('settings', []);
         $settings = is_array($raw) ? $raw : [];
         try {
+            $actorId = $this->actorId();
             $values = $this->operations->saveThemeDraft(
                 $key,
                 $settings,
-                $this->actorId(),
+                $actorId,
+                $request->ip(),
+                $request->userAgent()
+            );
+            $this->operations->publishThemeDraft(
+                $key,
+                $actorId,
                 $request->ip(),
                 $request->userAgent()
             );
             return $this->renderThemes(
-                count($values) . ' taslak tema ayarı kaydedildi.',
+                count($values) . ' tema ayarı kaydedildi ve yayına alındı.',
                 null,
                 200,
                 $key

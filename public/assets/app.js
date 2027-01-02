@@ -1333,21 +1333,16 @@ const message = form.getAttribute('data-confirm') || 'Bu işlemi onaylıyor musu
 if (!window.confirm(message)) event.preventDefault();
 });
 });
+let themeStudioDirty = false;
 document.querySelectorAll('[data-theme-studio-form]').forEach((form) => {
 const dirty = form.querySelector('[data-theme-dirty-state]');
-let changed = false;
 const markDirty = () => {
-changed = true;
+themeStudioDirty = true;
 if (dirty) dirty.textContent = 'Kaydedilmemiş değişiklikler var.';
 };
 form.addEventListener('input', markDirty);
 form.addEventListener('change', markDirty);
-form.addEventListener('submit', () => { changed = false; });
-window.addEventListener('beforeunload', (event) => {
-if (!changed) return;
-event.preventDefault();
-event.returnValue = '';
-});
+form.addEventListener('submit', () => { themeStudioDirty = false; });
 form.querySelectorAll('[data-theme-range]').forEach((input) => {
 const setting = input.closest('[data-theme-setting]');
 const output = setting?.querySelector('[data-theme-range-output]');
@@ -1452,6 +1447,11 @@ serialize();
 serialize(false);
 });
 });
+window.addEventListener('beforeunload', (event) => {
+if (!themeStudioDirty) return;
+event.preventDefault();
+event.returnValue = '';
+});
 })();
 ;(() => {
 const root = document.documentElement;
@@ -1509,69 +1509,126 @@ if (root.dataset.themeMode === 'system') syncButtons('system');
 })();
 ;(() => {
 const studio = document.querySelector('.theme-studio-v3');
-const form = studio?.querySelector('[data-theme-studio-form]');
+const editor = studio?.querySelector('#theme-editor');
 const search = studio?.querySelector('[data-theme-studio-search]');
 const feedback = studio?.querySelector('[data-theme-search-status]');
-if (!studio || !form || !(search instanceof HTMLInputElement)) return;
-const groups = [...form.querySelectorAll('details[data-theme-search-group]')];
-const initialOpen = new Map(groups.map((group) => [group, group.open]));
-const nav = studio.querySelector('.theme-editor__nav');
+const emptyNotice = studio?.querySelector('[data-theme-search-empty]');
+const crumb = studio?.querySelector('[data-theme-active-crumb]');
+if (!studio || !editor) return;
+const panels = [...editor.querySelectorAll('[data-theme-group-panel]')];
+const triggers = [...editor.querySelectorAll('[data-theme-group-trigger]')];
+const cats = [...editor.querySelectorAll('[data-theme-cat]')];
+if (!panels.length || !triggers.length) return;
 const normalize = (text) => String(text || '').toLocaleLowerCase('tr-TR').trim();
-const showGroup = (group) => {
-if (!(group instanceof HTMLDetailsElement)) return;
-group.hidden = false;
-group.open = true;
+let currentGroupKey = editor.getAttribute('data-theme-active-group') || panels[0]?.getAttribute('data-theme-group-panel') || '';
+
+const updateCrumb = (trigger) => {
+if (!crumb || !trigger) return;
+const catLabel = trigger.dataset.themeCatLabel || '';
+const groupLabel = trigger.dataset.themeGroupLabel || '';
+const count = trigger.dataset.themeGroupCount || '0';
+crumb.textContent = catLabel ? `${catLabel} / ${groupLabel} · ${count} ayar` : `${groupLabel} · ${count} ayar`;
 };
-nav?.addEventListener('click', (event) => {
-const link = event.target.closest('a[href^="#theme-group-"]');
-if (!(link instanceof HTMLAnchorElement)) return;
-const id = link.getAttribute('href')?.slice(1);
-const group = id ? document.getElementById(id) : null;
-if (!(group instanceof HTMLDetailsElement)) return;
-if (search.value.trim()) {
-search.value = '';
-search.dispatchEvent(new Event('input', { bubbles: true }));
-}
-showGroup(group);
+
+const activateGroup = (groupKey, syncUrl = true) => {
+if (!groupKey) return;
+currentGroupKey = groupKey;
+editor.setAttribute('data-theme-active-group', groupKey);
+panels.forEach((panel) => {
+const match = panel.getAttribute('data-theme-group-panel') === groupKey;
+panel.hidden = !match;
+panel.classList.toggle('is-active', match);
+panel.querySelectorAll('[data-theme-setting]').forEach((field) => {
+field.hidden = false;
 });
+});
+let activeTrigger = null;
+triggers.forEach((trigger) => {
+const match = trigger.getAttribute('data-theme-group-trigger') === groupKey;
+trigger.hidden = false;
+trigger.classList.toggle('is-active', match);
+trigger.setAttribute('aria-current', match ? 'page' : 'false');
+if (match) activeTrigger = trigger;
+});
+cats.forEach((cat) => {
+cat.hidden = false;
+const containsActive = !!cat.querySelector('[data-theme-group-trigger].is-active');
+if (containsActive && cat instanceof HTMLDetailsElement) cat.open = true;
+});
+if (emptyNotice) emptyNotice.hidden = true;
+if (activeTrigger) updateCrumb(activeTrigger);
+if (syncUrl && window.history?.replaceState) {
+try {
+const url = new URL(window.location.href);
+url.searchParams.set('group', groupKey);
+window.history.replaceState({}, '', url.toString());
+} catch (_) {}
+}
+};
+
+triggers.forEach((trigger) => {
+trigger.addEventListener('click', () => {
+const key = trigger.getAttribute('data-theme-group-trigger') || '';
+if (!key) return;
+if (search instanceof HTMLInputElement && search.value.trim() !== '') {
+search.value = '';
+if (feedback) {
+const totalFields = editor.querySelectorAll('[data-theme-setting]').length;
+feedback.textContent = totalFields + ' ayar · ' + panels.length + ' grup';
+}
+}
+activateGroup(key, true);
+});
+});
+
 const filter = () => {
+if (!(search instanceof HTMLInputElement)) return;
 const query = normalize(search.value);
-let shownFields = 0;
-let shownGroups = 0;
-groups.forEach((group) => {
-const fields = [...group.querySelectorAll('[data-theme-setting]')];
 if (!query) {
-group.hidden = false;
-group.open = initialOpen.get(group) ?? false;
-fields.forEach((field) => { field.hidden = false; });
-shownFields += fields.length;
-shownGroups++;
+const totalFields = editor.querySelectorAll('[data-theme-setting]').length;
+activateGroup(currentGroupKey, false);
+if (feedback) feedback.textContent = totalFields + ' ayar · ' + panels.length + ' grup';
 return;
 }
-let groupCount = 0;
-const groupLabel = normalize(group.querySelector('summary')?.textContent);
+let shownFields = 0;
+let shownGroups = 0;
+const visibleKeys = new Set();
+panels.forEach((panel) => {
+const gKey = panel.getAttribute('data-theme-group-panel') || '';
+const trigger = triggers.find((item) => item.getAttribute('data-theme-group-trigger') === gKey);
+const groupLabel = normalize(trigger?.dataset.themeGroupLabel || panel.querySelector('h3')?.textContent);
+const fields = [...panel.querySelectorAll('[data-theme-setting]')];
+let groupMatches = 0;
 fields.forEach((field) => {
 const haystack = normalize(field.textContent + ' ' + (field.dataset.themeSetting || ''));
 const match = groupLabel.includes(query) || haystack.includes(query);
 field.hidden = !match;
-if (match) groupCount++;
+if (match) groupMatches++;
 });
-group.hidden = groupCount === 0;
-if (groupCount > 0) {
-group.open = true;
-shownFields += groupCount;
+panel.hidden = groupMatches === 0;
+if (groupMatches > 0) {
+visibleKeys.add(gKey);
+shownFields += groupMatches;
 shownGroups++;
 }
 });
-nav?.querySelectorAll('a[href^="#theme-group-"]').forEach((link) => {
-const id = link.getAttribute('href')?.slice(1);
-const group = id ? document.getElementById(id) : null;
-link.hidden = !!query && (!group || group.hidden);
+triggers.forEach((trigger) => {
+const key = trigger.getAttribute('data-theme-group-trigger') || '';
+trigger.hidden = !visibleKeys.has(key);
 });
+cats.forEach((cat) => {
+const hasVisible = [...cat.querySelectorAll('[data-theme-group-trigger]')].some((btn) => !btn.hidden);
+cat.hidden = !hasVisible;
+if (hasVisible && cat instanceof HTMLDetailsElement) cat.open = true;
+});
+if (emptyNotice) emptyNotice.hidden = shownFields > 0;
+if (crumb) crumb.textContent = shownFields ? `Arama sonuçları: ${shownFields} ayar` : 'Sonuç bulunamadı';
 if (feedback) feedback.textContent = shownFields
 ? shownFields + ' ayar · ' + shownGroups + ' grup'
 : 'Eşleşen tema ayarı bulunamadı.';
 };
+
+if (search instanceof HTMLInputElement) {
 search.addEventListener('input', filter);
 search.addEventListener('keydown', (event) => {
 if (event.key === 'Escape' && search.value) {
@@ -1580,5 +1637,6 @@ filter();
 event.preventDefault();
 }
 });
-filter();
+}
+activateGroup(currentGroupKey, false);
 })();

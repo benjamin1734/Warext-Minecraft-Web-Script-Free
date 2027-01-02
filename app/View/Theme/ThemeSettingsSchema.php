@@ -102,7 +102,7 @@ final readonly class ThemeSettingsSchema
      */
     public function validate(array $input): array
     {
-        if (count($input) > 500) {
+        if (count($input) > 2500) {
             throw new \InvalidArgumentException('Too many theme settings were submitted.');
         }
 
